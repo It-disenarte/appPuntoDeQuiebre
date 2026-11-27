@@ -13,5 +13,7 @@ describe("textos de la bienvenida", () => {
     expect(all).toMatch(/de 2 a 4 horas por semana según tu tiempo disponible/);
     expect(all).toMatch(/WhatsApp.*Discord.*equipo Punto de Quiebre.*sí se puede/);
     expect(all).not.toMatch(/siembra|ti mismo|4 a 5 horas/i);
+    // La app todavía no publica por nadie.
+    expect(all).not.toMatch(/lo publica/i);
   });
 });

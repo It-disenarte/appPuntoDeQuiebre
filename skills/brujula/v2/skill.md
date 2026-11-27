@@ -122,7 +122,7 @@ Responde **solo** con este JSON.
 12. `mensaje_al_creador` sin promesas de seguidores, ventas ni tiempos.
 13. **Lo íntimo no se publica:** la muestra de voz sirve para entender a la persona y su forma de hablar. No copies al manual detalles personales sensibles (salud, familia, pareja, dinero, pérdidas); quédate con la emoción y la intención.
 14. **Revelación del manual:** la app muestra el manual por secciones (nicho y propuesta, público, pilares, tono y palabras, postura y visión) y el creador califica cada una con tres opciones: 👍 (me gusta), ✏️ **ajuste corto** (le gusta pero quiere cambiar un detalle; escribe una nota corta, máx. 120 caracteres) o 👎 (no me representa; nota obligatoria). Con ✏️ la skill cambia **solo lo que dice la nota** y deja el resto igual; con 👎 reescribe la sección. Se repite hasta tener todas en 👍 (máximo 3 ajustes por sección).
-15. Si falta algo, trabaja con lo que hay y anótalo en `datos_faltantes`. No inventes datos personales.
+15. Si falta algo, trabaja con lo que hay y anótalo en `datos_faltantes`. No inventes datos personales. La persona **lee** esta lista: escríbela como preguntas o pendientes en lenguaje sencillo, dirigidos a ella. Nunca menciones nada interno (números o nombres de skills como "1B", modos como `sin_contenido`, nombres de campos). Que `kit_visual` llegue vacío es normal (se arma después): no lo anotes.
 
 ## 6. Proceso interno
 

@@ -8,6 +8,7 @@ import { requireCreatorAccess } from "@/lib/auth/gates";
 import { formatDate } from "@/lib/billing/labels";
 import { generateManualAction } from "@/lib/brujula/actions";
 import { labelOf, FORMATS } from "@/lib/brujula/content";
+import { visibleMissing } from "@/lib/brujula/missing";
 import { getManual, getOverview, latestManualJob, MAX_ADJUSTMENTS } from "@/lib/brujula/service";
 import { Poller } from "@/components/metrics/Poller";
 import { GeneratingCard } from "@/components/brujula/GeneratingCard";
@@ -159,6 +160,7 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
   }
 
   const approved = manual.status === "aprobado";
+  const missing = visibleMissing(manual.content.datos_faltantes);
   // Después de la brújula toca revisar la voz (ya viene generada) y de ahí seguir con el kit.
   const next = overview.next?.href === "/mi-marca/kit" && overview.hasVoiceProfile ? { href: "/mi-marca/voz", text: "Revisa tu voz" } : overview.next;
   // Va arriba y también al final, para no tener que regresar hasta el inicio.
@@ -210,10 +212,10 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
         );
       })}
 
-      {manual.content.datos_faltantes.length > 0 && (
+      {missing.length > 0 && (
         <Card>
           <h2 className="text-sm font-extrabold">Lo que todavía nos falta saber</h2>
-          <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">{manual.content.datos_faltantes.map((d) => <li key={d}>{d}</li>)}</ul>
+          <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">{missing.map((d) => <li key={d}>{d}</li>)}</ul>
         </Card>
       )}
 

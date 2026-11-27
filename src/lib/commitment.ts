@@ -1,14 +1,14 @@
 // Contenido de "Presentación y compromiso" (fase 1 del arranque).
 // PROPUESTA editable: al cambiar los textos, sube COMMITMENT_VERSION.
 
-export const COMMITMENT_VERSION = "2026-10-v3";
+export const COMMITMENT_VERSION = "2026-11-v4";
 
 /** `resalta`: palabras del título que se subrayan en el naranja de la marca. */
 export const COMMITMENT_SLIDES = [
   {
     title: "Aprende a crear tu contenido sin agencias",
     resalta: ["sin agencias"],
-    body: "Esta app te dice qué grabar, te ayuda a grabarlo, lo publica en Instagram y mide qué funciona. Cada semana tus guiones salen mejores.",
+    body: "Esta app te dice qué grabar, te ayuda a grabarlo y a editarlo, y mide qué funciona. Cada semana tus guiones salen mejores.",
   },
   {
     title: "Así medimos tus resultados",
