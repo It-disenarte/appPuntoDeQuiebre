@@ -7,7 +7,7 @@ import { hasAcceptedCommitment } from "@/lib/auth/gates";
 import { hasCreatorAccess } from "@/lib/billing/access";
 import { ACCESS_LABEL, ACCESS_TONE, subscriptionSummary } from "@/lib/billing/labels";
 import { normalizeCode } from "@/lib/billing/promo";
-import { formatMoney, getAccess, getPlanPrices } from "@/lib/billing/service";
+import { activeTrialOffers, formatMoney, getAccess, getPlanPrices } from "@/lib/billing/service";
 import { billingConfigured } from "@/lib/billing/stripe";
 import { PLANS } from "@/lib/plans";
 import { PlanPicker } from "./PlanPicker";
@@ -46,7 +46,7 @@ export default async function SuscripcionPage({ searchParams }: PageProps<"/susc
     );
   }
 
-  const prices = await getPlanPrices();
+  const [prices, offers] = await Promise.all([getPlanPrices(), activeTrialOffers()]);
   const priceLabels = Object.fromEntries(
     Object.entries(prices).map(([plan, p]) => [plan, `${formatMoney(p.amountCents, p.currency)} al mes`]),
   );
@@ -61,7 +61,7 @@ export default async function SuscripcionPage({ searchParams }: PageProps<"/susc
           <p className="mt-1 text-sm text-ink-500">Estamos terminando de configurarlos. Vuelve a intentarlo más tarde.</p>
         </Card>
       ) : (
-        <PlanPicker priceLabels={priceLabels} initialCode={normalizeCode(params.codigo) ?? undefined} />
+        <PlanPicker priceLabels={priceLabels} offers={offers} initialCode={normalizeCode(params.codigo) ?? undefined} />
       )}
       <p className="text-center text-xs text-ink-500">El pago se hace en la página segura de Stripe. Nunca vemos ni guardamos los datos de tu tarjeta.</p>
     </div>

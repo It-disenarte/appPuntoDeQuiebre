@@ -31,6 +31,16 @@ export function normalizeCode(raw: unknown): string | null {
   return /^[A-Z0-9_-]{3,40}$/.test(code) ? code : null;
 }
 
+/** Los días de prueba que se pueden anunciar en cada plan: solo códigos de prueba que hoy se podrían usar (el mayor, si hay varios). */
+export function trialOffers(promos: (PromoForCheck & { trialDays: number | null })[], now: Date): Partial<Record<PlanId, number>> {
+  const offers: Partial<Record<PlanId, number>> = {};
+  for (const plan of ["basico", "pro"] as const) {
+    const days = promos.filter((p) => p.kind === "trial" && p.trialDays && !checkPromo(p, { plan, now, userHadTrialOrSubscription: false })).map((p) => p.trialDays!);
+    if (days.length) offers[plan] = Math.max(...days);
+  }
+  return offers;
+}
+
 export function checkPromo(
   promo: PromoForCheck | null,
   ctx: { plan: PlanId; now: Date; userHadTrialOrSubscription: boolean },

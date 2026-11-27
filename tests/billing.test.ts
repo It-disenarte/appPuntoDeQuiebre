@@ -109,3 +109,19 @@ describe("validaciones de registro y factura", () => {
     expect(RFC_REGEX.test("abc010101ab1")).toBe(false);
   });
 });
+
+describe("qué prueba gratis se anuncia en cada plan", () => {
+  const now = new Date("2026-11-27T12:00:00Z");
+  const code = (over: Record<string, unknown> = {}) => ({ kind: "trial" as const, plan: "basico" as "basico" | "pro" | null, active: true, maxUses: null as number | null, uses: 0, startsAt: null as Date | null, endsAt: null as Date | null, trialDays: 30 as number | null, ...over });
+
+  it("sale en el plan del código, no fija en Básico", async () => {
+    const { trialOffers } = await import("@/lib/billing/promo");
+    expect(trialOffers([code({ plan: "pro", trialDays: 15 })], now)).toEqual({ pro: 15 });
+    expect(trialOffers([code({ plan: null }), code({ plan: "pro", trialDays: 45 })], now)).toEqual({ basico: 30, pro: 45 });
+  });
+  it("no anuncia códigos apagados, vencidos, agotados, futuros ni de descuento", async () => {
+    const { trialOffers } = await import("@/lib/billing/promo");
+    const dead = [code({ active: false }), code({ endsAt: new Date("2026-11-01") }), code({ startsAt: new Date("2027-01-01") }), code({ maxUses: 5, uses: 5 }), code({ kind: "discount", trialDays: null })];
+    expect(trialOffers(dead, now)).toEqual({});
+  });
+});

@@ -5,10 +5,10 @@ import { db } from "@/lib/db";
 import { auditLog, billingEvents, payments, promoCodes, promoRedemptions, subscriptions, users, type Subscription } from "@/lib/db/schema";
 import { env } from "@/lib/env";
 import { rateLimit } from "@/lib/rate";
-import type { PlanId } from "@/lib/plans";
+import { PLANS, type PlanId } from "@/lib/plans";
 import { computeAccess, graceEndsAt, hasLiveSubscription, type AccessState } from "./access";
 import { customerIdOf, mapSubscription, nextPastDueSince, shouldOverwrite, type ProviderSubscription } from "./map";
-import { checkPromo, normalizeCode, PROMO_ERROR_TEXT } from "./promo";
+import { checkPromo, normalizeCode, PROMO_ERROR_TEXT, trialOffers } from "./promo";
 import { billingConfigured, planForPriceId, priceIdFor, stripe } from "./stripe";
 
 /* ───────────── Lectura ───────────── */
@@ -122,6 +122,7 @@ export async function startCheckout(
     const result = await db().transaction(async (tx) => {
       const [promo] = await tx.select().from(promoCodes).where(eq(promoCodes.code, code)).for("update").limit(1);
       const error = checkPromo(promo ?? null, { plan, now: new Date(), userHadTrialOrSubscription: hadTrial });
+      if (error === "otro-plan" && promo?.plan) return { error: `Ese código es para el plan ${PLANS[promo.plan].name}. Elige ese plan y vuelve a continuar.` };
       if (error || !promo) return { error: PROMO_ERROR_TEXT[error ?? "inexistente"] };
       await tx.update(promoCodes).set({ uses: sql`${promoCodes.uses} + 1` }).where(eq(promoCodes.id, promo.id));
       const [red] = await tx.insert(promoRedemptions).values({ codeId: promo.id, userId: user.id }).returning({ id: promoRedemptions.id });
@@ -332,6 +333,12 @@ async function processEvent(event: Stripe.Event): Promise<void> {
     default:
       return;
   }
+}
+
+/** Prueba gratis que hoy se puede conseguir con código, por plan (para anunciarla en la pantalla de planes). */
+export async function activeTrialOffers(): Promise<Partial<Record<PlanId, number>>> {
+  const rows = await db().select().from(promoCodes).where(and(eq(promoCodes.active, true), eq(promoCodes.kind, "trial")));
+  return trialOffers(rows, new Date());
 }
 
 /* ───────────── Códigos (admin) ───────────── */

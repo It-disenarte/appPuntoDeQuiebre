@@ -6,7 +6,7 @@ import { Button, Chip, cn, Field, FormError } from "@/components/ui";
 import { checkoutAction, type ActionState } from "@/lib/account/actions";
 import { PLANS, type PlanId } from "@/lib/plans";
 
-export function PlanPicker({ priceLabels, initialCode }: { priceLabels: Partial<Record<PlanId, string>>; initialCode?: string }) {
+export function PlanPicker({ priceLabels, offers, initialCode }: { priceLabels: Partial<Record<PlanId, string>>; offers: Partial<Record<PlanId, number>>; initialCode?: string }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(checkoutAction, undefined);
   const [plan, setPlan] = useState<PlanId>("basico");
 
@@ -32,7 +32,7 @@ export function PlanPicker({ priceLabels, initialCode }: { priceLabels: Partial<
                   <p className="font-display text-3xl">{p.name}</p>
                   <p className="mt-1 text-sm text-ink-500">{p.tagline}</p>
                 </div>
-                {id === "basico" && <Chip tone="naranja">Con código: 30 días gratis</Chip>}
+                {offers[id] && <Chip tone="naranja">Con código: {offers[id]} días gratis</Chip>}
               </div>
               <p className="mt-4 text-xl font-extrabold">{priceLabels[id] ?? "Precio por confirmar"}</p>
               <ul className="mt-4 flex flex-col gap-2 text-sm text-ink-700">
@@ -74,7 +74,7 @@ export function PlanPicker({ priceLabels, initialCode }: { priceLabels: Partial<
           {pending ? "Abriendo pago…" : `Continuar con ${PLANS[plan].name}`}
         </Button>
       </div>
-      <p className="text-sm text-ink-500">Registras tu tarjeta en Stripe. Con código de prueba, el primer cobro es al día 31. Cancelas cuando quieras.</p>
+      <p className="text-sm text-ink-500">Registras tu tarjeta en Stripe. Con un código de prueba gratis, el primer cobro es cuando termina la prueba. Cancelas cuando quieras.</p>
     </form>
   );
 }
