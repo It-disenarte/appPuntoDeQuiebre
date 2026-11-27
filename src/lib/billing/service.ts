@@ -145,6 +145,8 @@ export async function startCheckout(
       line_items: [{ price: priceIdFor(plan), quantity: 1 }],
       // La tarjeta se registra aunque haya prueba gratis (cobro automático al terminar).
       payment_method_collection: "always",
+      // Sin el botón rápido de Link. Apple Pay no tiene opción aquí: se apaga en el panel de Stripe (métodos de pago).
+      wallet_options: { link: { display: "never" } },
       locale: "es-419",
       expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
       metadata: { userId: user.id, plan, redemptionId: redemption?.id ?? "" },
