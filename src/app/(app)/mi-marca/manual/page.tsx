@@ -161,6 +161,15 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
   const approved = manual.status === "aprobado";
   // Después de la brújula toca revisar la voz (ya viene generada) y de ahí seguir con el kit.
   const next = overview.next?.href === "/mi-marca/kit" && overview.hasVoiceProfile ? { href: "/mi-marca/voz", text: "Revisa tu voz" } : overview.next;
+  // Va arriba y también al final, para no tener que regresar hasta el inicio.
+  const nextStep = approved && next && (
+    <div className="flex flex-col gap-2 rounded-card border-2 border-azul bg-azul-50 p-4">
+      <p className="text-sm font-extrabold">Siguiente paso de tu alta</p>
+      <ButtonLink href={next.href} size="lg" className="self-start">
+        {next.text} →
+      </ButtonLink>
+    </div>
+  );
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <Steps overview={overview} current="brujula" />
@@ -176,14 +185,7 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
         }
       />
       <FormSuccess message={approved ? "¡Tu brújula está aprobada! Ya puedes descargarla en PDF." : undefined} />
-      {approved && next && (
-        <div className="flex flex-col gap-2 rounded-card border-2 border-azul bg-azul-50 p-4">
-          <p className="text-sm font-extrabold">Siguiente paso de tu alta</p>
-          <ButtonLink href={next.href} size="lg" className="self-start">
-            {next.text} →
-          </ButtonLink>
-        </div>
-      )}
+      {nextStep}
       {manual.mock && (
         <p className="rounded-xl bg-naranja-100 p-4 text-sm text-ink-900">
           <strong>Versión de prueba.</strong> Esta brújula la armó un generador de reglas, no la IA. Úsala para conocer cómo funciona el proceso; el contenido real llega cuando se conecte la IA.
@@ -214,6 +216,8 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
           <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">{manual.content.datos_faltantes.map((d) => <li key={d}>{d}</li>)}</ul>
         </Card>
       )}
+
+      {nextStep}
 
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <Link href="/mi-marca/voz" className="font-semibold text-azul underline underline-offset-4">
