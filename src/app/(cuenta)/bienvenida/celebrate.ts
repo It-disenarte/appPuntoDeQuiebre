@@ -1,47 +1,37 @@
-// Festejo del compromiso: confeti en un lienzo y una cornetita sintetizada (sin archivos ni librerías).
+// Festejo del compromiso: confeti en un lienzo y un sonido sintetizado (sin archivos ni librerías).
 
 const COLORES = ["#ff6a08", "#1a1ae6", "#ffffff", "#ffc400", "#101014"];
 
-/** Cornetita "ta-ta-ta-taaa". Debe llamarse dentro de un toque o clic, o el teléfono no deja sonar. */
-export function sonarCorneta() {
+/** "Nivel superado": campanitas que suben y un acorde. Debe llamarse dentro de un toque o clic, o el teléfono no deja sonar. */
+export function sonarNivelSuperado() {
   try {
     const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctx) return;
     const ctx = new Ctx();
     void ctx.resume();
     const salida = ctx.createGain();
-    salida.gain.value = 0.22;
-    salida.connect(ctx.destination);
-    // [frecuencia (Hz), inicio (s), duración (s)]: Sol, Do, Mi y un Sol largo.
-    const notas = [
-      [392, 0, 0.13],
-      [523.25, 0.15, 0.13],
-      [659.25, 0.3, 0.13],
-      [783.99, 0.45, 0.7],
-    ] as const;
-    for (const [freq, inicio, dur] of notas) {
-      const t = ctx.currentTime + 0.02 + inicio;
-      const filtro = ctx.createBiquadFilter();
-      filtro.type = "lowpass";
-      filtro.frequency.setValueAtTime(freq * 2, t);
-      filtro.frequency.linearRampToValueAtTime(freq * 6, t + 0.05); // el "brillo" que entra al soplar
+    salida.gain.value = 0.8;
+    salida.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
+    const t = ctx.currentTime + 0.03;
+    const campana = (freq: number, inicio: number, dur: number, volumen: number, onda: OscillatorType = "triangle") => {
+      const osc = ctx.createOscillator();
+      osc.type = onda;
+      osc.frequency.value = freq;
       const env = ctx.createGain();
-      env.gain.setValueAtTime(0, t);
-      env.gain.linearRampToValueAtTime(1, t + 0.025);
-      env.gain.setValueAtTime(0.8, t + dur - 0.06);
-      env.gain.linearRampToValueAtTime(0, t + dur);
-      filtro.connect(env).connect(salida);
-      for (const desafine of [-6, 6]) {
-        const osc = ctx.createOscillator();
-        osc.type = "sawtooth";
-        osc.frequency.value = freq;
-        osc.detune.value = desafine;
-        osc.connect(filtro);
-        osc.start(t);
-        osc.stop(t + dur);
-      }
-    }
-    setTimeout(() => void ctx.close().catch(() => undefined), 1800);
+      env.gain.setValueAtTime(0.0001, t + inicio);
+      env.gain.linearRampToValueAtTime(volumen, t + inicio + 0.01);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + inicio + dur);
+      osc.connect(env).connect(salida);
+      osc.start(t + inicio);
+      osc.stop(t + inicio + dur + 0.02);
+    };
+    // Do, Mi, Sol, Do, Mi, Sol: la escalerita.
+    [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => {
+      campana(f, i * 0.08, 0.5, 0.35);
+      campana(f * 2, i * 0.08, 0.25, 0.1, "sine"); // brillo
+    });
+    [1046.5, 1318.5, 1568].forEach((f) => campana(f, 0.55, 1.1, 0.18)); // acorde final
+    setTimeout(() => void ctx.close().catch(() => undefined), 2000);
   } catch {
     // Sin sonido no se detiene nada.
   }

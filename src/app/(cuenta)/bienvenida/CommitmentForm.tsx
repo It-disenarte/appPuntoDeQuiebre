@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useState, type FormEvent } from "react";
 import { Button, CheckboxField, FormError } from "@/components/ui";
 import { acceptCommitmentAction, type ActionState } from "@/lib/account/actions";
-import { lanzarConfeti, sonarCorneta } from "./celebrate";
+import { lanzarConfeti, sonarNivelSuperado } from "./celebrate";
 
 type Slide = { title: string; body: string; resalta?: readonly string[] };
 
@@ -46,7 +46,7 @@ export function Welcome({ slides, hasVideo }: { slides: Slide[]; hasVideo: boole
     if (ocupado) return;
     const datos = new FormData(e.currentTarget);
     setFestejando(true);
-    sonarCorneta();
+    sonarNivelSuperado();
     lanzarConfeti();
     setTimeout(() => {
       startTransition(() => action(datos));
