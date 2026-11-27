@@ -261,7 +261,7 @@ export async function deleteUserAction(_prev: AdminState, fd: FormData): Promise
   const r = await deleteDisabledUser(id.data, String(fd.get("confirmEmail") ?? ""));
   if (!r.ok) return { error: r.error };
   // La bitácora conserva quién lo hizo y el correo eliminado (el vínculo al usuario ya no existe).
-  await audit({ action: "admin.user_deleted", actorUserId: admin.id, ip: await getClientIp(), meta: { email: r.email, name: r.name, archivos: r.files } });
+  await audit({ action: "admin.user_deleted", actorUserId: admin.id, ip: await getClientIp(), meta: { email: r.email, name: r.name, archivos: r.files, suscripcionesCanceladas: r.canceled, noEncontradoEnStripe: r.stripeMissing } });
   revalidatePath("/admin/clientes");
   redirect("/admin/clientes");
 }

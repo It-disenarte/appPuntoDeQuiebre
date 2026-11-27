@@ -67,18 +67,18 @@ export function ClientActions({ userId, disabled, email, proOverride }: { userId
           {proOverride ? "Quitar Pro de cortesía" : "Dar Pro de cortesía"}
         </Button>
       </form>
-      <p className="text-xs text-ink-500">Desactivar no cancela la suscripción en Stripe: hazlo desde “Ver en Stripe” si corresponde.</p>
+      <p className="text-xs text-ink-500">Desactivar no cancela la suscripción en Stripe (eliminar la cuenta sí la cancela).</p>
 
       {disabled && (
         <form
           action={delAction}
           onSubmit={(e) => {
-            if (!confirm("Esto elimina para siempre la cuenta y todos sus datos y archivos. No se puede deshacer. ¿Continuar?")) e.preventDefault();
+            if (!confirm("Esto elimina para siempre la cuenta y todos sus datos y archivos, y cancela su suscripción en Stripe. No se puede deshacer. ¿Continuar?")) e.preventDefault();
           }}
           className="flex flex-col gap-3 rounded-xl border border-alerta/40 bg-alerta-100/40 p-4"
         >
           <h3 className="text-sm font-extrabold text-alerta">Eliminar definitivamente</h3>
-          <p className="text-xs text-ink-700">Borra su perfil, marca, grabaciones, carruseles, fotos, métricas, pagos y solicitudes de factura de nuestra base y sus archivos. En Stripe se conservan sus pagos. La bitácora guarda que lo hiciste.</p>
+          <p className="text-xs text-ink-700">Borra su perfil, marca, grabaciones, carruseles, fotos, métricas, pagos y solicitudes de factura de nuestra base y sus archivos. También cancela de inmediato su suscripción en Stripe, sin reembolso automático. En Stripe se conservan sus pagos. La bitácora guarda que lo hiciste.</p>
           <FormError message={del?.error} />
           <input type="hidden" name="userId" value={userId} />
           <Field label={`Para confirmar escribe su correo: ${email}`} name="confirmEmail" type="email" autoComplete="off" required />

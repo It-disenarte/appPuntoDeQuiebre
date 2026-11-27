@@ -5,7 +5,8 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import * as schema from "@/lib/db/schema";
 
-const holder = vi.hoisted(() => ({ db: null as unknown, deleted: [] as string[] }));
+const holder = vi.hoisted(() => ({ db: null as unknown, deleted: [] as string[], cancel: { ok: true, canceled: 1, missing: false } as Record<string, unknown>, cancelCalls: [] as (string | null)[][] }));
+vi.mock("@/lib/billing/cancel", () => ({ cancelAllSubscriptions: async (...a: (string | null)[]) => (holder.cancelCalls.push(a), holder.cancel) }));
 vi.mock("@/lib/db", () => ({ db: () => holder.db }));
 vi.mock("@/lib/storage", () => ({ deleteObject: async (k: string) => void holder.deleted.push(k), getObject: async () => null, putObjectStream: async () => undefined, storageConfigured: () => true }));
 
@@ -36,15 +37,38 @@ describe("eliminar cuentas desactivadas", () => {
     expect(await pdb.select().from(schema.users).where(eq(schema.users.id, off.id))).toHaveLength(1);
   }, 30_000);
 
-  it("no borra a quien todavía tiene una suscripción viva", async () => {
+  it("cancela la suscripción en Stripe antes de borrar; si Stripe falla, no borra nada", async () => {
     const { deleteDisabledUser } = await import("@/lib/admin/delete-user");
-    const u = await mkUser("conplan@x.com", { status: "disabled" });
+    const u = await mkUser("conplan@x.com", { status: "disabled", billingCustomerId: "cus_1" });
     await pdb.insert(schema.subscriptions).values({ userId: u.id, providerSubscriptionId: "sub_1", plan: "basico", status: "active" });
-    const r = await deleteDisabledUser(u.id, "conplan@x.com");
-    expect(r.ok).toBe(false);
-    expect(!r.ok && r.error).toMatch(/Stripe/);
-    await pdb.update(schema.subscriptions).set({ status: "canceled" }).where(eq(schema.subscriptions.userId, u.id));
-    expect((await deleteDisabledUser(u.id, "CONPLAN@x.com")).ok).toBe(true); // el correo no distingue mayúsculas
+
+    holder.cancel = { ok: false, error: "No pude cancelar su suscripción en Stripe, así que no eliminé nada." };
+    const fail = await deleteDisabledUser(u.id, "conplan@x.com");
+    expect(!fail.ok && fail.error).toMatch(/no eliminé nada/);
+    expect(await pdb.select().from(schema.users).where(eq(schema.users.id, u.id))).toHaveLength(1);
+
+    // Sin pagos configurados tampoco se borra a quien consta con una suscripción que puede cobrar.
+    holder.cancel = { ok: false, notConfigured: true, error: "Los pagos no están configurados." };
+    expect((await deleteDisabledUser(u.id, "conplan@x.com")).ok).toBe(false);
+
+    holder.cancel = { ok: true, canceled: 1, missing: false };
+    holder.cancelCalls.length = 0;
+    const r = await deleteDisabledUser(u.id, "CONPLAN@x.com"); // el correo no distingue mayúsculas
+    expect(r.ok && r.canceled).toBe(1);
+    expect(holder.cancelCalls).toEqual([["cus_1", "sub_1"]]);
+    expect(await pdb.select().from(schema.users).where(eq(schema.users.id, u.id))).toHaveLength(0);
+  }, 30_000);
+
+  it("no llama a Stripe para quien nunca pagó, ni cancela nada si falla otra regla", async () => {
+    const { deleteDisabledUser } = await import("@/lib/admin/delete-user");
+    holder.cancelCalls.length = 0;
+    const never = await mkUser("nuncapago@x.com", { status: "disabled" });
+    expect((await deleteDisabledUser(never.id, "nuncapago@x.com")).ok).toBe(true);
+    const active = await mkUser("sigueactiva@x.com", { billingCustomerId: "cus_9" });
+    await deleteDisabledUser(active.id, "sigueactiva@x.com"); // no está desactivada
+    const off = await mkUser("correomal@x.com", { status: "disabled", billingCustomerId: "cus_8" });
+    await deleteDisabledUser(off.id, "otro@x.com"); // correo equivocado
+    expect(holder.cancelCalls).toEqual([]);
   }, 30_000);
 
   it("borra sus datos en cascada y todos sus archivos, y deja la bitácora", async () => {
