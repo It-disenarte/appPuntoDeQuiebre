@@ -10,8 +10,9 @@ import { getClientIp } from "@/lib/request";
 import { SECTION_IDS } from "@/lib/skills/schemas";
 import { normalizeUsername, notAProfileMessage } from "@/lib/analyzer/schemas";
 import { getStep, MAX_STEP_CHARS, MIN_REFERENTS, quickSchema, SELL_VALUES, STORY_CHOICE_VALUES, wordCount } from "./content";
-import { acceptSchedule, getIntake, intakeProgress, queueManual, saveQuick, saveScheduleAnswers, saveSell, saveStep, skipSell, voteSection } from "./service";
+import { acceptSchedule, getIntake, intakeProgress, queueManual, saveQuick, saveScheduleAnswers, saveSell, saveStep, skipSell, updateVoiceProfile, voteSection } from "./service";
 import { scheduleAnswersSchema, DAYS } from "./schedule";
+import { voiceEditSchema } from "./voice-edit";
 
 export type BrujulaState = { error?: string; followUp?: string; fields?: Record<string, string | string[]> } | undefined;
 
@@ -140,6 +141,19 @@ export async function voteSectionAction(_prev: BrujulaState, fd: FormData): Prom
   if (result.approved) await audit({ action: "brujula.manual_approved", actorUserId: user.id, ip: await getClientIp() });
   revalidatePath("/mi-marca/manual");
   redirect(`/mi-marca/manual#${section}`);
+}
+
+/* ───────────── Perfil de voz ───────────── */
+
+export async function saveVoiceAction(_prev: BrujulaState, fd: FormData): Promise<BrujulaState> {
+  const { user } = await requireCreatorAccess();
+  const raw = Object.fromEntries(Object.keys(voiceEditSchema.shape).map((k) => [k, str(fd, k).replace(/\r\n/g, "\n")]));
+  const parsed = voiceEditSchema.safeParse(raw);
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Revisa tu perfil.", fields: raw };
+  if (!(await rateLimit(`voz-editar:user:${user.id}`, 30, HOUR))) return { error: "Demasiados cambios seguidos. Intenta en un rato.", fields: raw };
+  if (!(await updateVoiceProfile(user.id, parsed.data))) return { error: "Todavía no tienes perfil de voz.", fields: raw };
+  revalidatePath("/mi-marca/voz");
+  redirect("/mi-marca/voz?guardado=1");
 }
 
 /* ───────────── Horario ───────────── */

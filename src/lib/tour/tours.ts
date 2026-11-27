@@ -176,7 +176,7 @@ export const TOURS: Tour[] = [
   {
     id: "voz",
     label: "Tu perfil de voz",
-    steps: [{ target: "pagina", title: "Tu perfil de voz", text: "Describe cómo hablas para que todo lo que escribo suene a ti. Se arma con tu historia." }],
+    steps: [{ target: "pagina", title: "Tu perfil de voz", text: "Describe cómo hablas para que lo que escribo suene a ti. Con «Editar mi voz» cambias lo que no te represente." }],
   },
 ];
 

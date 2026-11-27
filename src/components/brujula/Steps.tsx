@@ -3,18 +3,18 @@ import Link from "next/link";
 import { cn } from "@/components/ui";
 import type { BrujulaOverview } from "@/lib/brujula/service";
 
-type StepId = "historia" | "brujula" | "kit" | "voz" | "horario";
+type StepId = "historia" | "brujula" | "voz" | "kit" | "horario";
 
-/** Los 4 pasos del alta, con su estado. Cada paso se puede abrir en cualquier momento. */
+/** Los pasos del alta, con su estado. Cada paso se puede abrir en cualquier momento. */
 export function Steps({ overview, current }: { overview: BrujulaOverview; current: StepId }) {
   const steps: { id: StepId; label: string; href: string; done: boolean }[] = [
     { id: "historia", label: "Tu historia", href: "/mi-marca/historia", done: overview.story.ready },
     { id: "brujula", label: "Brújula", href: "/mi-marca/manual", done: overview.manualApproved },
+    { id: "voz", label: "Voz", href: "/mi-marca/voz", done: overview.manualApproved && overview.hasVoiceProfile },
     { id: "kit", label: "Kit", href: "/mi-marca/kit", done: overview.kitApproved },
-    { id: "voz", label: "Voz", href: "/mi-marca/voz", done: overview.hasVoiceProfile },
     { id: "horario", label: "Horario", href: "/mi-marca/horario", done: overview.scheduleAccepted },
   ];
-  // El paso que toca hacer (el mismo que propone el resto de la app). El perfil de voz se genera solo, así que puede salir completo antes de tiempo.
+  // El paso que toca hacer (el mismo que propone el resto de la app). El perfil de voz se genera solo con la brújula y se da por listo al aprobarla.
   const nextHref = overview.next?.href ?? "";
   const isNext = (s: { id: StepId; href: string; done: boolean }) => !s.done && s.id !== current && nextHref.startsWith(s.href);
   return (

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ButtonLink, Card, Chip, PageHeader } from "@/components/ui";
+import { ButtonLink, Card, Chip, FormSuccess, PageHeader } from "@/components/ui";
 import { Steps } from "@/components/brujula/Steps";
 import { requireCreatorAccess } from "@/lib/auth/gates";
 import { getOverview, getVoiceProfile } from "@/lib/brujula/service";
+import { VozForm } from "./VozForm";
 
 export const metadata: Metadata = { title: "Mi perfil de voz" };
 
@@ -25,8 +26,9 @@ const Pills = ({ items }: { items: string[] }) => (
 
 const FORMALITY = ["", "Muy casual", "Casual", "Intermedio", "Formal", "Muy formal"];
 
-export default async function VozPage() {
+export default async function VozPage({ searchParams }: PageProps<"/mi-marca/voz">) {
   const { user } = await requireCreatorAccess();
+  const params = await searchParams;
   const [profile, overview] = await Promise.all([getVoiceProfile(user.id), getOverview(user.id)]);
 
   return (
@@ -43,8 +45,14 @@ export default async function VozPage() {
             {overview.next?.text ?? "Ir a mi historia"}
           </ButtonLink>
         </Card>
+      ) : params.editar ? (
+        <VozForm profile={profile.content} />
       ) : (
         <>
+          <FormSuccess message={params.guardado ? "Guardado. Lo que escriba desde ahora usa tu perfil actualizado." : undefined} />
+          <ButtonLink href="/mi-marca/voz?editar=1" variant="dark" size="sm" className="self-start">
+            Editar mi voz
+          </ButtonLink>
           {profile.mock && (
             <p className="rounded-xl bg-naranja-100 p-4 text-sm text-ink-900">
               <strong>Versión de prueba.</strong> Se calculó con reglas sobre tus respuestas (y, si grabaste, con un texto de ejemplo en lugar de la transcripción real). El perfil real lo hace la IA.
@@ -105,6 +113,15 @@ export default async function VozPage() {
             <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">{profile.content.reglas_para_guiones.map((x, i) => <li key={`${x}-${i}`}>{x}</li>)}</ul>
             <p className="mt-3 text-xs text-ink-500">La prueba de voz (3 guiones cortos para calificar) llega con la generación de guiones.</p>
           </Card>
+
+          {overview.manualApproved && overview.next && (
+            <div className="flex flex-col gap-2 rounded-card border-2 border-azul bg-azul-50 p-4">
+              <p className="text-sm font-extrabold">¿Suena a ti? Sigue tu alta</p>
+              <ButtonLink href={overview.next.href} size="lg" className="self-start">
+                {overview.next.text} →
+              </ButtonLink>
+            </div>
+          )}
         </>
       )}
     </div>

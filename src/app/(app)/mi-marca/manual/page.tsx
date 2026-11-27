@@ -159,6 +159,8 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
   }
 
   const approved = manual.status === "aprobado";
+  // Después de la brújula toca revisar la voz (ya viene generada) y de ahí seguir con el kit.
+  const next = overview.next?.href === "/mi-marca/kit" && overview.hasVoiceProfile ? { href: "/mi-marca/voz", text: "Revisa tu voz" } : overview.next;
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <Steps overview={overview} current="brujula" />
@@ -174,11 +176,11 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
         }
       />
       <FormSuccess message={approved ? "¡Tu brújula está aprobada! Ya puedes descargarla en PDF." : undefined} />
-      {approved && overview.next && (
+      {approved && next && (
         <div className="flex flex-col gap-2 rounded-card border-2 border-azul bg-azul-50 p-4">
           <p className="text-sm font-extrabold">Siguiente paso de tu alta</p>
-          <ButtonLink href={overview.next.href} size="lg" className="self-start">
-            {overview.next.text} →
+          <ButtonLink href={next.href} size="lg" className="self-start">
+            {next.text} →
           </ButtonLink>
         </div>
       )}
@@ -223,6 +225,7 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
             Rehacer mi brújula
           </button>
         </form>
+        <p className="w-full text-xs text-ink-500">Rehacerla también vuelve a armar tu perfil de voz: se pierden los cambios que le hayas hecho a mano.</p>
       </div>
     </div>
   );

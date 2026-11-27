@@ -8,6 +8,7 @@ import { runBrujula, runPerfilVoz, SKILLS } from "@/lib/skills";
 import { buildMuestraVoz, type BrujulaInput, type PerfilVozInput } from "@/lib/skills/mock";
 import { brujulaV2Output, horarioV1Output, MANUAL_SECTIONS, perfilVozV1Output, SECTION_IDS, type BrujulaV2, type HorarioV1, type PerfilVozV1, type SectionId } from "@/lib/skills/schemas";
 import { INTAKE_VERSION, quickSchema, storyProgress, storySchema, STORY_STEPS, type Quick, type Story, type StepAnswer, type StepId, type StoryChoice, type SellMode } from "./content";
+import { applyVoiceEdit, type VoiceEdit } from "./voice-edit";
 import { buildSchedule, scheduleAnswersSchema, type ScheduleAnswers } from "./schedule";
 
 
@@ -202,6 +203,14 @@ export async function getVoiceProfile(userId: string): Promise<{ content: Perfil
   if (!row) return null;
   const content = perfilVozV1Output.safeParse(row.content);
   return content.success ? { content: content.data, mock: row.mock } : null;
+}
+
+/** Guarda lo que la persona cambió a mano en su perfil de voz. */
+export async function updateVoiceProfile(userId: string, edit: VoiceEdit): Promise<boolean> {
+  const profile = await getVoiceProfile(userId);
+  if (!profile) return false;
+  await db().update(voiceProfiles).set({ content: applyVoiceEdit(profile.content, edit), updatedAt: new Date() }).where(eq(voiceProfiles.userId, userId));
+  return true;
 }
 
 /* ───────────── Horario ───────────── */
