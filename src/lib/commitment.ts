@@ -17,17 +17,17 @@ export const COMMITMENT_SLIDES = [
   },
   {
     title: "Los primeros 90 días son de aprendizaje",
-    resalta: [],
+    resalta: ["aprendizaje"],
     body: "Al principio crecer es lento. Lo que aprendes ahora es lo que cosechas después. Lo importante es no soltar el ritmo.",
   },
   {
     title: "Lo que necesitas saber",
-    resalta: [],
+    resalta: ["necesitas saber"],
     body: "Aparecer en cámara, de 2 a 4 horas por semana según tu tiempo disponible, y tu teléfono. Nada más.",
   },
   {
     title: "Crear contenido requiere esfuerzo",
-    resalta: [],
+    resalta: ["esfuerzo"],
     body: "Habrá semanas difíciles. Para eso tienes la comunidad de WhatsApp, la de Discord y las sesiones en vivo con el equipo Punto de Quiebre. ¡Ánimo, sí se puede!",
   },
 ] as const;

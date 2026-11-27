@@ -7,6 +7,7 @@ describe("textos de la bienvenida", () => {
     const all = COMMITMENT_SLIDES.map((s) => s.title + " " + s.body).join(" ");
     expect(COMMITMENT_SLIDES[0].resalta).toEqual(["sin agencias"]);
     expect(COMMITMENT_SLIDES[1].resalta).toEqual(["resultados"]);
+    for (const s of COMMITMENT_SLIDES) expect(s.resalta.length).toBeGreaterThan(0);
     expect(all).toMatch(/de aprendizaje/);
     expect(all).toMatch(/Lo que necesitas saber/);
     expect(all).toMatch(/de 2 a 4 horas por semana según tu tiempo disponible/);
