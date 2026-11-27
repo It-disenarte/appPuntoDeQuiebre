@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState, type FormEvent } from "react";
 import { Button, CheckboxField, FormError } from "@/components/ui";
 import { acceptCommitmentAction, type ActionState } from "@/lib/account/actions";
+import { lanzarConfeti, sonarCorneta } from "./celebrate";
 
 type Slide = { title: string; body: string; resalta?: readonly string[] };
 
@@ -26,13 +27,32 @@ function Titulo({ text, resalta = [] }: { text: string; resalta?: readonly strin
   );
 }
 
-/** Bienvenida paso a paso: el video de Erick, una idea por pantalla y un solo compromiso al final. */
+/** Cuánto se disfruta el festejo antes de pasar a la app. */
+const FESTEJO_MS = 1800;
+
+/** Bienvenida paso a paso: el video de Erick y una idea por pantalla; la última lleva el compromiso. */
 export function Welcome({ slides, hasVideo }: { slides: Slide[]; hasVideo: boolean }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(acceptCommitmentAction, undefined);
   const [step, setStep] = useState(0);
-  const total = slides.length + 2; // video + ideas + compromiso
+  const total = slides.length + 1; // video + ideas (la última incluye el compromiso)
   const last = step === total - 1;
-  const slide = step >= 1 && step <= slides.length ? slides[step - 1]! : null;
+  const slide = step >= 1 ? slides[step - 1]! : null;
+  const [festejando, setFestejando] = useState(false);
+  const ocupado = pending || festejando;
+
+  // El navegador ya validó la casilla; primero se festeja y después se guarda (guardar redirige).
+  function comenzar(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (ocupado) return;
+    const datos = new FormData(e.currentTarget);
+    setFestejando(true);
+    sonarCorneta();
+    lanzarConfeti();
+    setTimeout(() => {
+      startTransition(() => action(datos));
+      setFestejando(false);
+    }, FESTEJO_MS);
+  }
 
   return (
     <div className="flex flex-col gap-5">
@@ -62,22 +82,20 @@ export function Welcome({ slides, hasVideo }: { slides: Slide[]; hasVideo: boole
             <Titulo text={slide.title} resalta={slide.resalta} />
           </h2>
           <p className="text-ink-700">{slide.body}</p>
+          {last && (
+            <form action={action} onSubmit={comenzar} className="mt-3 flex flex-col gap-4 border-t border-ink-200 pt-5">
+              <FormError message={state?.error} />
+              <CheckboxField name="accept" required label={<strong>Me comprometo a aparecer en cámara, grabar 2 veces por semana y no rendirme en los primeros 90 días.</strong>} />
+              <Button type="submit" size="lg" variant="accent" disabled={ocupado} className="h-16! w-full text-xl!">
+                {ocupado ? "¡Vamos!" : "¡Comencemos a crear!"}
+              </Button>
+            </form>
+          )}
         </section>
       )}
 
-      {last && (
-        <form action={action} className="flex flex-col gap-4 rounded-card bg-blanco p-6 shadow-card">
-          <h2 className="font-display text-3xl">Un último paso</h2>
-          <FormError message={state?.error} />
-          <CheckboxField name="accept" required label={<strong>Me comprometo a aparecer en cámara, grabar 2 veces por semana y no rendirme en los primeros 90 días.</strong>} />
-          <Button type="submit" size="lg" variant="accent" disabled={pending} className="w-full">
-            {pending ? "Guardando…" : "Empezar"}
-          </Button>
-        </form>
-      )}
-
       <div className="flex items-center justify-between gap-3">
-        <Button type="button" variant="ghost" disabled={step === 0} onClick={() => setStep((s) => s - 1)}>
+        <Button type="button" variant="ghost" disabled={step === 0 || ocupado} onClick={() => setStep((s) => s - 1)}>
           Atrás
         </Button>
         {!last && (
