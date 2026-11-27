@@ -85,7 +85,8 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // Todo excepto estáticos de Next, el service worker, el manifiesto, archivos con extensión y la
-    // subida de video del admin (el proxy guardaría el cuerpo en memoria; esa ruta valida todo sola).
-    "/((?!_next/static|_next/image|api/admin/media/|api/grabaciones$|api/grabaciones/clips$|api/grabaciones/voz$|api/carruseles/[^/]+/animado$|ticker-worker\.js|sw\\.js|manifest\\.webmanifest|.*\\.(?:png|svg|ico|jpg|jpeg|webp|woff2?|txt|xml)$).*)",
+    // subida de video del admin (el proxy guardaría el cuerpo en memoria; esa ruta valida todo sola). Igual las
+    // demás subidas grandes de la lista.
+    "/((?!_next/static|_next/image|api/admin/media/|api/grabaciones$|api/grabaciones/clips$|api/grabaciones/voz$|api/kit/manual$|api/carruseles/[^/]+/animado$|ticker-worker\.js|sw\\.js|manifest\\.webmanifest|.*\\.(?:png|svg|ico|jpg|jpeg|webp|woff2?|txt|xml)$).*)",
   ],
 };

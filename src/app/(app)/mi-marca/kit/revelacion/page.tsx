@@ -18,7 +18,7 @@ export default async function RevelacionPage() {
   const { user } = await requireCreatorAccess();
   const [kit, overview, hook] = await Promise.all([getKit(user.id), getOverview(user.id), getHook(user.id)]);
   const stage = kitStage(kit);
-  if (typeof stage === "number" || stage === "fotos") redirect(stageUrl(stage));
+  if (typeof stage === "number" || stage === "fotos" || stage === "colores") redirect(stageUrl(stage));
 
   const final = kit.final;
   const approved = Boolean(kit.approvedAt);

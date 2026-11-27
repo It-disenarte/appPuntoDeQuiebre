@@ -4,6 +4,7 @@ import { inkOn, mix } from "./contrast";
 import { FONT_PAIRS } from "./fonts";
 import type { FinalKit, FontOption, PaletteOption, PieceId, TitleOption } from "./schemas";
 import { ELEMENT_IDS } from "./schemas";
+import { palettesFromColors, type ColorPrefs } from "./preferences";
 
 export type KitInput = {
   modo: "ronda" | "final";
@@ -12,6 +13,8 @@ export type KitInput = {
   auditoria: Record<string, unknown> | null;
   respuestas_tarjetas: unknown[];
   tono_elegido: string[];
+  /** Lo que dijo en "Tus colores": su manual de identidad o sus favoritos. */
+  colores_preferidos?: ColorPrefs | null;
   gancho_muestra: string;
   elecciones_previas: { ronda: number; eligio: string; opcion: unknown }[];
   calificaciones_revelacion: { pieza: PieceId; voto: "si" | "no"; motivos: string[]; nota: string | null }[];
@@ -43,6 +46,8 @@ function ranked(tonos: string[], rejected: unknown[]): Preset[] {
 }
 
 function round1(i: KitInput): PaletteOption[] {
+  const own = i.colores_preferidos ? palettesFromColors(i.colores_preferidos, i.refresh.numero) : [];
+  if (own.length) return own;
   const list = ranked(i.tono_elegido, i.refresh.opciones_rechazadas);
   const a = list[0] ?? PRESETS[0]!;
   // B: mismo carácter, otra temperatura: el siguiente más afín que no sea de la misma temperatura.

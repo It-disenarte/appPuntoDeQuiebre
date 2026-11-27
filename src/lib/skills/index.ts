@@ -46,7 +46,7 @@ export const aiConfigured = () => Boolean(env().ANTHROPIC_API_KEY || env().GEMIN
 
 type Provider = "claude" | "gemini";
 
-async function logCall(userId: string, key: SkillKey, r: { mock: boolean; status: "ok" | "error"; inputTokens?: number; outputTokens?: number; provider?: Provider }) {
+export async function logCall(userId: string, key: SkillKey, r: { mock: boolean; status: "ok" | "error"; inputTokens?: number; outputTokens?: number; provider?: Provider }) {
   await db()
     .insert(aiCalls)
     // Las llamadas que resolvió Gemini llevan "@gemini" en la versión (el costo por tokens del panel es de Claude).

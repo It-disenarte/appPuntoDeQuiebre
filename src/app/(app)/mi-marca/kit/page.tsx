@@ -76,6 +76,16 @@ export default async function KitPage({ searchParams }: PageProps<"/mi-marca/kit
             <div className="h-full rounded-full bg-azul" style={{ width: `${(p.roundsDone / 5) * 100}%` }} />
           </div>
           <ul className="mt-3 divide-y divide-ink-200">
+            <li>
+              <Link href="/mi-marca/kit/colores" className="flex items-center gap-3 px-5 py-4 hover:bg-ink-100">
+                <span className={cn("grid size-8 place-items-center rounded-full text-sm font-extrabold", kit.state.preferencias ? "bg-exito text-blanco" : "bg-ink-200 text-ink-700")}>{kit.state.preferencias ? <Check className="size-4" aria-hidden /> : 0}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">Tus colores</span>
+                  <span className="block truncate text-xs text-ink-500">Tu manual de identidad o tus favoritos</span>
+                </span>
+                <ChevronRight className="size-4 text-ink-400" aria-hidden />
+              </Link>
+            </li>
             {[1, 2, 3, 4, 5].map((n) => (
               <li key={n}>
                 <Link href={`/mi-marca/kit/ronda/${n}`} className="flex items-center gap-3 px-5 py-4 hover:bg-ink-100">

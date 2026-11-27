@@ -41,7 +41,7 @@ Todo lo demás es igual en los dos planes.
 2. **Elecciones rápidas:** redes, formatos, tono y cuentas que te inspiran (se pega el enlace de su perfil).
 3. **Brújula de marca:** la arma la IA en 5 secciones. Cada una se califica (me sirve, ajustar, no me sirve) y al aprobarla se descarga en PDF.
 4. **Perfil de voz:** cómo suena tu marca al escribir. Se genera solo junto con la brújula y se puede editar a mano (rehacer la brújula lo vuelve a armar).
-5. **Kit visual:** 5 rondas para elegir colores, tipografías y estilo, y una revelación final con tus fotos.
+5. **Kit visual:** primero puedes subir tu manual de identidad en PDF (se leen sus colores) o decir tus colores y tonos favoritos; luego 5 rondas para elegir colores, tipografías y estilo, y una revelación final con tus fotos.
 6. **Horario de grabación:** dos días fijos y uno de respaldo, con consejos de luz y recordatorios.
 - **Optimiza tu perfil:** subes capturas de tu perfil y la app propone nombre, bio por red y destacadas, con un calificador de foto.
 

@@ -9,6 +9,7 @@ import { kitPhotos, kitVisual } from "@/lib/db/schema";
 import { runKitFinal, runKitRound } from "@/lib/skills";
 import { deleteObject, getObject, putObjectStream, storageConfigured } from "@/lib/storage";
 import { manualPalettes, manualTitleStyles, mockKitFinal, mockKitRound, type KitInput } from "./mock";
+import { colorPrefsSchema, palettesFromColors, type ColorPrefs } from "./preferences";
 import {
   checkFinalKit,
   ELEMENT_IDS,
@@ -37,6 +38,7 @@ export const ROUND_TITLES: Record<number, string> = { 1: "Tu paleta", 2: "Afina 
 const roundSchema = z.object({ tandas: z.array(z.array(z.unknown())), chosen: z.array(z.unknown()).nullable().default(null), refreshes: z.number().int().default(0) });
 const voteSchema = z.object({ voto: z.enum(["si", "no", "pendiente"]), motivos: z.array(z.string()), nota: z.string(), ajustes: z.number().int(), noUsar: z.boolean().default(false) });
 const stateSchema = z.object({
+  preferencias: colorPrefsSchema.optional(),
   r1: roundSchema.optional(),
   r2: roundSchema.optional(),
   r3: roundSchema.optional(),
@@ -77,9 +79,11 @@ export const CONFLICT = "Se actualizó en otra pestaña. Recarga la página e in
 
 /* ───────────── Progreso ───────────── */
 
-export type KitStage = 1 | 2 | 3 | 4 | 5 | "fotos" | "revelacion" | "listo";
+export type KitStage = "colores" | 1 | 2 | 3 | 4 | 5 | "fotos" | "revelacion" | "listo";
 
 export function kitStage(k: KitData): KitStage {
+  // Antes de la primera paleta se pregunta por sus colores (quien ya tenía la ronda armada no se regresa).
+  if (!k.state.preferencias && !k.state.r1) return "colores";
   for (const n of [1, 2, 3, 4] as const) if (!k.state[rkey(n)]?.chosen) return n;
   if (!k.state.elementos) return 5;
   if (k.approvedAt) return "listo";
@@ -118,6 +122,7 @@ async function buildInput(userId: string, name: string, k: KitData, round: numbe
     auditoria: null,
     respuestas_tarjetas: [],
     tono_elegido: intake?.quick?.tono ?? [],
+    colores_preferidos: k.state.preferencias && k.state.preferencias.origen !== "ninguna" ? k.state.preferencias : null,
     gancho_muestra: hook,
     elecciones_previas: previas,
     calificaciones_revelacion: votes,
@@ -132,6 +137,12 @@ const LETTERS = "ABCDEFGH";
 function sanitize(n: number, raw: unknown[], input: KitInput): (PaletteOption | FontOption | TitleOption)[] {
   const need = n === 1 ? 2 : 4;
   let kept: (PaletteOption | FontOption | TitleOption)[] = n <= 2 ? keepReadablePalettes(raw as PaletteOption[]) : n === 3 ? keepAllowedFonts(raw as FontOption[]) : (raw as TitleOption[]);
+  // Con manual de identidad, la primera opción lleva sus colores exactos (la IA podría cambiarlos).
+  const prefs = input.colores_preferidos;
+  if (n === 1 && prefs?.origen === "manual" && input.refresh.numero === 0) {
+    const exact = palettesFromColors(prefs)[0];
+    if (exact) kept = [exact, ...(kept as PaletteOption[]).filter((o) => JSON.stringify(o.colores) !== JSON.stringify(exact.colores))];
+  }
   if (kept.length < need) {
     const extra = mockKitRound({ ...input, refresh: { ...input.refresh, opciones_rechazadas: [] } });
     const have = new Set(kept.map((o) => JSON.stringify(n <= 2 ? (o as PaletteOption).colores : n === 3 ? [(o as FontOption).titulos, (o as FontOption).texto] : (o as TitleOption).nombre)));
@@ -144,6 +155,20 @@ function sanitize(n: number, raw: unknown[], input: KitInput): (PaletteOption | 
     }
   }
   return kept.slice(0, need === 2 ? 2 : 4).map((o, i) => ({ ...o, id: LETTERS[i]! }));
+}
+
+/* ───────────── Tus colores (antes de la ronda 1) ───────────── */
+
+/** Guarda sus colores y vuelve a armar las paletas (rondas 1 y 2) a partir de ellos. */
+export async function saveColorPrefs(userId: string, prefs: ColorPrefs): Promise<{ ok: true } | { ok: false; error: string }> {
+  const k = await getKit(userId);
+  const next: KitState = { ...k.state, preferencias: prefs };
+  delete next.r1;
+  delete next.r2;
+  delete next.final;
+  delete next.votes;
+  const ok = await saveState(userId, k.updatedAt, next, k.mock, false);
+  return ok ? { ok: true } : { ok: false, error: CONFLICT };
 }
 
 /* ───────────── Rondas 1 a 4 ───────────── */
@@ -242,6 +267,8 @@ export async function chooseElements(userId: string, ids: string[]): Promise<{ o
 
 /** Si abandona a medias, se toma la opción A de cada ronda faltante (nota técnica de la skill). */
 export async function fillDefaults(userId: string, name: string): Promise<void> {
+  const start = await getKit(userId);
+  if (kitStage(start) === "colores") await saveColorPrefs(userId, { origen: "ninguna", colores: [], tonos: [], nota: "" });
   for (const n of [1, 2, 3, 4] as const) {
     let k = await getKit(userId);
     if (k.state[rkey(n)]?.chosen) continue;

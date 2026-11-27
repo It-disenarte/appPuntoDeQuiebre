@@ -8,8 +8,9 @@ import { requireCreatorAccess } from "@/lib/auth/gates";
 import { HOUR, rateLimit } from "@/lib/rate";
 import { getClientIp } from "@/lib/request";
 import { PIECE_IDS, VOTE_REASONS, type PieceId } from "./schemas";
+import { colorPrefsSchema, favoritesPrefs } from "./preferences";
 import { stageUrl } from "./stage";
-import { chooseElements, chooseManual, chooseOptions, deletePhoto, ensureRound, fillDefaults, getKit, kitStage, refreshRound, resetKit, startReveal, submitVotes, type VoteInput } from "./service";
+import { chooseElements, chooseManual, chooseOptions, deletePhoto, ensureRound, fillDefaults, getKit, kitStage, refreshRound, resetKit, saveColorPrefs, startReveal, submitVotes, type VoteInput } from "./service";
 
 export type KitActionState = { error?: string } | undefined;
 
@@ -45,6 +46,23 @@ export async function startRoundAction(_prev: KitActionState, fd: FormData): Pro
   }
   revalidatePath("/mi-marca/kit", "layout");
   redirect(`/mi-marca/kit/ronda/${n}`);
+}
+
+/* ───────────── Tus colores ───────────── */
+
+export async function saveColorPrefsAction(_prev: KitActionState, fd: FormData): Promise<KitActionState> {
+  const { user } = await requireCreatorAccess();
+  const all = (k: string) => fd.getAll(k).filter((v): v is string => typeof v === "string");
+  let prefs;
+  if (str(fd, "origen") === "manual") {
+    const parsed = colorPrefsSchema.safeParse({ origen: "manual", colores: all("hex") });
+    if (!parsed.success || !parsed.data.colores.length) return { error: "Deja al menos un color de tu manual." };
+    prefs = parsed.data;
+  } else prefs = favoritesPrefs(all("color"), all("tono"), str(fd, "nota"));
+  if (!(await rateLimit(`kit-ia:user:${user.id}`, 40, HOUR))) return { error: "Demasiados intentos seguidos. Intenta en un rato." };
+  const r = await saveColorPrefs(user.id, prefs);
+  if (!r.ok) return { error: r.error };
+  return goNext(user.id, user.name);
 }
 
 /* ───────────── Rondas ───────────── */

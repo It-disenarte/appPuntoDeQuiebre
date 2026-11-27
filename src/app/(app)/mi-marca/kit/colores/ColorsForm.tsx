@@ -1,0 +1,149 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import { Button, Card, cn, FormError } from "@/components/ui";
+import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { saveColorPrefsAction, type KitActionState } from "@/lib/kit/actions";
+import { submitKeepingState } from "@/lib/form-submit";
+import { errorText } from "@/lib/net-error";
+import { FAVORITE_COLORS, FAVORITE_TONES, MANUAL_MAX_BYTES, MAX_FAVORITES, MAX_TONES } from "@/lib/kit/preferences";
+
+type BrandColor = { hex: string; nombre: string };
+
+const pick = (list: string[], id: string, max: number) => (list.includes(id) ? list.filter((x) => x !== id) : list.length < max ? [...list, id] : list);
+const chip = "tap flex cursor-pointer items-center gap-2 rounded-full border border-ink-300 bg-blanco px-3 py-2 text-sm font-semibold has-[:checked]:border-azul has-[:checked]:ring-4 has-[:checked]:ring-azul/15";
+
+/** Antes de las paletas: manual de identidad en PDF o colores y tonos favoritos. */
+export function ColorsForm() {
+  const [state, action, pending] = useActionState<KitActionState, FormData>(saveColorPrefsAction, undefined);
+  const [has, setHas] = useState<"si" | "no" | null>(null);
+  const [brand, setBrand] = useState<BrandColor[]>([]);
+  const [off, setOff] = useState<string[]>([]);
+  const [reading, setReading] = useState(false);
+  const [readError, setReadError] = useState<string>();
+  const [colors, setColors] = useState<string[]>([]);
+  const [tones, setTones] = useState<string[]>([]);
+  const chosenBrand = brand.filter((c) => !off.includes(c.hex));
+
+  async function upload(file: File | undefined) {
+    if (!file) return;
+    setReadError(undefined);
+    setBrand([]);
+    setOff([]);
+    if (file.size > MANUAL_MAX_BYTES) return setReadError("El PDF pesa demasiado (máximo 20 MB). Sube solo las páginas de color.");
+    setReading(true);
+    try {
+      const res = await fetch("/api/kit/manual", { method: "POST", headers: { "Content-Type": "application/pdf" }, body: file });
+      const data = (await res.json().catch(() => ({}))) as { colores?: BrandColor[]; error?: string };
+      if (!res.ok || !data.colores) setReadError(data.error ?? "No pude leer el PDF. Intenta de nuevo.");
+      else setBrand(data.colores);
+    } catch (e) {
+      setReadError(errorText(e, "No pude subir el PDF. Intenta de nuevo."));
+    } finally {
+      setReading(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Card className="flex flex-col gap-3">
+        <p className="font-extrabold">¿Tienes un manual de identidad con tus colores en PDF?</p>
+        <div className="flex gap-3">
+          <Button type="button" variant={has === "si" ? "primary" : "outline"} aria-pressed={has === "si"} onClick={() => setHas("si")}>
+            Sí, lo tengo
+          </Button>
+          <Button type="button" variant={has === "no" ? "primary" : "outline"} aria-pressed={has === "no"} onClick={() => setHas("no")}>
+            No tengo
+          </Button>
+        </div>
+      </Card>
+
+      {has === "si" && (
+        <Card className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="manual" className="text-sm font-semibold text-ink-800">
+              Sube tu manual (PDF, máximo 20 MB). Solo leemos los colores; no guardamos el archivo.
+            </label>
+            <input
+              id="manual"
+              type="file"
+              accept="application/pdf,.pdf"
+              disabled={reading}
+              onChange={(e) => (void upload(e.target.files?.[0]), (e.target.value = ""))}
+              className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-azul-50 file:px-4 file:py-2 file:font-semibold file:text-azul"
+            />
+            {reading && <LoadingOverlay title="Leyendo los colores de tu manual…" />}
+            <FormError message={readError} />
+          </div>
+
+          {brand.length > 0 && (
+            <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-3">
+              <input type="hidden" name="origen" value="manual" />
+              <p className="text-sm font-semibold">Encontramos estos colores. Quita los que no quieras usar:</p>
+              <div className="flex flex-wrap gap-2">
+                {brand.map((c) => (
+                  <label key={c.hex} className={chip}>
+                    <input type="checkbox" name="hex" value={c.hex} checked={!off.includes(c.hex)} onChange={() => setOff((cur) => (cur.includes(c.hex) ? cur.filter((x) => x !== c.hex) : [...cur, c.hex]))} className="sr-only" />
+                    <span className="size-6 rounded-full border border-ink-300" style={{ background: c.hex }} aria-hidden />
+                    <span className={cn(off.includes(c.hex) && "text-ink-400 line-through")}>
+                      {c.nombre || c.hex} <span className="font-normal text-ink-500">{c.nombre ? c.hex : ""}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <FormError message={state?.error} />
+              <Button type="submit" size="lg" disabled={pending || !chosenBrand.length} className="self-start">
+                {pending && <LoadingOverlay title="Preparando tus opciones…" />}
+                {pending ? "Preparando tus opciones…" : "Usar estos colores"}
+              </Button>
+            </form>
+          )}
+        </Card>
+      )}
+
+      {(has === "no" || (has === "si" && readError)) && (
+        <Card>
+          <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-4">
+            <input type="hidden" name="origen" value="favoritos" />
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-2 font-extrabold">¿Cuáles son tus colores favoritos?</legend>
+              <p className="text-xs text-ink-500">Elige hasta {MAX_FAVORITES}.</p>
+              <div className="flex flex-wrap gap-2">
+                {FAVORITE_COLORS.map((c) => (
+                  <label key={c.id} className={cn(chip, !colors.includes(c.id) && colors.length >= MAX_FAVORITES && "opacity-50")}>
+                    <input type="checkbox" name="color" value={c.id} checked={colors.includes(c.id)} onChange={() => setColors((cur) => pick(cur, c.id, MAX_FAVORITES))} className="sr-only" />
+                    <span className="size-6 rounded-full border border-ink-300" style={{ background: c.hex }} aria-hidden />
+                    {c.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-2 font-extrabold">¿Qué tonos te gustan?</legend>
+              <p className="text-xs text-ink-500">Elige hasta {MAX_TONES}.</p>
+              <div className="flex flex-wrap gap-2">
+                {FAVORITE_TONES.map((t) => (
+                  <label key={t.id} className={cn(chip, !tones.includes(t.id) && tones.length >= MAX_TONES && "opacity-50")}>
+                    <input type="checkbox" name="tono" value={t.id} checked={tones.includes(t.id)} onChange={() => setTones((cur) => pick(cur, t.id, MAX_TONES))} className="sr-only" />
+                    {t.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="nota-color" className="text-sm font-semibold text-ink-800">
+                ¿Algo más sobre tus colores? (opcional)
+              </label>
+              <input id="nota-color" name="nota" maxLength={200} placeholder="Por ejemplo: el verde de mi logo, nada de rosa" className="h-12 rounded-xl border border-ink-300 bg-blanco px-4 text-base outline-none focus:border-azul focus:ring-4 focus:ring-azul/15" />
+            </div>
+            <FormError message={state?.error} />
+            <Button type="submit" size="lg" disabled={pending} className="self-start">
+              {pending && <LoadingOverlay title="Preparando tus opciones…" />}
+              {pending ? "Preparando tus opciones…" : colors.length || tones.length ? "Ver mis opciones" : "No sé, sorpréndeme"}
+            </Button>
+          </form>
+        </Card>
+      )}
+    </div>
+  );
+}

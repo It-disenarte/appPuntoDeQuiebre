@@ -41,6 +41,7 @@ La skill se llama una vez por ronda (`modo: "ronda"`) y una vez al final (`modo:
     { "id": "t1", "respuesta": "si | no | ajustar", "nota": "string | null" }
   ],
   "tono_elegido": ["string"],
+  "colores_preferidos": { "origen": "manual | favoritos", "colores": ["#RRGGBB"], "tonos": ["vivos | pastel | calidos | frios | oscuros | neutros"], "nota": "string" },
   "gancho_muestra": "string (una frase suya, sacada de la auditoría o de la voz)",
   "elecciones_previas": [
     { "ronda": 1, "eligio": "A", "opcion": {} }
@@ -156,6 +157,7 @@ Cuatro opciones (A a D).
 14. **Fotos para la revelación:** siempre las sube el creador, tenga o no contenido, con esta instrucción: "Sube 3 o 4 fotos que subirías normalmente a tu Instagram, salgas o no en ellas". Así elige con qué se identifica.
 15. **Calificación de la revelación:** cada pieza se califica con 👍 o 👎. Con 👎 la app muestra chips (colores, letra, foto, texto, acomodo, elementos) y nota opcional. La skill ajusta **solo ese tipo de pieza**, nunca rehace el kit completo, y registra la preferencia en `preferencias_visuales` para que la usen carruseles (8), edición (13) y textos (6).
 16. **Hasta 4 aciertos:** la revelación se repite, ajustando solo las piezas con 👎, hasta que las 4 tengan 👍. Máximo 3 ajustes por pieza; si una sigue sin gustar, ese tipo de pieza se marca como "no usar" en `preferencias_visuales` y se reemplaza por otro estilo de portada o de título.
+17. **Sus colores mandan (`colores_preferidos`, puede venir `null`).** Tiene prioridad sobre el tono y sobre lo detectado. Con `origen: "manual"` son los colores oficiales de su marca: las opciones usan esos HEX tal cual como principal y acento, y solo se proponen fondos y textos legibles a partir de ellos. Con `origen: "favoritos"` las dos opciones de la ronda 1 parten de esos colores y tonos (puedes ajustar el valor exacto) y respetan la nota. En la ronda 2 y en los refresh no te salgas de ellos salvo que la nota lo pida.
 
 ## 6. Notas técnicas para Moy
 
@@ -212,3 +214,4 @@ Cuatro opciones (A a D).
 
 ## 8. Historial de versiones
 - **v1** (13 oct 2026): primera versión, probada con @blombito.
+- **v1** (27 nov 2026): se agrega `colores_preferidos` (manual de identidad en PDF o colores favoritos) y la regla 17.

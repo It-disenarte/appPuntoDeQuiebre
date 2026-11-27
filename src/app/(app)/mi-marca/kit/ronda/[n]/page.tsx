@@ -30,7 +30,7 @@ export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ron
 
   // No se puede saltar a una ronda cuyas anteriores no están elegidas.
   const stage = kitStage(kit);
-  if (typeof stage === "number" && n > stage) redirect(stageUrl(stage));
+  if (stage === "colores" || (typeof stage === "number" && n > stage)) redirect(stageUrl(stage));
 
   const chosen = (k: 1 | 2 | 3 | 4) => (kit.state[`r${k}` as "r1"]?.chosen ?? []) as unknown[];
   const look = lookFromChoices({
@@ -47,6 +47,12 @@ export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ron
       <PageHeader eyebrow={`Ronda ${n} de 5`} title={ROUND_TITLES[n]!} />
       <p className="text-ink-700">{INTRO[n]}</p>
       {kit.mock && <p className="rounded-xl bg-naranja-100 p-3 text-xs text-ink-900">Versión de prueba: opciones generadas con reglas, no con IA.</p>}
+
+      {n <= 2 && (
+        <Link href="/mi-marca/kit/colores" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
+          ¿Tienes manual de marca o colores favoritos? Dínoslos
+        </Link>
+      )}
 
       <Card className="flex flex-col gap-4">
         {n === 5 ? (

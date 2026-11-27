@@ -123,8 +123,9 @@ export function RoundForm({ n, tandas, look, hook, refreshes, maxRefresh, manual
           </label>
           <input id="nota" name="nota" maxLength={300} className="h-12 rounded-xl border border-ink-300 bg-blanco px-4 text-base outline-none focus:border-azul focus:ring-4 focus:ring-azul/15" />
           <Button type="submit" variant="outline" size="sm" disabled={rPending} className="self-start">
-            {rPending ? "Buscando nuevas opciones…" : `Ninguna me convence (te quedan ${left})`}
+            {rPending ? "Buscando nuevas opciones…" : "Ninguna me convence"}
           </Button>
+          <p className="text-xs text-ink-500">{left === 1 ? "Puedes pedir opciones nuevas 1 vez más en esta ronda." : `Puedes pedir opciones nuevas ${left} veces más en esta ronda.`} Después eliges de una lista.</p>
         </form>
       ) : (
         <form onSubmit={submitKeepingState(mAction)} className="flex flex-col gap-3 rounded-xl bg-ink-100 p-4">

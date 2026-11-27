@@ -15,7 +15,7 @@ export default async function FotosPage() {
   const { user } = await requireCreatorAccess();
   const [kit, overview] = await Promise.all([getKit(user.id), getOverview(user.id)]);
   const stage = kitStage(kit);
-  if (typeof stage === "number") redirect(stageUrl(stage));
+  if (typeof stage === "number" || stage === "colores") redirect(stageUrl(stage));
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
