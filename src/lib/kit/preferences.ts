@@ -45,7 +45,7 @@ export const MANUAL_MAX_BYTES = 20 * 1024 * 1024;
 const hex = z.string().regex(HEX).transform(normHex);
 
 /** Una tipografía del manual: cómo se llama allá, la que usaremos (de la lista de la app) y si es la misma. */
-export const manualFontSchema = z.object({ manual: z.string().trim().max(60), app: z.string().max(60), exacta: z.boolean().default(false) });
+export const manualFontSchema = z.object({ manual: z.string().trim().max(60), app: z.string().max(60), exacta: z.boolean().default(false), /** Se bajó de Google Fonts porque no estaba en la lista de la app. */ descargada: z.boolean().optional() });
 /** Lo que se leyó del manual además de los colores: tipografías y elementos gráficos de marca. */
 export const identidadSchema = z.object({
   tipografias: z.object({ titulos: manualFontSchema.optional(), texto: manualFontSchema.optional() }).default({}),

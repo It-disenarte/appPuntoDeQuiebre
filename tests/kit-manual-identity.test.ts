@@ -3,6 +3,7 @@ import { cleanManualExtras } from "@/lib/kit/brand-manual";
 import { manualFontPair } from "@/lib/kit/identity";
 import { sanitizeElementOptions } from "@/lib/kit/element-shapes";
 import { colorPrefsSchema, hasIdentidad, identidadSchema, parseIdentidad } from "@/lib/kit/preferences";
+import { setExtraFamilies } from "@/lib/kit/fonts";
 import { keepAllowedFonts } from "@/lib/kit/schemas";
 
 describe("lo que se lee del manual además de los colores", () => {
@@ -21,6 +22,20 @@ describe("lo que se lee del manual además de los colores", () => {
     expect(x.elementos.map((e) => e.nombre)).toEqual(["Línea"]); // sin nombre y repetidos fuera
     expect(cleanManualExtras("basura")).toEqual({ tipografias: {}, elementos: [] });
     expect(cleanManualExtras(null)).toEqual({ tipografias: {}, elementos: [] });
+  });
+  it("una letra que se bajó de Google Fonts cuenta como exacta y se avisa", () => {
+    const json = { tipografias: { titulos: { manual: "Josefin Sans Bold", familia: "Josefin Sans", parecida: "Montserrat" }, texto: null } };
+    // Sin haberla bajado, solo hay una parecida.
+    expect(cleanManualExtras(json).tipografias.titulos).toEqual({ manual: "Josefin Sans Bold", app: "Montserrat", exacta: false });
+    // Ya bajada (la app la conoce): es la exacta y se avisa que se descargó.
+    setExtraFamilies(["Josefin Sans"]);
+    try {
+      expect(cleanManualExtras(json, { titulos: { family: "Josefin Sans", downloaded: true } }).tipografias.titulos).toEqual({ manual: "Josefin Sans Bold", app: "Josefin Sans", exacta: true, descargada: true });
+      // Si ya estaba bajada de antes, también es exacta, pero no se dice «la descargamos».
+      expect(cleanManualExtras(json, { titulos: { family: "Josefin Sans", downloaded: false } }).tipografias.titulos).toEqual({ manual: "Josefin Sans Bold", app: "Josefin Sans", exacta: true });
+    } finally {
+      setExtraFamilies([]);
+    }
   });
   it("máximo 4 elementos", () => {
     const many = Array.from({ length: 9 }, (_, i) => ({ nombre: `E${i}`, descripcion: "x" }));

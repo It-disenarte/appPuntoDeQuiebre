@@ -10,6 +10,7 @@ import { runKitElements, runKitFinal, runKitRound } from "@/lib/skills";
 import { deleteObject, getObject, putObjectStream, storageConfigured } from "@/lib/storage";
 import { HEX, normHex } from "./contrast";
 import { elementColor } from "./element-colors";
+import { loadExtraFonts } from "./google-fonts";
 import { manualFontPair } from "./identity";
 import { MAX_ELEMENT_TANDAS, sanitizeElementOptions, takenIds, validForma, type ElementOption } from "./element-shapes";
 import { manualPalettes, manualTitleStyles, mockKitFinal, mockKitRound, type KitInput } from "./mock";
@@ -64,6 +65,7 @@ export type Photo = { id: string; contentType: string; size: number };
 export type KitData = { state: KitState; final: FinalKit | null; photos: Photo[]; mock: boolean; approvedAt: Date | null; updatedAt: Date | null };
 
 export async function getKit(userId: string): Promise<KitData> {
+  await loadExtraFonts();
   const [row] = await db().select().from(kitVisual).where(eq(kitVisual.userId, userId)).limit(1);
   const photos = await db().select({ id: kitPhotos.id, contentType: kitPhotos.contentType, size: kitPhotos.size }).from(kitPhotos).where(eq(kitPhotos.userId, userId)).orderBy(kitPhotos.createdAt);
   const parsed = stateSchema.safeParse(row?.state ?? {});

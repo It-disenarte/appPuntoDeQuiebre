@@ -35,10 +35,21 @@ export const ALL_FONTS: readonly string[] = [...new Set<string>([...TITLE_FONTS,
 const norm = (s: string) => s.trim().toLowerCase();
 const byName = (list: readonly string[], name: string) => list.find((f) => norm(f) === norm(name)) ?? null;
 
+/**
+ * Familias de Google Fonts que se bajaron a pedido (por un manual de identidad), ya guardadas en nuestro almacenamiento.
+ * Las carga el servidor (src/lib/kit/google-fonts.ts); en el navegador siempre está vacía.
+ */
+let extra: readonly string[] = [];
+export const setExtraFamilies = (list: readonly string[]) => {
+  extra = list;
+};
+
 /** Devuelve el nombre canónico si la familia está permitida para títulos; si no, null. */
-export const titleFont = (name: string) => byName(ALL_FONTS, name);
+export const titleFont = (name: string) => byName(ALL_FONTS, name) ?? byName(extra, name);
 /** Devuelve el nombre canónico si la familia está permitida para texto; si no, null. */
-export const textFont = (name: string) => byName(TEXT_FONTS, name);
+export const textFont = (name: string) => byName(TEXT_FONTS, name) ?? byName(extra, name);
+/** ¿Está en la lista fija de la app? (las demás se sirven desde el almacenamiento). */
+export const isBuiltInFont = (name: string) => byName(ALL_FONTS, name) !== null;
 
 /** Cursivas o inclinadas, que algunas creadoras descartan: sirve para avisarlo en pantalla. */
 export const SCRIPT_FONTS = new Set(["Pacifico", "Caveat", "Permanent Marker", "Rock Salt", "Lobster", "Dancing Script", "Shrikhand", "Kaushan Script", "Great Vibes"]);
@@ -47,6 +58,8 @@ export const SCRIPT_FONTS = new Set(["Pacifico", "Caveat", "Permanent Marker", "
 export const fontStack = (name: string) => `"${name}", system-ui, sans-serif`;
 
 export const KIT_FONTS_CSS = "/fonts/kit/kit-fonts.css";
+/** Hoja con las familias bajadas de Google Fonts a pedido (se arma al momento). */
+export const KIT_EXTRA_FONTS_CSS = "/api/kit/fuentes.css";
 
 /** Pares sugeridos (título + texto) para los modos de prueba y el selector manual. */
 export const FONT_PAIRS = [

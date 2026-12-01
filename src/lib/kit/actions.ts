@@ -8,6 +8,7 @@ import { requireCreatorAccess } from "@/lib/auth/gates";
 import { HOUR, rateLimit } from "@/lib/rate";
 import { getClientIp } from "@/lib/request";
 import { PIECE_IDS, VOTE_REASONS, type PieceId } from "./schemas";
+import { loadExtraFonts } from "./google-fonts";
 import { colorPrefsSchema, favoritesPrefs, parseIdentidad } from "./preferences";
 import { stageUrl } from "./stage";
 import { chooseElements, chooseManual, chooseOptions, deletePhoto, ensureElements, ensureRound, fillDefaults, refreshElements, getKit, kitStage, refreshRound, resetKit, saveColorPrefs, startReveal, submitVotes, type VoteInput } from "./service";
@@ -58,6 +59,7 @@ export async function saveColorPrefsAction(_prev: KitActionState, fd: FormData):
   const all = (k: string) => fd.getAll(k).filter((v): v is string => typeof v === "string");
   let prefs;
   // Tipografías y elementos que se leyeron del manual y la persona dejó marcados.
+  await loadExtraFonts();
   const identidad = parseIdentidad(str(fd, "extras"));
   if (str(fd, "origen") === "manual") {
     const parsed = colorPrefsSchema.safeParse({ origen: "manual", colores: all("hex"), ...(identidad ? { identidad } : {}) });

@@ -28,7 +28,8 @@ function Found({ identidad, off, setOff }: { identidad: Identidad; off: string[]
               <input type="checkbox" checked={!off.includes(key)} onChange={() => toggle(key)} className="sr-only" />
               <span className={cn("min-w-0", off.includes(key) && "text-fg-faint line-through")}>
                 {label}: <span className="font-bold">{f.manual}</span>
-                {!f.exacta && <span className="block text-xs font-normal text-muted">No la tenemos; usaremos {f.app}, la más parecida.</span>}
+                {f.descargada && <span className="block text-xs font-normal text-muted">La descargamos de Google Fonts para ti.</span>}
+                {!f.exacta && <span className="block text-xs font-normal text-muted">No está en Google Fonts (suele ser de pago); usaremos {f.app}, la más parecida.</span>}
               </span>
             </label>
           ))}
