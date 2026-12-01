@@ -4,7 +4,7 @@
 export default function GlobalError({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
   return (
     <html lang="es-MX">
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#F2F3F7", color: "#14161B" }}>
+      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#FFFFFF", color: "#14161B" }}>
         <div role="alert" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 32, textAlign: "center" }}>
           <h1 style={{ fontSize: 28, margin: 0 }}>Estamos teniendo algunos problemas</h1>
           <p style={{ maxWidth: 420, margin: 0, color: "#4A5060" }}>Algo no salió como esperábamos, pero tu información está a salvo. Intenta de nuevo en un momento.</p>
