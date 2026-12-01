@@ -164,7 +164,7 @@ export function ColorsForm() {
                 ))}
               </div>
               {hasIdentidad(identidad) && <Found identidad={identidad} off={offExtras} setOff={setOffExtras} />}
-              {hasIdentidad(identidad) && <p className="text-xs text-muted">Las tipografías y los elementos que dejes marcados te aparecen ya elegidos en sus rondas, para que los revises.</p>}
+              {hasIdentidad(identidad) && <p className="text-xs text-muted">Las tipografías y los elementos que dejes marcados se toman tal cual: esas rondas quedan listas. Si quieres cambiarlos, entras a su ronda después.</p>}
               <FormError message={state?.error} />
               <Button type="submit" size="lg" disabled={pending || !chosenBrand.length} className="self-start">
                 {pending && <LoadingOverlay title="Preparando tus opciones…" />}

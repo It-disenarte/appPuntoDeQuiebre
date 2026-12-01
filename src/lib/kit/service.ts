@@ -194,12 +194,15 @@ export async function saveColorPrefs(userId: string, prefs: ColorPrefs): Promise
   const next: KitState = { ...k.state, preferencias: prefs };
   delete next.r1;
   delete next.r2;
-  // Si el manual trae tipografías o elementos, esas rondas se vuelven a armar para que los revise.
+  // Si el manual trae tipografías o elementos, esas rondas se vuelven a armar con lo del manual.
   if (hasIdentidad(prefs.identidad)) {
     delete next.r3;
     delete next.r5;
     delete next.elementos;
   }
+  // Las tipografías de su manual se toman tal cual: la ronda 3 queda elegida (puede cambiarla entrando a ella).
+  const pair = manualFontPair(prefs.identidad?.tipografias, []);
+  if (pair) next.r3 = { tandas: [[pair]], chosen: [pair], refreshes: 0 };
   delete next.final;
   delete next.votes;
   const ok = await saveState(userId, k.updatedAt, next, k.mock, false);
@@ -346,7 +349,10 @@ export async function ensureElements(userId: string, name: string): Promise<{ ro
   if (existing && existing.tandas.length > 0) return { round: existing };
   const t = await elementTanda(userId, name, k, [], null);
   const round: Round = { tandas: [t.options], chosen: null, refreshes: 0 };
-  const ok = await saveState(userId, k.updatedAt, { ...k.state, r5: round }, k.mock || t.mock);
+  // Los elementos de su manual se toman tal cual (con el color que sugiere su paleta); puede cambiarlos entrando a la ronda.
+  const fromManual = t.options.filter((o) => o.delManual).slice(0, MAX_ELEMENTS);
+  const taken = fromManual.length && !k.state.elementos ? { elementos: fromManual.map((o) => ({ id: o.id, color: null, nombre: o.nombre, ...(o.forma ? { forma: o.forma } : {}) })) } : {};
+  const ok = await saveState(userId, k.updatedAt, { ...k.state, r5: round, ...taken }, k.mock || t.mock);
   if (!ok) return { round: (await getKit(userId)).state.r5 ?? round, error: CONFLICT };
   return { round };
 }

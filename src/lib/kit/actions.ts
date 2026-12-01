@@ -22,11 +22,13 @@ const round = (fd: FormData) => z.coerce.number().int().min(1).max(5).parse(fd.g
 
 /** Va a lo que sigue; si es una ronda con IA todavía sin generar, la genera aquí (nunca al abrir la página). */
 async function goNext(userId: string, name: string): Promise<never> {
-  const stage = kitStage(await getKit(userId));
+  let stage = kitStage(await getKit(userId));
   if (typeof stage === "number" && stage <= 5) {
     try {
       if (stage === 5) await ensureElements(userId, name);
       else await ensureRound(userId, name, stage as 1 | 2 | 3 | 4);
+      // Si la ronda ya quedó resuelta con lo de su manual, se sigue a la que toca.
+      stage = kitStage(await getKit(userId));
     } catch {
       // La página de la ronda ofrece "Empezar" otra vez.
     }
