@@ -99,7 +99,7 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
             <SelectField label="Diseño" id={`plantilla-${slide.n}`} name="plantilla" defaultValue={slide.plantilla} options={TEMPLATE_OPTIONS} />
           </div>
           <div className="flex items-center gap-3">
-            <Button type="submit" size="sm" disabled={editPending}>
+            <Button type="submit" variant="outline" size="sm" disabled={editPending}>
               {editPending ? "Guardando…" : "Guardar cambios"}
             </Button>
             {edit?.ok && <span className="text-xs text-stage-won-fg">Guardado</span>}
@@ -147,7 +147,7 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
               </ul>
             )}
             <div className="flex flex-wrap items-center gap-2">
-              <label className="tap inline-flex cursor-pointer items-center gap-2 rounded-md border border-line-input bg-card px-4 text-sm font-semibold">
+              <label className="btn btn-secondary cursor-pointer">
                 <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} disabled={busy} />
                 <Icon name="imagePlus" className="size-4" aria-hidden /> {busy ? "Subiendo…" : image ? "Cambiar imagen" : "Subir imagen"}
               </label>

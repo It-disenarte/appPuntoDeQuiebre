@@ -102,7 +102,7 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
             Cuentagotas en pantalla
           </Button>
         )}
-        <label className="tap inline-flex h-9 cursor-pointer items-center rounded-md border border-line-input bg-card px-4 text-sm font-semibold">
+        <label className="btn btn-secondary cursor-pointer">
           Cuentagotas en una foto
           <input type="file" accept="image/*" className="sr-only" onChange={(e) => (void openPhoto(e.target.files?.[0]), (e.target.value = ""))} />
         </label>

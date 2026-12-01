@@ -63,7 +63,7 @@ export function ReportView({ explanation, cuenta, mock }: { explanation: Explana
         </div>
       )}
       {explanation.siguiente_paso && (
-        <div className="glass-card rounded-lg border border-l-4 border-line border-l-accent p-5 shadow-card">
+        <div className="glass-card rounded-lg border border-line p-5 shadow-card">
           <p className="rotulo text-muted">Tu siguiente paso</p>
           <p className="mt-1 font-semibold">{explanation.siguiente_paso}</p>
         </div>

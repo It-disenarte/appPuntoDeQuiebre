@@ -154,7 +154,7 @@ export function InterviewStep({ id, interview, previous }: { id: string; intervi
           <legend className="text-sm font-semibold">{estilo.texto}</legend>
           <div className="flex flex-wrap gap-2">
             {[...estilo.opciones, "elige_por_mi"].map((o) => (
-              <label key={o} className={cn("tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none", est === o ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-hover")}>
+              <label key={o} className="opcion tap">
                 <input type="radio" name="estilo" value={o} checked={est === o} onChange={() => setEst(o)} className="sr-only" />
                 {o === "elige_por_mi" ? "Elige por mí" : o}
                 {estilo.recomendada === o && " ★"}
@@ -169,7 +169,7 @@ export function InterviewStep({ id, interview, previous }: { id: string; intervi
           <legend className="text-sm font-semibold">{q("ambiente")!.texto}</legend>
           <div className="flex flex-wrap gap-2">
             {q("ambiente")!.opciones.map((o) => (
-              <label key={o} className="tap inline-flex cursor-pointer items-center rounded-md border border-line-input bg-card px-4 text-sm font-semibold has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco">
+              <label key={o} className="opcion tap">
                 <input type="checkbox" name="ambiente" value={o} className="sr-only" />
                 {o}
               </label>

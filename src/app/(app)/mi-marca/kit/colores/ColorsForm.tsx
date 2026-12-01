@@ -52,10 +52,10 @@ export function ColorsForm() {
       <Card className="flex flex-col gap-3">
         <p className="font-semibold">¿Tienes un manual de identidad con tus colores en PDF?</p>
         <div className="flex gap-3">
-          <Button type="button" variant={has === "si" ? "primary" : "outline"} aria-pressed={has === "si"} onClick={() => setHas("si")}>
+          <Button type="button" variant="outline" aria-pressed={has === "si"} onClick={() => setHas("si")}>
             Sí, lo tengo
           </Button>
-          <Button type="button" variant={has === "no" ? "primary" : "outline"} aria-pressed={has === "no"} onClick={() => setHas("no")}>
+          <Button type="button" variant="outline" aria-pressed={has === "no"} onClick={() => setHas("no")}>
             No tengo
           </Button>
         </div>

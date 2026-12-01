@@ -51,7 +51,7 @@ export default async function MiMarcaPage() {
   return (
     <div className="flex flex-col gap-4">
       <header className="flex items-center gap-4">
-        <span className="grid size-16 shrink-0 place-items-center rounded-full bg-accent text-xl font-semibold text-blanco" aria-hidden>
+        <span className="grid size-16 shrink-0 place-items-center rounded-full bg-nav-active-bg text-xl font-semibold text-nav-active-fg" aria-hidden>
           {initials(user.name)}
         </span>
         <div className="min-w-0 flex-1">

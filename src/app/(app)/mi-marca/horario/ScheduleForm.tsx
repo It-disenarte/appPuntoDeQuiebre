@@ -8,7 +8,7 @@ import { DAYS, DURATIONS, LIGHTS, MOMENTS, PLACES, type ScheduleAnswers } from "
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
 
 type Opt = { value: string; label: string };
-const chip = "tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-accent-fg border-line-input bg-card text-ink hover:bg-hover";
+const chip = "opcion tap";
 
 function Multi({ legend, name, options, defaults }: { legend: string; name: string; options: readonly Opt[]; defaults: string[] }) {
   return (

@@ -180,7 +180,7 @@ export function RoundForm({ n, tandas, look, hook, refreshes, maxRefresh, manual
               ))}
             </select>
           )}
-          <Button type="submit" size="sm" disabled={mPending} className="self-start">
+          <Button type="submit" variant="outline" size="sm" disabled={mPending} className="self-start">
             {mPending ? "Guardando…" : "Usar esta"}
           </Button>
         </form>

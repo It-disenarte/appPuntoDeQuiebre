@@ -15,7 +15,7 @@ export function WhereToFind() {
     <ol className="flex flex-col gap-3">
       {STEPS.map((s, i) => (
         <li key={s.title} className="flex gap-3 rounded-lg bg-hover p-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-blanco" aria-hidden>
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-nav-active-bg text-nav-active-fg" aria-hidden>
             <Icon name={s.icon} size={19} />
           </span>
           <div>

@@ -28,7 +28,7 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
       <section className="flex flex-col gap-2 rounded-lg bg-card p-4" id="edicion" aria-label="Edición automática">
         <h2 className="font-semibold">Edición automática · Pro</h2>
         <p className="text-sm text-muted">En el plan Pro cortamos silencios y muletillas, ponemos subtítulos con tu estilo, acercamientos y el gancho en pantalla, y te damos una portada. Hasta {quota.limit} videos al mes.</p>
-        <Link href="/mi-marca" className="tap inline-flex items-center self-start rounded-md bg-card px-5 text-sm font-semibold text-ink">
+        <Link href="/mi-marca" className="btn btn-primary self-start">
           Conocer el plan Pro
         </Link>
       </section>
@@ -227,7 +227,7 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
             </div>
           </details>
 
-          {plan.sugerencia_audio && <p className="text-xs text-muted">🎵 {plan.sugerencia_audio} (no ponemos música: la agregas al publicar.)</p>}
+          {plan.sugerencia_audio && <p className="text-xs text-muted">Audio sugerido: {plan.sugerencia_audio} (no ponemos música: la agregas al publicar.)</p>}
           <div className="flex flex-wrap items-start gap-3">
             <RenderButton pieceId={pieceId} />
           </div>
@@ -241,15 +241,15 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
           <video src={`/api/grabaciones/editado/${pieceId}`} controls playsInline preload="metadata" className="mx-auto aspect-9/16 max-h-[60dvh] w-auto max-w-full rounded-lg bg-video" />
           <p className="text-xs text-muted">{edit.outputSeconds ?? 0} s · listo para publicar</p>
           <div className="flex flex-wrap items-center gap-3">
-            <a href={`/api/grabaciones/editado/${pieceId}?descargar=1`} className="tap inline-flex items-center rounded-md bg-card px-5 text-sm font-semibold text-ink">
+            <a href={`/api/grabaciones/editado/${pieceId}?descargar=1`} className="btn btn-primary">
               Descargar video editado
             </a>
             {edit.coverKey && (
-              <a href={`/api/grabaciones/editado/${pieceId}?que=portada&descargar=1`} className="tap inline-flex items-center rounded-md border border-line-input px-5 text-sm font-semibold">
+              <a href={`/api/grabaciones/editado/${pieceId}?que=portada&descargar=1`} className="btn btn-secondary">
                 Descargar portada
               </a>
             )}
-            <Link href={`/semana/${pieceId}`} className="tap inline-flex items-center rounded-md border border-line-input px-5 text-sm font-semibold">
+            <Link href={`/semana/${pieceId}`} className="btn btn-secondary">
               Seguir a mis textos
             </Link>
           </div>

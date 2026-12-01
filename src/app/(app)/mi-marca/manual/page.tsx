@@ -64,7 +64,7 @@ function SectionBody({ id, m }: { id: SectionId; m: BrujulaV2 }) {
         <ol className="flex flex-col gap-3">
           {m.pilares.map((p, i) => (
             <li key={p.nombre} className="flex gap-3">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-blanco">{i + 1}</span>
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-nav-active-bg text-sm font-semibold text-nav-active-fg">{i + 1}</span>
               <div>
                 <p className="font-semibold">
                   {p.nombre} <Chip>{p.categoria_dominante}</Chip>
@@ -165,7 +165,7 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
   const next = overview.next?.href === "/mi-marca/kit" && overview.hasVoiceProfile ? { href: "/mi-marca/voz", text: "Revisa tu voz" } : overview.next;
   // Va arriba y también al final, para no tener que regresar hasta el inicio.
   const nextStep = approved && next && (
-    <div className="flex flex-col gap-2 rounded-lg border-2 border-accent bg-nav-active-bg p-4">
+    <div className="flex flex-col gap-2 glass-card rounded-lg border border-line p-4 shadow-card">
       <p className="text-sm font-semibold">Siguiente paso de tu alta</p>
       <ButtonLink href={next.href} size="lg" className="self-start">
         {next.text} →

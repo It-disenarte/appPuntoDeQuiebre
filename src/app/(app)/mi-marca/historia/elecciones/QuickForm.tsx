@@ -22,11 +22,7 @@ function Chips({ legend, hint, name, options, initial, max }: { legend: string; 
           return (
             <label
               key={o.value}
-              className={cn(
-                "tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none",
-                on ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover",
-                !on && selected.length >= limit && "opacity-50",
-              )}
+              className={cn("opcion tap", !on && selected.length >= limit && "opacity-50")}
             >
               <input type="checkbox" name={name} value={o.value} checked={on} onChange={() => toggle(o.value)} className="sr-only" />
               {o.label}

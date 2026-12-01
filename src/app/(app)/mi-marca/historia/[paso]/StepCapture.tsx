@@ -221,10 +221,7 @@ export function StepCapture({ step, initialText, initialChoice }: { step: Step; 
             {STORY_CHOICES.map((c) => (
               <label
                 key={c.value}
-                className={cn(
-                  "tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none",
-                  choice === c.value ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover",
-                )}
+                className="opcion tap"
               >
                 <input type="radio" name="choicePick" value={c.value} checked={choice === c.value} onChange={() => setChoice(c.value)} className="sr-only" />
                 {c.label}
@@ -234,7 +231,7 @@ export function StepCapture({ step, initialText, initialChoice }: { step: Step; 
         </fieldset>
       )}
 
-      <div role="tablist" aria-label="Cómo responder" className="flex gap-1 self-start rounded-full bg-track p-1">
+      <div role="tablist" aria-label="Cómo responder" className="segmented self-start">
         {(["voz", "texto"] as const).map((m) => (
           <button
             key={m}
@@ -242,7 +239,7 @@ export function StepCapture({ step, initialText, initialChoice }: { step: Step; 
             type="button"
             aria-selected={mode === m}
             onClick={() => setMode(m)}
-            className={cn("tap rounded-md px-4 text-sm font-semibold", mode === m ? "bg-card text-ink shadow-card" : "text-muted")}
+            className={cn("tap rounded-md px-4 text-sm font-semibold", mode === m ? "text-ink" : "text-muted")}
           >
             {m === "voz" ? "Hablar" : "Escribir"}
           </button>

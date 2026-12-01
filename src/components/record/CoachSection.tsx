@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Poller } from "@/components/metrics/Poller";
 import { RequestReviewForm } from "@/components/record/CoachForms";
 import { Button } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import { declineReviewAction, voteImprovementAction } from "@/lib/coach/actions";
 import { AREA_LABEL, MAX_REVIEWS_PER_VIDEO } from "@/lib/coach/schemas";
 import { hasNewTake, listReviews, monthlyQuota, parseResult } from "@/lib/coach/service";
@@ -86,12 +87,12 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
                 <form action={voteImprovementAction} className="flex items-center gap-2">
                   <input type="hidden" name="review" value={r.id} />
                   <input type="hidden" name="i" value={i} />
-                  <Button type="submit" name="voto" value="si" size="sm" variant={votes[String(i)]?.voto === "si" ? "light" : "ghost"} className="text-ink" aria-label="Me sirvió" aria-pressed={votes[String(i)]?.voto === "si"}>
-                    👍
-                  </Button>
-                  <Button type="submit" name="voto" value="no" size="sm" variant={votes[String(i)]?.voto === "no" ? "light" : "ghost"} className="text-ink" aria-label="No me sirvió" aria-pressed={votes[String(i)]?.voto === "no"}>
-                    👎
-                  </Button>
+                  <button type="submit" name="voto" value="si" className="opcion" aria-label="Me sirvió" aria-pressed={votes[String(i)]?.voto === "si"}>
+                    <Icon name="thumbUp" />
+                  </button>
+                  <button type="submit" name="voto" value="no" className="opcion" aria-label="No me sirvió" aria-pressed={votes[String(i)]?.voto === "no"}>
+                    <Icon name="thumbDown" />
+                  </button>
                 </form>
               </div>
             ))}
@@ -112,11 +113,11 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
           {last.numero < MAX_REVIEWS_PER_VIDEO && !canSecond && parseResult(last.result)?.veredicto === "otra_toma_opcional" && (
             <p className="text-xs text-muted">Si quieres otra toma, vuelve a grabar las partes que quieras y aquí podrás pedir tu segunda revisión.</p>
           )}
-          <Link href={`/semana/${pieceId}`} className="tap inline-flex items-center rounded-md bg-card px-4 text-sm font-semibold text-ink">
+          <Link href={`/semana/${pieceId}`} className="btn btn-primary">
             Seguir a mis textos
           </Link>
           {sub?.plan === "pro" && (
-            <a href="#edicion" className="tap inline-flex items-center rounded-md border border-line-input px-4 text-sm font-semibold">
+            <a href="#edicion" className="btn btn-secondary">
               Ir a la edición automática
             </a>
           )}

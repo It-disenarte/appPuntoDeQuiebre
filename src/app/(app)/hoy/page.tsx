@@ -76,7 +76,7 @@ export default async function HoyPage() {
       />
       <p className="-mt-2 text-sm text-muted italic">{phrase}</p>
       {metricsPending && !nextStep && (
-        <Card data-tour="metricas-pendientes" className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-accent">
+        <Card data-tour="metricas-pendientes" className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-semibold">Pásame tus métricas de {monthName(metricPeriod)}</p>
             <p className="text-sm text-muted">Unas capturas de las estadísticas de tu Instagram y te explico cómo te fue. Te digo dónde encontrarlas.</p>
@@ -87,7 +87,7 @@ export default async function HoyPage() {
         </Card>
       )}
       {nextStep && (
-        <Card data-tour="siguiente-paso" className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-accent">
+        <Card data-tour="siguiente-paso" className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-semibold">Lo primero: arma tu marca</p>
             <p className="text-sm text-muted">
@@ -117,8 +117,8 @@ export default async function HoyPage() {
           </Card>
 
           {todays.length > 0 ? (
-            todays.map((p) => (
-              <Card key={p.id} data-tour="tarea" className="border-l-4 border-l-accent">
+            todays.map((p, i) => (
+              <Card key={p.id} data-tour="tarea">
                 <p className="rotulo text-muted">Tarea de hoy</p>
                 <h2 className="titular mt-1.5 text-lg">
                   {p.kind === "video" ? "Publica tu video" : "Publica tu carrusel"}: {p.topic}
@@ -128,7 +128,7 @@ export default async function HoyPage() {
                   <Chip>{p.type === "prueba" ? "Prueba" : "Probado"}</Chip>
                 </div>
                 <p className="mt-3 text-[13px] text-muted tabular-nums">A las {p.publishTime} h</p>
-                <ButtonLink href={`/semana/${p.id}`} className="mt-3">
+                <ButtonLink href={`/semana/${p.id}`} variant={i === 0 && !nextStep && !metricsPending ? "primary" : "outline"} className="mt-3">
                   Ver guion y textos
                 </ButtonLink>
               </Card>

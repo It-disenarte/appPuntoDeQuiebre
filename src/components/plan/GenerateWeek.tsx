@@ -34,7 +34,7 @@ export function GenerateWeek({ week, topics, label }: { week: string; topics: st
           {all.map((t) => {
             const on = picked.includes(t);
             return (
-              <label key={t} className={cn("tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none", on ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover", !on && picked.length >= 3 && "opacity-50")}>
+              <label key={t} className={cn("opcion tap", !on && picked.length >= 3 && "opacity-50")}>
                 <input type="checkbox" name="temas" value={t} checked={on} onChange={() => toggle(t)} className="sr-only" />
                 {t}
               </label>
@@ -65,7 +65,7 @@ export function GenerateWeek({ week, topics, label }: { week: string; topics: st
         <summary className="cursor-pointer text-sm font-semibold">¿Algún tipo de historia que no quieras ver? (se apaga 4 semanas)</summary>
         <div className="mt-3 flex flex-wrap gap-2">
           {STORY_LIBRARY.map((t) => (
-            <label key={t.tipo} className="tap inline-flex cursor-pointer items-center rounded-md border border-line-input bg-card px-3 text-xs font-semibold has-[:checked]:border-danger has-[:checked]:bg-tint-red-bg has-[:checked]:text-danger">
+            <label key={t.tipo} className="btn btn-secondary cursor-pointer">
               <input type="checkbox" name="apagar" value={t.tipo} className="sr-only" />
               {t.tipo}
             </label>

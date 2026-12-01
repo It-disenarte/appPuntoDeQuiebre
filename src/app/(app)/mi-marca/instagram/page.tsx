@@ -50,7 +50,7 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
           </ul>
           {canConnect() ? (
             // Es una ruta que redirige al sitio de Instagram: se usa un enlace normal (no navegación interna de Next).
-            <a href="/api/instagram/connect" className="tap inline-flex items-center self-start rounded-md bg-accent px-5 text-sm font-semibold text-blanco">
+            <a href="/api/instagram/connect" className="btn btn-primary self-start">
               Conectar mi Instagram
             </a>
           ) : (

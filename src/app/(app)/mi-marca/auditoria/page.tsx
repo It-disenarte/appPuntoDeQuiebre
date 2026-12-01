@@ -70,7 +70,7 @@ export default async function AuditoriaPage() {
                   <form action={voteCardAction} className="flex flex-wrap items-center gap-2">
                     <input type="hidden" name="tarjeta" value={t.id} />
                     {(["si", "no", "ajustar"] as const).map((v) => (
-                      <Button key={v} type="submit" name="voto" value={v} size="sm" variant={votes[t.id]?.voto === v ? "primary" : "outline"} aria-pressed={votes[t.id]?.voto === v}>
+                      <Button key={v} type="submit" name="voto" value={v} size="sm" variant="outline" aria-pressed={votes[t.id]?.voto === v}>
                         {v === "si" ? "Sí" : v === "no" ? "No" : "Ajustar"}
                       </Button>
                     ))}

@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { Button, cn, FormError } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import { submitKeepingState } from "@/lib/form-submit";
 import { voteSectionAction, type BrujulaState } from "@/lib/brujula/actions";
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
@@ -23,14 +24,14 @@ export function VoteForm({ section, adjustmentsLeft }: { section: string; adjust
           <input type="hidden" name="section" value={section} />
           <input type="hidden" name="vote" value="si" />
           <Button type="submit" variant="primary" size="sm" disabled={pending}>
-            👍 Me gusta
+            <Icon name="thumbUp" size={16} /> Me gusta
           </Button>
         </form>
         <Button type="button" variant="outline" size="sm" disabled={!canAdjust} aria-pressed={open === "ajustar"} onClick={() => setOpen(open === "ajustar" ? null : "ajustar")}>
-          ✏️ Ajuste corto
+          <Icon name="pencil" size={16} /> Ajuste corto
         </Button>
         <Button type="button" variant="outline" size="sm" disabled={!canAdjust} aria-pressed={open === "no"} onClick={() => setOpen(open === "no" ? null : "no")}>
-          👎 No me representa
+          <Icon name="thumbDown" size={16} /> No me representa
         </Button>
       </div>
       {!canAdjust && <p className="text-xs text-muted">Ya usaste los 3 ajustes de esta sección. Aprueba esta versión para continuar.</p>}

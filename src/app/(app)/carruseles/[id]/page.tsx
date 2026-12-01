@@ -155,7 +155,7 @@ async function CarouselEditor({ userId, id, row, content }: { userId: string; id
                 <form key={o.id} action={setBackgroundAction}>
                   <input type="hidden" name="id" value={id} />
                   <input type="hidden" name="fondo" value={o.id} />
-                  <Button type="submit" variant={on ? "primary" : "outline"} size="sm" aria-pressed={on}>
+                  <Button type="submit" variant="outline" size="sm" aria-pressed={on}>
                     {o.nombre || o.id}
                   </Button>
                 </form>

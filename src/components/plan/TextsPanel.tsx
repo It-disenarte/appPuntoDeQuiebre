@@ -19,7 +19,7 @@ export function GenerateTexts({ id, again }: { id: string; again?: boolean }) {
     <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-2">
       <FormError message={state?.error} />
       <input type="hidden" name="id" value={id} />
-      <Button type="submit" variant={again ? "outline" : "primary"} size={again ? "sm" : "md"} disabled={pending} className="self-start">
+      <Button type="submit" variant="outline" size={again ? "sm" : "md"} disabled={pending} className="self-start">
         {pending && <LoadingOverlay title="Escribiendo tus textos…" />}{pending ? "Escribiendo tus textos…" : again ? "Volver a escribir los textos" : "Escribir los textos de publicación"}
       </Button>
     </form>
@@ -41,7 +41,7 @@ function CopyButton({ text, onCopied }: { text: string; onCopied: () => void }) 
           /* el navegador no permitió copiar */
         }
       }}
-      className="tap inline-flex items-center gap-1.5 rounded-md border border-line-input bg-card px-3 text-sm font-semibold hover:bg-track/60"
+      className="btn btn-secondary"
     >
       {done ? <Icon name="check" className="size-4" aria-hidden /> : <Icon name="copy" className="size-4" aria-hidden />}
       {done ? "Copiado" : "Copiar"}
@@ -52,12 +52,12 @@ function CopyButton({ text, onCopied }: { text: string; onCopied: () => void }) 
 function Review({ id, net, vote }: { id: string; net: Net; vote?: "si" | "editado" | "no" }) {
   const [state, action, pending] = useActionState<PlanActionState, FormData>(reviewTextsAction, undefined);
   const send = submitKeepingState(action);
-  const btn = (voto: "si" | "no", label: string) => (
+  const btn = (voto: "si" | "no", label: React.ReactNode) => (
     <form onSubmit={send} className="inline">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="network" value={net} />
       <input type="hidden" name="voto" value={voto} />
-      <button type="submit" disabled={pending} className={cn("tap rounded-md border px-3 text-sm font-semibold", vote === voto ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-track/60")}>
+      <button type="submit" disabled={pending} className="opcion tap" aria-pressed={vote === voto} aria-label={voto === "si" ? "Me gusta" : "No me gusta"}>
         {label}
       </button>
     </form>
@@ -65,9 +65,9 @@ function Review({ id, net, vote }: { id: string; net: Net; vote?: "si" | "editad
   return (
     <div className="flex flex-wrap items-center gap-2">
       <FormError message={state?.error} />
-      {btn("si", "👍")}
-      {btn("no", "👎")}
-      {vote === "editado" && <Chip tone="azul">✏️ Editado</Chip>}
+      {btn("si", <Icon name="thumbUp" />)}
+      {btn("no", <Icon name="thumbDown" />)}
+      {vote === "editado" && <Chip tone="azul">Editado</Chip>}
     </div>
   );
 }
@@ -123,8 +123,8 @@ function NetworkCard({ id, net, block, view }: { id: string; net: Net; block: Bl
       {block.extra && <p className="text-xs text-muted">{block.extra}</p>}
       <div className="flex flex-wrap items-center gap-2">
         {!editing && (
-          <button type="button" onClick={() => setEditing(true)} className="tap rounded-md border border-line-input bg-card px-3 text-sm font-semibold hover:bg-track/60">
-            ✏️ Editar
+          <button type="button" onClick={() => setEditing(true)} className="btn btn-secondary btn-sm">
+            <Icon name="pencil" size={16} /> Editar
           </button>
         )}
         {view.modo === "aprendizaje" && <Review id={id} net={net} vote={view.votos[net]} />}

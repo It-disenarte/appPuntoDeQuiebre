@@ -52,7 +52,7 @@ export function AppShell({
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <div data-theme={dark ? "dark" : undefined} className={cn("min-h-dvh", dark && "bg-canvas text-ink")}>
+    <div data-theme={dark ? "dark" : undefined} className={cn("min-h-dvh", dark && "luces bg-canvas text-ink")}>
       {/* Menú lateral en computadora */}
       <aside className="nav-side glass-layer fixed inset-y-0 left-0 z-30 hidden w-sidebar flex-col border-r px-3 pt-4 pb-3 lg:flex">
         <Link href="/hoy" className="flex h-10 items-center px-1.5" aria-label="Inicio">

@@ -74,7 +74,7 @@ export function InstallPrompt() {
             <p className="mt-1 text-muted">Grabas mejor y recibes tus recordatorios.</p>
             <button
               type="button"
-              className="tap mt-3 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-fg"
+              className="btn btn-secondary btn-sm mt-3"
               onClick={async () => {
                 if (!deferred) return;
                 await deferred.prompt();

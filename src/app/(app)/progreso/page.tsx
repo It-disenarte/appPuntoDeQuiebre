@@ -32,7 +32,7 @@ export default async function ProgresoPage() {
       <PageHeader eyebrow={latest ? `Informe de ${monthName(latest.period)}` : "Tus métricas"} title="Tu progreso" />
 
       {!doneThisMonth && (
-        <Card data-tour="informe" className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-accent">
+        <Card data-tour="informe" className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-semibold">Pásame tus métricas de {monthName(pending.period)}</p>
             <p className="text-sm text-muted">Unas capturas de tu perfil y te explico cómo te fue. Te digo dónde encontrarlas.</p>

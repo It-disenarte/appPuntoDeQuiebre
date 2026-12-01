@@ -152,7 +152,7 @@ export default async function GrabarPage({ searchParams }: PageProps<"/grabar">)
                   <ButtonLink href={`/semana/${piece.id}`} variant="accent">
                     Seguir a mis textos
                   </ButtonLink>
-                  <a href={edited ? `/api/grabaciones/editado/${piece.id}?descargar=1` : `/api/grabaciones/video/${piece.id}?descargar=1`} className="tap inline-flex h-11 items-center rounded-md border border-line-input px-5 text-[0.9375rem] font-semibold">
+                  <a href={edited ? `/api/grabaciones/editado/${piece.id}?descargar=1` : `/api/grabaciones/video/${piece.id}?descargar=1`} className="btn btn-secondary">
                     Descargar video
                   </a>
                 </div>
@@ -167,7 +167,7 @@ export default async function GrabarPage({ searchParams }: PageProps<"/grabar">)
       <PageHeader dark eyebrow={`Video · ${dayLabel(piece.day)}`} title={piece.topic} />
       <PieceJourney steps={steps} />
 
-      <section className="glass-card flex flex-col gap-2 rounded-lg border border-l-4 border-line border-l-accent p-4 shadow-card" aria-label="Lo que toca ahora">
+      <section className="glass-card flex flex-col gap-2 rounded-lg border border-line p-4 shadow-card" aria-label="Lo que toca ahora">
         <p className="rotulo text-muted">Ahora toca</p>
         <h2 className="titular text-xl text-ink">{next.title}</h2>
         <p className="text-sm text-muted">{next.text}</p>

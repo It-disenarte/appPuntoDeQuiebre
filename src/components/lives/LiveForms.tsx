@@ -7,7 +7,7 @@ import { generateWeekAction, requestSupportAction, saveAnswersAction, type LiveA
 import { DAYS, PLATFORMS, SITUATIONS, type Situation } from "@/lib/lives/schemas";
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
 
-const chip = "tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none";
+const chip = "opcion tap";
 
 /** Tarjeta de la primera pregunta (texto fijo de la app): ¿haces directos? */
 export function AnswersForm() {
@@ -20,7 +20,7 @@ export function AnswersForm() {
       <p className="text-sm text-fg-2">Un directo es transmitir en vivo (en TikTok, Instagram, YouTube…). Te ayudamos con temas y guías, y no te exigimos hacerlos.</p>
       <div className="flex flex-wrap gap-2" role="radiogroup">
         {SITUATIONS.map((s) => (
-          <label key={s.id} className={cn(chip, sit === s.id ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-hover")}>
+          <label key={s.id} className={chip}>
             <input type="radio" name="situacion" value={s.id} checked={sit === s.id} onChange={() => setSit(s.id)} className="sr-only" />
             {s.label}
           </label>
@@ -33,7 +33,7 @@ export function AnswersForm() {
             <legend className="text-sm font-semibold">¿En qué app? (hasta 3)</legend>
             <div className="flex flex-wrap gap-2">
               {PLATFORMS.map((p) => (
-                <label key={p.id} className={cn(chip, "border-line-input bg-card has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco")}>
+                <label key={p.id} className={chip}>
                   <input type="checkbox" name="plataformas" value={p.id} className="sr-only" />
                   {p.label}
                 </label>
@@ -44,7 +44,7 @@ export function AnswersForm() {
             <legend className="text-sm font-semibold">¿Qué días?</legend>
             <div className="flex flex-wrap gap-2">
               {DAYS.map((d) => (
-                <label key={d} className={cn(chip, "border-line-input bg-card capitalize has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco")}>
+                <label key={d} className={cn(chip, "capitalize")}>
                   <input type="checkbox" name="dias" value={d} className="sr-only" />
                   {d}
                 </label>
@@ -65,7 +65,7 @@ export function AnswersForm() {
             <legend className="text-sm font-semibold">¿En qué app te gustaría empezar?</legend>
             <div className="flex flex-wrap gap-2">
               {PLATFORMS.map((p) => (
-                <label key={p.id} className={cn(chip, "border-line-input bg-card has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco")}>
+                <label key={p.id} className={chip}>
                   <input type="checkbox" name="plataformas" value={p.id} className="sr-only" />
                   {p.label}
                 </label>
@@ -76,7 +76,7 @@ export function AnswersForm() {
             <legend className="text-sm font-semibold">¿Qué día te acomodaría?</legend>
             <div className="flex flex-wrap gap-2">
               {DAYS.map((d) => (
-                <label key={d} className={cn(chip, "border-line-input bg-card capitalize has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco")}>
+                <label key={d} className={cn(chip, "capitalize")}>
                   <input type="checkbox" name="dias" value={d} className="sr-only" />
                   {d}
                 </label>

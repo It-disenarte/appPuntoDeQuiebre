@@ -51,7 +51,7 @@ export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ron
       {kit.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Versión de prueba: opciones generadas con reglas, no con IA.</p>}
 
       {n <= 2 && (
-        <div className="flex flex-col gap-4 rounded-lg border-2 border-accent bg-nav-active-bg p-5">
+        <div className="flex flex-col gap-4 glass-card rounded-lg border border-line p-5 shadow-card">
           <p className="text-xl font-semibold leading-snug text-ink">¿Ya tienes definidos los colores de tu marca personal?</p>
           <ButtonLink href="/mi-marca/kit/colores" size="lg" className="h-16! w-full text-xl!">
             Da clic aquí →

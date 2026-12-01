@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AnswersForm, GenerateWeekForm, SupportForm } from "@/components/lives/LiveForms";
 import { Button, Card, Chip, PageHeader } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import { requireCreatorAccess } from "@/lib/auth/gates";
 import { changeAnswerAction, dismissNoticeAction, enableNoticeAction, markDoneAction } from "@/lib/lives/actions";
 import { PLATFORMS, SITUATIONS, type Live } from "@/lib/lives/schemas";
@@ -63,7 +64,7 @@ function LiveCard({ l, guide }: { l: Live; guide: GuideRow }) {
           </p>
           {l.momento_clip && (
             <div className="rounded-lg bg-nav-active-bg p-3">
-              <p className="font-semibold">🎬 Momento para clip</p>
+              <p className="flex items-center gap-1.5 font-semibold"><Icon name="video" size={16} /> Momento para clip</p>
               <p>{l.momento_clip.pregunta}</p>
               <p className="text-xs text-muted">Antes de responder di “{l.momento_clip.frase_marca}”. {l.momento_clip.como_decirlo}</p>
               {l.clip_para_reel && <p className="mt-1 text-xs text-muted">{l.clip_para_reel}</p>}
@@ -77,7 +78,7 @@ function LiveCard({ l, guide }: { l: Live; guide: GuideRow }) {
       <form action={markDoneAction}>
         <input type="hidden" name="guia" value={guide.id} />
         <input type="hidden" name="dia" value={l.dia} />
-        <Button type="submit" size="sm" variant={done ? "primary" : "outline"} aria-pressed={Boolean(done)}>
+        <Button type="submit" size="sm" variant="outline" aria-pressed={Boolean(done)}>
           {done ? "Ya lo hice ✓" : "Marcar como hecho"}
         </Button>
       </form>

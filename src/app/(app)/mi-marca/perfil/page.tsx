@@ -20,7 +20,7 @@ function Applied({ part, done }: { part: ProfilePart; done: boolean }) {
   return (
     <form action={toggleAppliedAction}>
       <input type="hidden" name="parte" value={part} />
-      <Button type="submit" size="sm" variant={done ? "primary" : "outline"} aria-pressed={done}>
+      <Button type="submit" size="sm" variant="outline" aria-pressed={done}>
         {done ? <Icon name="check" className="size-4" aria-hidden /> : null} {done ? "Ya lo apliqué" : "Marcar como aplicado"}
       </Button>
     </form>
@@ -31,12 +31,12 @@ function Votes({ part, vote }: { part: ProfilePart; vote?: string }) {
   return (
     <form action={votePartAction} className="flex items-center gap-2">
       <input type="hidden" name="parte" value={part} />
-      <Button type="submit" name="voto" value="si" size="sm" variant={vote === "si" ? "primary" : "ghost"} aria-label="Me sirve" aria-pressed={vote === "si"}>
-        👍
-      </Button>
-      <Button type="submit" name="voto" value="no" size="sm" variant={vote === "no" ? "primary" : "ghost"} aria-label="No me sirve" aria-pressed={vote === "no"}>
-        👎
-      </Button>
+      <button type="submit" name="voto" value="si" className="opcion" aria-label="Me sirve" aria-pressed={vote === "si"}>
+        <Icon name="thumbUp" />
+      </button>
+      <button type="submit" name="voto" value="no" className="opcion" aria-label="No me sirve" aria-pressed={vote === "no"}>
+        <Icon name="thumbDown" />
+      </button>
     </form>
   );
 }

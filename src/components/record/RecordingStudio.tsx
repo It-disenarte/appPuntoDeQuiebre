@@ -413,7 +413,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
                 onClick={() => (phase === "apagada" || phase === "lista") && setPart(p)}
                 aria-current={sel ? "step" : undefined}
                 disabled={phase === "cuenta" || phase === "grabando" || phase === "revision"}
-                className={cn("flex w-full flex-col items-center gap-0.5 rounded-lg border-2 px-2 py-3 text-center transition disabled:opacity-60", sel ? "border-accent bg-accent/10" : "border-line bg-card hover:border-line-input")}
+                className={cn("flex w-full flex-col items-center gap-0.5 rounded-lg border px-2 py-3 text-center shadow-card transition disabled:opacity-60", sel ? "border-accent-chart bg-nav-active-bg" : "border-line bg-card hover:border-line-input")}
               >
                 <span className={cn("grid size-6 place-items-center rounded-full text-xs font-semibold", ok ? "bg-stage-won text-ink" : up ? "bg-accent text-blanco" : sel ? "bg-accent text-accent-fg" : "bg-active text-fg-2")}>{ok ? "✓" : up ? "↑" : i + 1}</span>
                 <span className={cn("text-sm font-semibold", sel ? "text-ink" : "text-fg-2")}>{PART_LABEL[p]}</span>
@@ -452,7 +452,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
           </ol>
           <ScriptReader key={part} floatingOnly openLabel={`Grabar «${PART_LABEL[part]}»`} text={text} onClose={() => undefined} onOpened={() => nativeRef.current?.click()} />
           <div className="flex flex-col gap-2 border-t border-line pt-3 text-sm">
-            <label className="tap inline-flex cursor-pointer items-center justify-center rounded-md border border-line-input px-5 font-semibold">
+            <label className="btn btn-secondary cursor-pointer">
               <input ref={nativeRef} type="file" accept="video/*" capture="user" className="sr-only" onChange={(e) => (void pickNative(e.target.files?.[0]), (e.target.value = ""))} />
               ¿No se abrió la cámara? Ábrela aquí
             </label>
@@ -471,10 +471,10 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
           <video src={take.url} controls playsInline preload="metadata" className="mx-auto max-h-[52dvh] w-auto max-w-full rounded-lg bg-video" />
           <p className="text-center text-xs text-fg-faint">{take.seconds} s · {megabytes(take.blob.size)} MB · Míralo. Si no te convence, repite la parte.</p>
           <div className="flex items-center justify-between gap-3">
-            <button type="button" onClick={() => (setTake(null), setPhase("apagada"))} className="tap rounded-md border border-line-input px-4 text-sm font-semibold">
+            <button type="button" onClick={() => (setTake(null), setPhase("apagada"))} className="btn btn-secondary">
               Repetir parte
             </button>
-            <button type="button" onClick={useTake} className="tap rounded-md bg-card px-5 text-sm font-semibold text-ink">
+            <button type="button" onClick={useTake} className="btn btn-primary">
               Subir esta toma
             </button>
           </div>
@@ -494,7 +494,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
               <div className="absolute inset-0 grid place-items-center p-6 text-center">
                 <div className="flex flex-col items-center gap-3">
                   <p className="text-sm text-muted">Te pediremos permiso para usar la cámara y el micrófono. El video solo se sube cuando tú lo aceptas.</p>
-                  <button type="button" onClick={startCamera} className="tap rounded-md bg-card px-5 text-sm font-semibold text-ink">
+                  <button type="button" onClick={startCamera} className="btn btn-primary">
                     Abrir cámara
                   </button>
                 </div>
@@ -596,10 +596,10 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
       <div className="sticky bottom-24 z-20 flex items-center justify-between gap-3 rounded-md bg-scrim/85 px-3 py-2 backdrop-blur">
         {phase === "revision" ? (
           <>
-            <button type="button" onClick={() => (setTake(null), setPhase(streamRef.current ? "lista" : "apagada"))} className="tap rounded-md border border-line-input px-4 text-sm font-semibold">
+            <button type="button" onClick={() => (setTake(null), setPhase(streamRef.current ? "lista" : "apagada"))} className="btn btn-secondary">
               Repetir parte
             </button>
-            <button type="button" onClick={useTake} className="tap rounded-md bg-card px-5 text-sm font-semibold text-ink">
+            <button type="button" onClick={useTake} className="btn btn-primary">
               Usar esta toma
             </button>
           </>
@@ -641,7 +641,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
           {queue.some((q) => q.waiting) && (
             <div className="flex flex-col gap-2">
               <p className="text-xs text-muted">Estás con datos móviles. Cada parte pesa varios MB: puedes esperar a tener WiFi (se sube sola) o subir ahora.</p>
-              <button type="button" onClick={() => void flush(true)} className="tap self-start rounded-md bg-card px-4 text-sm font-semibold text-ink">
+              <button type="button" onClick={() => void flush(true)} className="btn btn-primary self-start">
                 Subir con datos móviles
               </button>
             </div>

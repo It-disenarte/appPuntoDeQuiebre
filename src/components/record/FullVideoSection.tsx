@@ -57,7 +57,7 @@ export async function FullVideoSection({ userId, pieceId }: { userId: string; pi
             aquí abajo (plan Pro).
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <a href={`/api/grabaciones/video/${pieceId}?descargar=1`} className="tap inline-flex items-center rounded-md bg-card px-5 text-sm font-semibold text-ink">
+            <a href={`/api/grabaciones/video/${pieceId}?descargar=1`} className="btn btn-primary">
               Descargar video
             </a>
             {outdated && join("Volver a armarlo", "ghost")}

@@ -280,11 +280,11 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
       <div className="flex flex-col gap-3">
         {supportsPip ? (
           pip ? (
-            <button type="button" onClick={closePip} className="tap self-start rounded-md border border-line-input px-5 text-sm font-semibold">
+            <button type="button" onClick={closePip} className="btn btn-secondary self-start">
               Cerrar el teleprompter flotante
             </button>
           ) : (
-            <button type="button" onClick={() => void openPip()} className="tap h-14 w-full rounded-md bg-accent px-6 text-base font-semibold text-accent-fg shadow-card">
+            <button type="button" onClick={() => void openPip()} className="btn btn-primary btn-lg w-full">
               {openLabel}
             </button>
           )
@@ -325,25 +325,25 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
         <span className="w-24 text-right font-semibold">{SPEED_LABEL[speed - 1]}</span>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onClick={() => (restart(), closePip(), onClose())} className="tap rounded-md border border-line-input px-4 text-sm font-semibold">
+        <button type="button" onClick={() => (restart(), closePip(), onClose())} className="btn btn-secondary">
           Cerrar
         </button>
         <div className="flex gap-2">
-          <button type="button" onClick={restart} className="tap rounded-md border border-line-input px-4 text-sm font-semibold">
+          <button type="button" onClick={restart} className="btn btn-secondary">
             Reiniciar
           </button>
-          <button type="button" onClick={() => (running ? setRun(false) : begin())} className="tap rounded-md bg-card px-5 text-sm font-semibold text-ink">
+          <button type="button" onClick={() => (running ? setRun(false) : begin())} className="btn btn-primary">
             {running ? "Pausar" : started ? "Continuar" : "Empezar"}
           </button>
         </div>
       </div>
       {supportsPip && !pip && (
-        <button type="button" onClick={() => void openPip()} className="tap self-start rounded-md bg-accent px-5 text-sm font-semibold text-accent-fg">
+        <button type="button" onClick={() => void openPip()} className="btn btn-secondary self-start">
           Abrir en ventana flotante
         </button>
       )}
       {pip && (
-        <button type="button" onClick={closePip} className="tap self-start rounded-md border border-line-input px-5 text-sm font-semibold">
+        <button type="button" onClick={closePip} className="btn btn-secondary self-start">
           Cerrar la ventana flotante
         </button>
       )}

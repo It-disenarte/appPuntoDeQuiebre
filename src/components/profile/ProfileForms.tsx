@@ -70,7 +70,7 @@ export function OptionPicker({ part, rounds, chosen, canRefresh, max }: { part: 
                 <form onSubmit={submitKeepingState(action)} className="inline">
                   <input type="hidden" name="parte" value={part} />
                   <input type="hidden" name="texto" value={o} />
-                  <Button type="submit" size="sm" variant={o === chosen ? "primary" : "outline"} disabled={pending}>
+                  <Button type="submit" size="sm" variant="outline" disabled={pending}>
                     {o === chosen ? "Elegida ✓" : "Elegir esta"}
                   </Button>
                 </form>
@@ -138,7 +138,7 @@ export function PhotoUploader({ count, max }: { count: number; max: number }) {
   }
   return (
     <div className="flex flex-col gap-2">
-      <label className="tap inline-flex cursor-pointer items-center self-start rounded-md bg-accent px-5 text-sm font-semibold text-blanco">
+      <label className="btn btn-secondary cursor-pointer self-start">
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} disabled={busy} />
         {busy ? "Calificando… (unos segundos)" : count === 0 ? "Subir mi foto de perfil" : "Probar otra foto"}
       </label>

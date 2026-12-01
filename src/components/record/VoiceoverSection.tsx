@@ -20,7 +20,7 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
       <section className="flex flex-col gap-2 rounded-lg bg-card p-4" aria-label="Voz en off">
         <h2 className="font-semibold">Voz en off con tomas · Pro</h2>
         <p className="text-sm text-muted">Subes tus tomas, grabas tu voz y la IA arma el video: pone cada toma donde va con lo que dices, con subtítulos de tu estilo y portada.</p>
-        <Link href="/mi-marca" className="tap inline-flex items-center self-start rounded-md bg-card px-5 text-sm font-semibold text-ink">
+        <Link href="/mi-marca" className="btn btn-primary self-start">
           Conocer el plan Pro
         </Link>
       </section>

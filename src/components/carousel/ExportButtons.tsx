@@ -207,7 +207,7 @@ export function ExportButtons({ items, name, carouselId, animation }: { items: I
                     ))}
                   </ul>
                   <div className="flex flex-wrap items-center gap-2">
-                    <a href={`/api/carruseles/${carouselId}/animado?descargar=1`} className="tap inline-flex items-center rounded-md bg-accent px-5 text-sm font-semibold text-blanco">
+                    <a href={`/api/carruseles/${carouselId}/animado?descargar=1`} className="btn btn-secondary">
                       Descargar todos (ZIP)
                     </a>
                     <span className="text-xs text-muted">Se conservan 30 días: descárgalos antes.</span>

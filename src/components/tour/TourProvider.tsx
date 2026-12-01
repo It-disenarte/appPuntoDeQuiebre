@@ -185,7 +185,7 @@ export function TourProvider({ seen }: { seen: string[] }) {
             if (id) start(id);
           }}
           aria-label="Ver la guía de esta sección"
-          className="tap pb-safe fixed bottom-24 left-4 z-40 grid size-11 place-items-center rounded-full border border-line-input bg-raised text-ink shadow-lift lg:bottom-6 lg:left-auto lg:right-6"
+          className="tap pb-safe fixed bottom-24 left-4 z-40 grid size-11 place-items-center rounded-full border border-line-input bg-raised text-ink shadow-lift backdrop-blur-xl lg:bottom-6 lg:left-auto lg:right-6"
         >
           <Icon name="help" className="size-6" aria-hidden />
         </button>

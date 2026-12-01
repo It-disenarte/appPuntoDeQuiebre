@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ChooseForm, RefreshForm, RequestForm } from "@/components/trends/TrendForms";
 import { Button, Card, Chip, PageHeader } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import { requireCreatorAccess } from "@/lib/auth/gates";
 import { MAX_REFRESH } from "@/lib/trends/schemas";
 import { useTrendAction } from "@/lib/trends/actions";
@@ -51,9 +52,9 @@ export default async function TendenciasPage() {
                       <h2 className="text-lg font-semibold">{i.idea}</h2>
                       <p className="text-xs text-muted">Tendencia: {i.tendencia_nombre}</p>
                       <p className="text-sm font-semibold">
-                        ⏰ {i.urgencia.texto} {i.urgencia.grabar_antes_de && <span className="font-normal">(antes del {dateEs(i.urgencia.grabar_antes_de)})</span>}
+                        <Icon name="clock" size={16} className="mr-1.5 inline align-[-3px]" />{i.urgencia.texto} {i.urgencia.grabar_antes_de && <span className="font-normal">(antes del {dateEs(i.urgencia.grabar_antes_de)})</span>}
                       </p>
-                      {i.cuando_grabar && <p className="text-sm">📅 {i.cuando_grabar}</p>}
+                      {i.cuando_grabar && <p className="text-sm"><Icon name="calendar" size={16} className="mr-1.5 inline align-[-3px]" />{i.cuando_grabar}</p>}
                       {i.por_que_te_sirve && <p className="text-sm text-fg-2">{i.por_que_te_sirve}</p>}
                       <p className="text-sm">
                         <strong>Gancho:</strong> “{i.gancho}”
@@ -65,10 +66,10 @@ export default async function TendenciasPage() {
                           ))}
                         </ol>
                       )}
-                      {i.como_grabarla && <p className="text-sm text-fg-2">🎥 {i.como_grabarla}</p>}
+                      {i.como_grabarla && <p className="text-sm text-fg-2"><Icon name="camera" size={16} className="mr-1.5 inline align-[-3px]" />{i.como_grabarla}</p>}
                       {(i.audio.nombre || i.audio.nota) && (
                         <p className="text-sm">
-                          🎵 {i.audio.nombre} {i.audio.nota && <span className="text-muted">— {i.audio.nota}</span>}
+                          <Icon name="mic" size={16} className="mr-1.5 inline align-[-3px]" />{i.audio.nombre} {i.audio.nota && <span className="text-muted">— {i.audio.nota}</span>}
                         </p>
                       )}
                       <div className="flex flex-wrap items-center gap-3">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Button, cn, Field, FormError } from "@/components/ui";
+import { Button, Field, FormError } from "@/components/ui";
 import { saveSellAction, skipStepAction, type BrujulaState } from "@/lib/brujula/actions";
 import { SELL_OPTIONS } from "@/lib/brujula/content";
 import { submitKeepingState } from "@/lib/form-submit";
@@ -21,10 +21,7 @@ export function SellForm({ initialMode, initialText }: { initialMode: string; in
             {SELL_OPTIONS.map((o) => (
               <label
                 key={o.value}
-                className={cn(
-                  "tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none",
-                  mode === o.value ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover",
-                )}
+                className="opcion tap"
               >
                 <input type="radio" name="mode" value={o.value} checked={mode === o.value} onChange={() => setMode(o.value)} className="sr-only" />
                 {o.label}

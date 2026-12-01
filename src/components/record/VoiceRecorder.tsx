@@ -313,12 +313,12 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
                 <li>Al terminar, guarda el audio y vuelve aquí.</li>
               </ol>
             )}
-            <label className={cn("tap inline-flex cursor-pointer items-center justify-center self-start rounded-md px-5 text-sm font-semibold", floatOpen ? "bg-accent text-accent-fg" : "border border-line-input")}>
+            <label className={cn("btn cursor-pointer self-start", floatOpen ? "btn-primary" : "btn-secondary")}>
               <input type="file" accept="audio/*,.m4a,.mp3,.aac,.ogg,.webm" className="sr-only" onChange={(e) => (void pickFile(e.target.files?.[0]), (e.target.value = ""))} />
               {floatOpen ? "3. Ya grabé: subir mi audio" : "Subir un audio que ya tengo"}
             </label>
           </div>
-          <button type="button" onClick={() => void openMic()} className="tap self-start rounded-md bg-card px-5 text-sm font-semibold text-ink">
+          <button type="button" onClick={() => void openMic()} className="btn btn-secondary self-start">
             {hasVoice ? "Grabar la voz otra vez aquí en la app" : "O grabar aquí en la app con el micrófono del navegador"}
           </button>
           <p className="text-xs text-muted">Hasta {VO_MAX_SECONDS / 60} minutos. Con micrófono USB o inalámbrico, usa la grabadora de arriba: el navegador del teléfono a veces no lo ve.</p>
@@ -392,7 +392,7 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
           </div>
 
           <div className="flex items-center justify-between gap-3">
-            <button type="button" onClick={() => (stopMic(), setPhase("apagada"))} disabled={busy} className="tap rounded-md border border-line-input px-4 text-sm font-semibold disabled:opacity-40">
+            <button type="button" onClick={() => (stopMic(), setPhase("apagada"))} disabled={busy} className="btn btn-secondary disabled:opacity-40">
               Cancelar
             </button>
             <button
@@ -414,10 +414,10 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
           <p className="text-sm font-semibold">Escúchala · {take.seconds} s · {megabytes(take.blob.size)} MB</p>
           <audio src={take.url} controls className="w-full" />
           <div className="flex items-center justify-between gap-3">
-            <button type="button" onClick={() => (setTake(null), setPhase("lista"))} className="tap rounded-md border border-line-input px-4 text-sm font-semibold">
+            <button type="button" onClick={() => (setTake(null), setPhase("lista"))} className="btn btn-secondary">
               Repetir
             </button>
-            <button type="button" onClick={() => void send(take.blob, take.seconds)} className="tap rounded-md bg-card px-5 text-sm font-semibold text-ink">
+            <button type="button" onClick={() => void send(take.blob, take.seconds)} className="btn btn-primary">
               Usar esta voz
             </button>
           </div>

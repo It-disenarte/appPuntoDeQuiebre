@@ -110,9 +110,9 @@ export async function RecipeSection({ userId, pieceId, showUploader }: { userId:
             </a>
           </div>
           {result.subtitulos && <p className="text-sm">💬 {result.subtitulos}</p>}
-          {result.sugerencia_audio && <p className="text-xs text-muted">🎵 {result.sugerencia_audio} (la app no pone música.)</p>}
+          {result.sugerencia_audio && <p className="text-xs text-muted">Audio sugerido: {result.sugerencia_audio} (la app no pone música.)</p>}
           <div className="flex flex-wrap items-center gap-3">
-            <Link href={`/semana/${pieceId}`} className="tap inline-flex items-center rounded-md bg-card px-5 text-sm font-semibold text-ink">
+            <Link href={`/semana/${pieceId}`} className="btn btn-primary">
               Ya lo edité, a mis textos
             </Link>
           </div>

@@ -115,7 +115,7 @@ export default async function VozPage({ searchParams }: PageProps<"/mi-marca/voz
           </Card>
 
           {overview.manualApproved && overview.next && (
-            <div className="flex flex-col gap-2 rounded-lg border-2 border-accent bg-nav-active-bg p-4">
+            <div className="flex flex-col gap-2 glass-card rounded-lg border border-line p-4 shadow-card">
               <p className="text-sm font-semibold">¿Suena a ti? Sigue tu alta</p>
               <ButtonLink href={overview.next.href} size="lg" className="self-start">
                 {overview.next.text} →

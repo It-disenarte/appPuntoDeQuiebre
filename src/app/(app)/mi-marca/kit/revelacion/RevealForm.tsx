@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { Button, cn, FormError } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
 import { CarouselCover, ReelCover, type CarouselStyle, type Look } from "@/components/kit/KitPreview";
 import { startRevealAction, submitVotesAction, type KitActionState } from "@/lib/kit/actions";
 import { submitKeepingState } from "@/lib/form-submit";
@@ -52,14 +53,15 @@ export function RevealForm({ looks, carousel, photos, hook, pieces, maxAdjust }:
               {st.noUsar ? (
                 <p className="text-xs text-muted">Este tipo de pieza no logró gustar y no se usará.</p>
               ) : st.voto === "si" ? (
-                <p className="text-xs font-semibold text-stage-won-fg">👍 Te gusta</p>
+                <p className="text-xs font-semibold text-stage-won-fg">Te gusta</p>
               ) : (
                 <>
                   <div className="flex gap-2">
                     {(["si", "no"] as const).map((v) => (
-                      <label key={v} className={cn("tap inline-flex flex-1 cursor-pointer items-center justify-center rounded-full border text-sm font-semibold select-none", vote === v ? "border-accent bg-accent text-blanco" : "border-line-input bg-card")}>
+                      <label key={v} className="opcion tap flex-1">
                         <input type="radio" name={`voto_${p.id}`} value={v} checked={vote === v} onChange={() => setVotes((c) => ({ ...c, [p.id]: v }))} className="sr-only" />
-                        {v === "si" ? "👍" : "👎"}
+                        <Icon name={v === "si" ? "thumbUp" : "thumbDown"} />
+                        <span className="sr-only">{v === "si" ? "Me gusta" : "No me gusta"}</span>
                       </label>
                     ))}
                   </div>
@@ -67,7 +69,7 @@ export function RevealForm({ looks, carousel, photos, hook, pieces, maxAdjust }:
                     <div className="flex flex-col gap-2">
                       <div className="flex flex-wrap gap-1.5">
                         {VOTE_REASONS.map((r) => (
-                          <label key={r.id} className="tap inline-flex cursor-pointer items-center rounded-md border border-line-input px-3 text-xs font-semibold has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco">
+                          <label key={r.id} className="opcion tap text-xs">
                             <input type="checkbox" name={`motivos_${p.id}`} value={r.id} className="sr-only" />
                             {r.label}
                           </label>
