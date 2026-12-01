@@ -69,7 +69,7 @@ type ChipTone = "neutral" | "azul" | "azulSolid" | "naranja" | "exito" | "alerta
 // Etiqueta de estado: el color nunca va solo, siempre con texto.
 const chipTones: Record<ChipTone, string> = {
   neutral: "bg-stage-lost-bg text-stage-lost-fg",
-  azul: "bg-stage-new-bg text-stage-new-fg",
+  azul: "bg-nav-active-bg text-nav-active-fg",
   azulSolid: "bg-accent text-accent-fg",
   naranja: "bg-stage-conv-bg text-stage-conv-fg",
   exito: "bg-stage-won-bg text-stage-won-fg",

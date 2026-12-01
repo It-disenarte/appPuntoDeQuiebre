@@ -113,13 +113,14 @@
   --muted: 95 101 117;
   --faint: 101 107 121;
 
+  /* Acento: grafito #4B5262, uno de los tonos que la guía permite en lugar del azul (todos admiten texto blanco). */
   --accent-fg: 255 255 255;
-  --accent: 53 99 233;
-  --accent-hover: 44 85 208;
-  --accent-text: 47 91 234;
-  --accent-chart: 47 91 234;
-  --nav-active-bg: 232 238 254;
-  --nav-active-fg: 36 70 184;
+  --accent: 75 82 98;
+  --accent-hover: 58 64 79;
+  --accent-text: 58 65 80;
+  --accent-chart: 75 82 98;
+  --nav-active-bg: 232 234 240;
+  --nav-active-fg: 45 51 64;
 
   --danger: 200 45 50;
 
@@ -151,7 +152,7 @@
   --chart-axis: 217 220 226;
   --chart-empty: 221 225 232;
   --track: 233 235 241;
-  --row-selected: 236 242 255;
+  --row-selected: 236 238 244;
   --scrim: 20 22 30;
 
   --glass-edge: 255 255 255;
@@ -160,7 +161,7 @@
   --sh-lift: 0 2px 6px rgb(16 24 40 / 0.06), 0 12px 28px rgb(16 24 40 / 0.1);
   --sh-pop: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 0 0 0.5px rgb(16 24 40 / 0.08), 0 14px 48px rgb(16 24 40 / 0.2), 0 2px 8px rgb(16 24 40 / 0.08);
   --btn-sheen: inset 0 1px 0 rgb(255 255 255 / 0.22);
-  --ambient-1: 0.42;
+  --ambient-1: 0.3;
   --ambient-2: 0.34;
   --ambient-3: 0.32;
   --ambient-4: 0.24;
@@ -189,10 +190,12 @@
   --muted: 154 161 173;
   --faint: 138 145 157;
 
-  --accent-text: 138 168 255;
-  --accent-chart: 79 124 255;
-  --nav-active-bg: 30 42 74;
-  --nav-active-fg: 179 198 255;
+  --accent: 98 106 124;
+  --accent-hover: 112 121 140;
+  --accent-text: 200 205 216;
+  --accent-chart: 138 145 160;
+  --nav-active-bg: 40 44 54;
+  --nav-active-fg: 215 219 228;
 
   --danger: 242 85 90;
 
@@ -224,7 +227,7 @@
   --chart-axis: 46 50 58;
   --chart-empty: 42 46 54;
   --track: 35 38 45;
-  --row-selected: 24 32 58;
+  --row-selected: 32 36 46;
   --scrim: 8 9 12;
 
   --glass-edge-a: 0.09;
@@ -232,7 +235,7 @@
   --sh-lift: 0 2px 6px rgb(0 0 0 / 0.3), 0 12px 28px rgb(0 0 0 / 0.4);
   --sh-pop: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 0.5px rgb(255 255 255 / 0.1), 0 14px 44px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.3);
   --btn-sheen: inset 0 1px 0 rgb(255 255 255 / 0.16);
-  --ambient-1: 0.4;
+  --ambient-1: 0.3;
   --ambient-2: 0.3;
   --ambient-3: 0.22;
   --ambient-4: 0.17;
