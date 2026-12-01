@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -133,8 +133,8 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
         <Steps overview={overview} current="brujula" />
         <PageHeader eyebrow="Mi marca" title="Tu brújula" />
-        {params.limite && <p className="rounded-xl bg-stage-conv-bg p-4 text-sm">Ya generaste varias veces seguidas. Intenta de nuevo en una hora.</p>}
-        {(params.error || failed) && <p role="alert" className="rounded-xl bg-tint-red-bg p-4 text-sm font-semibold text-danger">No pudimos armar tu brújula con la IA. Tus respuestas están guardadas: intenta de nuevo en un momento y, si sigue pasando, avísanos.</p>}
+        {params.limite && <p className="rounded-lg bg-stage-conv-bg p-4 text-sm">Ya generaste varias veces seguidas. Intenta de nuevo en una hora.</p>}
+        {(params.error || failed) && <p role="alert" className="rounded-lg bg-tint-red-bg p-4 text-sm font-semibold text-danger">No pudimos armar tu brújula con la IA. Tus respuestas están guardadas: intenta de nuevo en un momento y, si sigue pasando, avísanos.</p>}
         {overview.story.ready ? (
           <Card className="flex flex-col gap-3">
             <p className="font-semibold">Todo listo para armar tu brújula</p>
@@ -181,7 +181,7 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
         action={
           approved ? (
             <ButtonLink href="/api/manual/pdf" prefetch={false} variant="dark" size="sm">
-              <Download className="size-4" aria-hidden /> PDF
+              <Icon name="download" className="size-4" aria-hidden /> PDF
             </ButtonLink>
           ) : undefined
         }
@@ -189,12 +189,12 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
       <FormSuccess message={approved ? "¡Tu brújula está aprobada! Ya puedes descargarla en PDF." : undefined} />
       {nextStep}
       {manual.mock && (
-        <p className="rounded-xl bg-stage-conv-bg p-4 text-sm text-ink">
+        <p className="rounded-lg bg-stage-conv-bg p-4 text-sm text-ink">
           <strong>Versión de prueba.</strong> Esta brújula la armó un generador de reglas, no la IA. Úsala para conocer cómo funciona el proceso; el contenido real llega cuando se conecte la IA.
         </p>
       )}
       {!approved && <p className="text-fg-2">Revisa cada sección y califícala. Cuando las {MANUAL_SECTIONS.length} tengan 👍, tu brújula queda lista.</p>}
-      <p className="rounded-xl bg-nav-active-bg p-4 text-sm text-ink">{manual.content.mensaje_al_creador}</p>
+      <p className="rounded-lg bg-nav-active-bg p-4 text-sm text-ink">{manual.content.mensaje_al_creador}</p>
 
       {MANUAL_SECTIONS.map((s) => {
         const v = manual.votes[s.id];

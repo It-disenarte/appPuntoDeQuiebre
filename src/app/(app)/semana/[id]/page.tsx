@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Pieza" };
 
 const Part = ({ title, children }: { title: string; children: ReactNode }) => (
   <div>
-    <p className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</p>
+    <p className="rotulo text-muted">{title}</p>
     <div className="mt-1 text-sm text-ink">{children}</div>
   </div>
 );
@@ -65,7 +65,7 @@ export default async function PiezaPage({ params }: PageProps<"/semana/[id]">) {
         <Chip>{piece.pillar}</Chip>
       </div>
       {piece.idea && <p className="text-fg-2">{piece.idea}</p>}
-      {piece.testCard && <p className="rounded-xl bg-stage-conv-bg p-4 text-sm text-ink">{piece.testCard}</p>}
+      {piece.testCard && <p className="rounded-lg bg-stage-conv-bg p-4 text-sm text-ink">{piece.testCard}</p>}
 
       <Card className="flex flex-col gap-4">
         <h2 className="font-semibold">Guion</h2>

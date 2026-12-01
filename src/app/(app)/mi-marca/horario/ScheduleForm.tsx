@@ -8,7 +8,7 @@ import { DAYS, DURATIONS, LIGHTS, MOMENTS, PLACES, type ScheduleAnswers } from "
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
 
 type Opt = { value: string; label: string };
-const chip = "tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-accent-fg border-line-input bg-card text-ink hover:bg-hover";
+const chip = "tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-accent-fg border-line-input bg-card text-ink hover:bg-hover";
 
 function Multi({ legend, name, options, defaults }: { legend: string; name: string; options: readonly Opt[]; defaults: string[] }) {
   return (
@@ -52,12 +52,12 @@ export function ScheduleForm({ initial }: { initial: ScheduleAnswers | null }) {
       {DAYS.filter((d) => days.includes(d.code)).map((d) => {
         const prev = of(d.code);
         return (
-          <fieldset key={d.code} className="flex flex-col gap-3 rounded-xl bg-hover p-4">
+          <fieldset key={d.code} className="flex flex-col gap-3 rounded-lg bg-hover p-4">
             <legend className="px-1 text-sm font-semibold">{d.label}</legend>
             <Multi legend="¿En qué momento?" name={`momentos_${d.code}`} options={MOMENTS} defaults={prev?.momentos ?? []} />
             <label className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
               ¿Cuánto tiempo ese día?
-              <select name={`duracion_${d.code}`} defaultValue={String(prev?.duracion_min ?? 60)} className="h-12 rounded-xl border border-line-input bg-card px-4 text-base font-normal">
+              <select name={`duracion_${d.code}`} defaultValue={String(prev?.duracion_min ?? 60)} className="h-12 rounded-md border border-line-input bg-card px-4 text-base font-normal">
                 {DURATIONS.map((x) => (
                   <option key={x.value} value={x.value}>
                     {x.label}

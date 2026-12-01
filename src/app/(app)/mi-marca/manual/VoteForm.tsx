@@ -47,7 +47,7 @@ export function VoteForm({ section, adjustmentsLeft }: { section: string; adjust
             defaultValue={note}
             required
             maxLength={open === "ajustar" ? 120 : 300}
-            className={cn("h-12 rounded-xl border border-line-input bg-card px-4 text-base outline-none focus:border-accent focus:ring-4 focus:ring-accent/15")}
+            className={cn("h-12 rounded-md border border-line-input bg-card px-4 text-base outline-none focus:border-muted focus:ring-1 focus:ring-muted")}
           />
           <p className="text-xs text-muted">{open === "ajustar" ? "Máximo 120 caracteres. Solo cambiamos lo que pidas." : "Reescribimos esta sección con tu nota."} Te quedan {adjustmentsLeft} ajuste(s) en esta sección.</p>
           <Button type="submit" size="sm" disabled={pending} className="self-start">

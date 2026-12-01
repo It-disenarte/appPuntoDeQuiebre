@@ -35,7 +35,7 @@ export default async function AjustesPage() {
         {storageConfigured() ? (
           <VideoUploader />
         ) : (
-          <p className="rounded-xl bg-stage-conv-bg px-4 py-3 text-sm">Configura MinIO (variables S3_*) para poder subir el video.</p>
+          <p className="rounded-lg bg-stage-conv-bg px-4 py-3 text-sm">Configura MinIO (variables S3_*) para poder subir el video.</p>
         )}
       </Card>
 

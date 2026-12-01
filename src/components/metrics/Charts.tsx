@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Minus, Sparkles } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/components/ui";
 
 /** Anillo de porcentaje (SVG, sin librerías). */
@@ -58,17 +58,17 @@ export function Spark({ points, label }: { points: { label: string; value: numbe
 }
 
 const TONE_STYLE = {
-  sube: { cls: "bg-stage-won-bg text-stage-won-fg", Icon: ArrowUpRight, word: "subió" },
-  baja: { cls: "bg-tint-red-bg text-danger", Icon: ArrowDownRight, word: "bajó" },
-  igual: { cls: "bg-hover text-fg-2", Icon: Minus, word: "igual" },
-  nuevo: { cls: "bg-nav-active-bg text-accent-text", Icon: Sparkles, word: "primer dato" },
+  sube: { cls: "bg-stage-won-bg text-stage-won-fg", icon: "arrowUpRight", word: "subió" },
+  baja: { cls: "bg-tint-red-bg text-danger", icon: "arrowDownRight", word: "bajó" },
+  igual: { cls: "bg-hover text-fg-2", icon: "minus", word: "igual" },
+  nuevo: { cls: "bg-nav-active-bg text-accent-text", icon: "sparkles", word: "primer dato" },
 } as const;
 
 export function DeltaChip({ change, tone }: { change: number | null; tone: keyof typeof TONE_STYLE }) {
   const t = TONE_STYLE[tone];
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold", t.cls)}>
-      <t.Icon className="size-3.5" aria-hidden />
+    <span className={cn("inline-flex items-center gap-1 rounded-md px-2.5 py-0.5 text-xs font-semibold", t.cls)}>
+      <Icon name={t.icon} size={14} />
       {change === null ? t.word : tone === "igual" ? "igual" : `${change > 0 ? "+" : ""}${change} %`}
     </span>
   );

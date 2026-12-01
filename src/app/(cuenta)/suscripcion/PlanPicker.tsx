@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useActionState, useState } from "react";
 import { Button, Chip, cn, Field, FormError } from "@/components/ui";
 import { checkoutAction, type ActionState } from "@/lib/account/actions";
@@ -38,7 +38,7 @@ export function PlanPicker({ priceLabels, offers, initialCode }: { priceLabels: 
               <ul className="mt-4 flex flex-col gap-2 text-sm text-fg-2">
                 {p.features.slice(0, 3).map((f) => (
                   <li key={f} className="flex gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden /> {f}
+                    <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden /> {f}
                   </li>
                 ))}
               </ul>
@@ -48,7 +48,7 @@ export function PlanPicker({ priceLabels, offers, initialCode }: { priceLabels: 
                   <ul className="mt-2 flex flex-col gap-2">
                     {p.features.slice(3).map((f) => (
                       <li key={f} className="flex gap-2">
-                        <Check className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden /> {f}
+                        <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden /> {f}
                       </li>
                     ))}
                   </ul>
@@ -63,7 +63,7 @@ export function PlanPicker({ priceLabels, offers, initialCode }: { priceLabels: 
         {initialCode ? (
           <input type="hidden" name="code" value={state?.fields?.code ?? initialCode} />
         ) : (
-          <details open={Boolean(state?.fields?.code)} className="rounded-xl bg-hover px-4 py-3">
+          <details open={Boolean(state?.fields?.code)} className="rounded-lg bg-hover px-4 py-3">
             <summary className="cursor-pointer text-sm font-semibold text-ink">¿Tienes un código?</summary>
             <div className="mt-3">
               <Field label="Código del webinar o de descuento" name="code" autoCapitalize="characters" spellCheck={false} maxLength={40} defaultValue={state?.fields?.code} />

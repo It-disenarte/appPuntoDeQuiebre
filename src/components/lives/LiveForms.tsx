@@ -7,7 +7,7 @@ import { generateWeekAction, requestSupportAction, saveAnswersAction, type LiveA
 import { DAYS, PLATFORMS, SITUATIONS, type Situation } from "@/lib/lives/schemas";
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
 
-const chip = "tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none";
+const chip = "tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none";
 
 /** Tarjeta de la primera pregunta (texto fijo de la app): ¿haces directos? */
 export function AnswersForm() {

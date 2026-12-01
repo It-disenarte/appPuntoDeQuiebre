@@ -30,7 +30,7 @@ export function VozForm({ profile }: { profile: PerfilVozV1 }) {
           <label htmlFor="formalidad" className="text-sm font-semibold text-ink">
             Formalidad
           </label>
-          <select id="formalidad" name="formalidad" defaultValue={val("formalidad", String(profile.formalidad))} className="h-12 rounded-xl border border-line-input bg-card px-3 text-base">
+          <select id="formalidad" name="formalidad" defaultValue={val("formalidad", String(profile.formalidad))} className="h-12 rounded-md border border-line-input bg-card px-3 text-base">
             {FORMALITY.map((f, i) => (
               <option key={f} value={i + 1}>
                 {f} ({i + 1} de 5)

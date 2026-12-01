@@ -84,7 +84,7 @@ export function PushToggle({ publicKey }: { publicKey: string | null }) {
       {info[status] && <p className="text-sm text-muted">{info[status]}</p>}
       {!publicKey && <p className="text-sm text-muted">Los avisos todavía no están disponibles en este servidor.</p>}
       {error && (
-        <p role="alert" className="rounded-xl bg-tint-red-bg px-3 py-2 text-sm font-semibold text-danger">
+        <p role="alert" className="rounded-lg bg-tint-red-bg px-3 py-2 text-sm font-semibold text-danger">
           {error}
         </p>
       )}
@@ -96,7 +96,7 @@ export function PushToggle({ publicKey }: { publicKey: string | null }) {
         )}
         {status === "activo" && (
           <>
-            <span className="rounded-full bg-stage-won-bg px-3 py-1 text-xs font-semibold text-stage-won-fg">Avisos activados aquí</span>
+            <span className="rounded-md bg-stage-won-bg px-3 py-1 text-xs font-semibold text-stage-won-fg">Avisos activados aquí</span>
             <form onSubmit={submitKeepingState(testAction)}>
               <Button type="submit" variant="outline" size="sm" disabled={testing}>
                 {testing ? "Enviando…" : "Mandar una prueba"}

@@ -1,4 +1,4 @@
-import { Check, ChevronRight } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink, Card, cn, PageHeader } from "@/components/ui";
@@ -53,13 +53,13 @@ export default async function HistoriaPage() {
               <li key={s.id}>
                 <Link href={`/mi-marca/historia/${s.id}`} className="flex items-center gap-3 px-5 py-4 hover:bg-hover">
                   <span className={cn("grid size-8 place-items-center rounded-full text-sm font-semibold", done ? "bg-stage-won text-blanco" : "bg-track text-fg-2")}>
-                    {done ? <Check className="size-4" aria-hidden /> : s.n}
+                    {done ? <Icon name="check" className="size-4" aria-hidden /> : s.n}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{s.title}</span>
                     <span className="block truncate text-xs text-muted">{skipped ? "Saltada" : done ? "Respondida · toca para cambiarla" : s.minSeconds ? `Mínimo ${s.minSeconds} s o ${s.minWords} palabras` : "Un toque"}</span>
                   </span>
-                  <ChevronRight className="size-4 text-fg-faint" aria-hidden />
+                  <Icon name="chevronRight" className="size-4 text-fg-faint" aria-hidden />
                 </Link>
               </li>
             );
@@ -67,13 +67,13 @@ export default async function HistoriaPage() {
           <li>
             <Link href="/mi-marca/historia/elecciones" className="flex items-center gap-3 px-5 py-4 hover:bg-hover">
               <span className={cn("grid size-8 place-items-center rounded-full text-sm font-semibold", p.quickDone ? "bg-stage-won text-blanco" : "bg-track text-fg-2")}>
-                {p.quickDone ? <Check className="size-4" aria-hidden /> : 8}
+                {p.quickDone ? <Icon name="check" className="size-4" aria-hidden /> : 8}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold">Elecciones rápidas</span>
                 <span className="block truncate text-xs text-muted">Redes, formatos, tono y cuentas que te inspiran</span>
               </span>
-              <ChevronRight className="size-4 text-fg-faint" aria-hidden />
+              <Icon name="chevronRight" className="size-4 text-fg-faint" aria-hidden />
             </Link>
           </li>
         </ul>

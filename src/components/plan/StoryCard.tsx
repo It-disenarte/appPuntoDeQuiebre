@@ -45,7 +45,7 @@ export function StoryCard(p: Props) {
   );
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl bg-hover p-4">
+    <div className="flex flex-col gap-3 rounded-lg bg-hover p-4">
       <FormError message={state?.error} />
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
         <span className="font-semibold text-fg-2">{p.dayLabel}</span>·<span>{p.tipo}</span>·<span>{p.minutos} min</span>
@@ -61,7 +61,7 @@ export function StoryCard(p: Props) {
           <input type="hidden" name="id" value={p.id} />
           <input type="hidden" name="op" value="propia" />
           <p className="text-sm font-semibold">Hoy la idea es tuya. ¿Qué vas a mostrar, qué vas a decir o preguntar y usarías un sticker?</p>
-          <textarea name="texto" defaultValue={p.idea.startsWith("Hoy la idea es tuya") ? "" : p.idea} required minLength={20} className="min-h-24 rounded-xl border border-line-input bg-card px-3 py-2 text-sm outline-none focus:border-accent focus:ring-4 focus:ring-accent/15" />
+          <textarea name="texto" defaultValue={p.idea.startsWith("Hoy la idea es tuya") ? "" : p.idea} required minLength={20} className="min-h-24 rounded-md border border-line-input bg-card px-3 py-2 text-sm outline-none focus:border-muted focus:ring-1 focus:ring-muted" />
           <Button type="submit" size="sm" disabled={pending} className="self-start">
             Guardar mi idea
           </Button>
@@ -74,7 +74,7 @@ export function StoryCard(p: Props) {
             <form onSubmit={(e) => { send(e); setEditing(false); }} className="flex flex-col gap-2">
               <input type="hidden" name="id" value={p.id} />
               <input type="hidden" name="op" value="editar" />
-              <textarea name="texto" defaultValue={p.texto} maxLength={600} className="min-h-20 rounded-xl border border-line-input bg-card px-3 py-2 text-sm outline-none focus:border-accent focus:ring-4 focus:ring-accent/15" />
+              <textarea name="texto" defaultValue={p.texto} maxLength={600} className="min-h-20 rounded-md border border-line-input bg-card px-3 py-2 text-sm outline-none focus:border-muted focus:ring-1 focus:ring-muted" />
               <div className="flex gap-2">
                 <Button type="submit" size="sm" disabled={pending}>
                   Guardar texto
@@ -88,21 +88,21 @@ export function StoryCard(p: Props) {
             p.texto && <p className="rounded-lg bg-card p-3 text-sm text-ink">“{p.texto}”</p>
           )}
           <div className="flex flex-wrap items-center gap-2">
-            {op("otra", {}, "Otra idea", "tap rounded-full border border-line-input bg-card px-4 text-sm font-semibold hover:bg-track/60")}
-            {!editing && <button type="button" onClick={() => setEditing(true)} className="tap rounded-full border border-line-input bg-card px-4 text-sm font-semibold hover:bg-track/60">✏️ Editar texto</button>}
+            {op("otra", {}, "Otra idea", "tap rounded-md border border-line-input bg-card px-4 text-sm font-semibold hover:bg-track/60")}
+            {!editing && <button type="button" onClick={() => setEditing(true)} className="tap rounded-md border border-line-input bg-card px-4 text-sm font-semibold hover:bg-track/60">✏️ Editar texto</button>}
           </div>
           {p.mode === "aprendizaje" && (
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label="¿Te gustó la idea?">
               {VOTES.map((x) => (
                 <span key={x.v}>
-                  {op("voto", { voto: x.v }, <>{x.e} {x.label}</>, cn("tap rounded-full border px-3 text-xs font-semibold", p.vote === x.v ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-track/60"))}
+                  {op("voto", { voto: x.v }, <>{x.e} {x.label}</>, cn("tap rounded-md border px-3 text-xs font-semibold", p.vote === x.v ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-track/60"))}
                 </span>
               ))}
             </div>
           )}
         </>
       )}
-      <div>{op("hecha", { hecha: p.done ? "0" : "1" }, p.done ? "✓ Ya la subí (deshacer)" : "Ya la subí", cn("tap rounded-full px-4 text-sm font-semibold", p.done ? "bg-stage-won-bg text-stage-won-fg" : "bg-accent text-blanco"))}</div>
+      <div>{op("hecha", { hecha: p.done ? "0" : "1" }, p.done ? "✓ Ya la subí (deshacer)" : "Ya la subí", cn("tap rounded-md px-4 text-sm font-semibold", p.done ? "bg-stage-won-bg text-stage-won-fg" : "bg-accent text-blanco"))}</div>
     </div>
   );
 }

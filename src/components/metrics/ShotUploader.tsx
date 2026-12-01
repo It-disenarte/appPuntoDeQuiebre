@@ -1,6 +1,6 @@
 "use client";
 
-import { ImagePlus } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useRouter } from "next/navigation";
 import { useActionState, useRef, useState } from "react";
 import { Button, FormError } from "@/components/ui";
@@ -40,30 +40,30 @@ export function ShotUploader({ period, count }: { period: string; count: number 
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-3 gap-3 md:grid-cols-4">
         {Array.from({ length: count }, (_, i) => (
-          <div key={i} className="relative overflow-hidden rounded-xl bg-hover" style={{ aspectRatio: "9 / 16" }}>
+          <div key={i} className="relative overflow-hidden rounded-lg bg-hover" style={{ aspectRatio: "9 / 16" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/api/metricas/captura/${i}?periodo=${period}&t=${count}`} alt={`Captura ${i + 1}`} className="size-full object-cover" />
             <form action={removeShotAction} className="absolute right-1 top-1">
               <input type="hidden" name="periodo" value={period} />
               <input type="hidden" name="i" value={i} />
-              <button type="submit" aria-label={`Quitar la captura ${i + 1}`} className="tap grid size-9 place-items-center rounded-full bg-negro/70 text-sm font-bold text-blanco">
+              <button type="submit" aria-label={`Quitar la captura ${i + 1}`} className="tap grid size-9 place-items-center rounded-full bg-scrim/70 text-sm font-bold text-blanco">
                 ✕
               </button>
             </form>
           </div>
         ))}
         {count < MAX && (
-          <label className="tap grid cursor-pointer place-items-center rounded-xl border-2 border-dashed border-line-input text-center text-sm font-semibold text-muted hover:bg-hover" style={{ aspectRatio: "9 / 16" }}>
+          <label className="tap grid cursor-pointer place-items-center rounded-lg border-2 border-dashed border-line-input text-center text-sm font-semibold text-muted hover:bg-hover" style={{ aspectRatio: "9 / 16" }}>
             <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={(e) => upload(e.target.files)} disabled={busy} />
             <span className="flex flex-col items-center gap-1 px-2">
-              <ImagePlus className="size-6" aria-hidden />
+              <Icon name="imagePlus" className="size-6" aria-hidden />
               {busy ? "Subiendo…" : "Subir capturas"}
             </span>
           </label>
         )}
       </div>
       {error && (
-        <p role="alert" className="rounded-xl bg-tint-red-bg px-4 py-3 text-sm font-semibold text-danger">
+        <p role="alert" className="rounded-lg bg-tint-red-bg px-4 py-3 text-sm font-semibold text-danger">
           {error}
         </p>
       )}

@@ -413,10 +413,10 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
                 onClick={() => (phase === "apagada" || phase === "lista") && setPart(p)}
                 aria-current={sel ? "step" : undefined}
                 disabled={phase === "cuenta" || phase === "grabando" || phase === "revision"}
-                className={cn("flex w-full flex-col items-center gap-0.5 rounded-xl border-2 px-2 py-3 text-center transition disabled:opacity-60", sel ? "border-accent bg-accent/10" : "border-ink-700 bg-ink-800 hover:border-ink-600")}
+                className={cn("flex w-full flex-col items-center gap-0.5 rounded-lg border-2 px-2 py-3 text-center transition disabled:opacity-60", sel ? "border-accent bg-accent/10" : "border-line bg-card hover:border-line-input")}
               >
-                <span className={cn("grid size-6 place-items-center rounded-full text-xs font-semibold", ok ? "bg-stage-won text-ink" : up ? "bg-accent text-blanco" : sel ? "bg-accent text-accent-fg" : "bg-ink-700 text-ink-200")}>{ok ? "✓" : up ? "↑" : i + 1}</span>
-                <span className={cn("text-sm font-semibold", sel ? "text-blanco" : "text-ink-200")}>{PART_LABEL[p]}</span>
+                <span className={cn("grid size-6 place-items-center rounded-full text-xs font-semibold", ok ? "bg-stage-won text-ink" : up ? "bg-accent text-blanco" : sel ? "bg-accent text-accent-fg" : "bg-active text-fg-2")}>{ok ? "✓" : up ? "↑" : i + 1}</span>
+                <span className={cn("text-sm font-semibold", sel ? "text-ink" : "text-fg-2")}>{PART_LABEL[p]}</span>
                 <span className="text-[0.6875rem] text-fg-faint">{ok ? "Subida" : up ? "Subiendo" : "Pendiente"}</span>
               </button>
             </li>
@@ -425,38 +425,38 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
       </ol>
 
       {(status || error) && (
-        <p role={error ? "alert" : "status"} className={cn("rounded-xl p-3 text-sm", error ? "bg-danger/15 text-blanco" : "bg-ink-700 text-ink-200")}>
+        <p role={error ? "alert" : "status"} className={cn("rounded-lg p-3 text-sm", error ? "bg-tint-red-bg text-tint-red-fg" : "bg-active text-fg-2")}>
           {error || status}
         </p>
       )}
 
       {phase !== "revision" && (
-        <div className="flex flex-col gap-4 rounded-lg bg-ink-800 p-4">
+        <div className="flex flex-col gap-4 rounded-lg bg-card p-4">
           <div>
-            <p className="text-xs font-bold tracking-wide text-accent-text uppercase">
+            <p className="rotulo text-accent-text">
               Parte {PARTS.indexOf(part) + 1} de 3 · {doneParts.has(part) ? "ya la tienes (grabar otra vez la reemplaza)" : "por grabar"}
             </p>
             <h2 className="font-display mt-1 text-3xl">Grabar «{PART_LABEL[part]}»</h2>
           </div>
-          <p className="line-clamp-4 rounded-xl bg-ink-900 p-3 text-sm whitespace-pre-line text-ink-100">{text || "Esta parte no tiene texto en el guion."}</p>
-          <ol className="flex flex-col gap-2 text-sm text-ink-200">
+          <p className="line-clamp-4 rounded-lg bg-canvas p-3 text-sm whitespace-pre-line text-fg-2">{text || "Esta parte no tiene texto en el guion."}</p>
+          <ol className="flex flex-col gap-2 text-sm text-fg-2">
             <li className="flex gap-3">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink-700 text-xs font-semibold">1</span> Se abre el teleprompter chiquito encima de la pantalla.
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-active text-xs font-semibold">1</span> Se abre el teleprompter chiquito encima de la pantalla.
             </li>
             <li className="flex gap-3">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink-700 text-xs font-semibold">2</span> Se abre tu cámara: empieza a grabar y toca ▶ en la ventanita para leer.
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-active text-xs font-semibold">2</span> Se abre tu cámara: empieza a grabar y toca ▶ en la ventanita para leer.
             </li>
             <li className="flex gap-3">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink-700 text-xs font-semibold">3</span> Al terminar, vuelve aquí: el video se revisa y se sube.
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-active text-xs font-semibold">3</span> Al terminar, vuelve aquí: el video se revisa y se sube.
             </li>
           </ol>
           <ScriptReader key={part} floatingOnly openLabel={`Grabar «${PART_LABEL[part]}»`} text={text} onClose={() => undefined} onOpened={() => nativeRef.current?.click()} />
-          <div className="flex flex-col gap-2 border-t border-ink-700 pt-3 text-sm">
-            <label className="tap inline-flex cursor-pointer items-center justify-center rounded-full border border-ink-600 px-5 font-semibold">
+          <div className="flex flex-col gap-2 border-t border-line pt-3 text-sm">
+            <label className="tap inline-flex cursor-pointer items-center justify-center rounded-md border border-line-input px-5 font-semibold">
               <input ref={nativeRef} type="file" accept="video/*" capture="user" className="sr-only" onChange={(e) => (void pickNative(e.target.files?.[0]), (e.target.value = ""))} />
               ¿No se abrió la cámara? Ábrela aquí
             </label>
-            <label className="tap inline-flex cursor-pointer items-center justify-center text-xs font-semibold text-ink-300 underline underline-offset-4">
+            <label className="tap inline-flex cursor-pointer items-center justify-center text-xs font-semibold text-muted underline underline-offset-4">
               <input type="file" accept="video/mp4,video/quicktime,video/webm,video/*" className="sr-only" onChange={(e) => (void pickNative(e.target.files?.[0]), (e.target.value = ""))} />
               O elegir un video de mi galería
             </label>
@@ -466,15 +466,15 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
 
       {/* Revisar el video (de la cámara del teléfono o de la galería) antes de subirlo. */}
       {phase === "revision" && take && (
-        <div className="flex flex-col gap-3 rounded-lg bg-ink-800 p-4">
+        <div className="flex flex-col gap-3 rounded-lg bg-card p-4">
           <p className="font-semibold">Revisa tu «{PART_LABEL[part]}»</p>
-          <video src={take.url} controls playsInline preload="metadata" className="mx-auto max-h-[52dvh] w-auto max-w-full rounded-lg bg-negro" />
+          <video src={take.url} controls playsInline preload="metadata" className="mx-auto max-h-[52dvh] w-auto max-w-full rounded-lg bg-video" />
           <p className="text-center text-xs text-fg-faint">{take.seconds} s · {megabytes(take.blob.size)} MB · Míralo. Si no te convence, repite la parte.</p>
           <div className="flex items-center justify-between gap-3">
-            <button type="button" onClick={() => (setTake(null), setPhase("apagada"))} className="tap rounded-full border border-ink-600 px-4 text-sm font-semibold">
+            <button type="button" onClick={() => (setTake(null), setPhase("apagada"))} className="tap rounded-md border border-line-input px-4 text-sm font-semibold">
               Repetir parte
             </button>
-            <button type="button" onClick={useTake} className="tap rounded-full bg-card px-5 text-sm font-semibold text-ink">
+            <button type="button" onClick={useTake} className="tap rounded-md bg-card px-5 text-sm font-semibold text-ink">
               Subir esta toma
             </button>
           </div>
@@ -484,17 +484,17 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
 
       {IN_APP_CAMERA && (
       <>
-      <div className="relative overflow-hidden rounded-lg bg-ink-800">
+      <div className="relative overflow-hidden rounded-lg bg-card">
         {phase === "revision" && take ? (
-          <video src={take.url} controls playsInline style={{ aspectRatio: aspect }} className="mx-auto h-[52dvh] w-auto max-w-full bg-negro object-contain" />
+          <video src={take.url} controls playsInline style={{ aspectRatio: aspect }} className="mx-auto h-[52dvh] w-auto max-w-full bg-video object-contain" />
         ) : (
           <div style={{ aspectRatio: aspect }} className="relative mx-auto h-[52dvh] w-auto max-w-full bg-negro">
             <video ref={videoRef} muted playsInline className="size-full -scale-x-100 object-contain" />
             {phase === "apagada" && (
               <div className="absolute inset-0 grid place-items-center p-6 text-center">
                 <div className="flex flex-col items-center gap-3">
-                  <p className="text-sm text-ink-300">Te pediremos permiso para usar la cámara y el micrófono. El video solo se sube cuando tú lo aceptas.</p>
-                  <button type="button" onClick={startCamera} className="tap rounded-full bg-card px-5 text-sm font-semibold text-ink">
+                  <p className="text-sm text-muted">Te pediremos permiso para usar la cámara y el micrófono. El video solo se sube cuando tú lo aceptas.</p>
+                  <button type="button" onClick={startCamera} className="tap rounded-md bg-card px-5 text-sm font-semibold text-ink">
                     Abrir cámara
                   </button>
                 </div>
@@ -505,12 +505,12 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
                 <div className="pointer-events-none absolute inset-0 grid place-items-center" aria-hidden>
                   <div className="aspect-3/4 h-[62%] rounded-[50%] border-2 border-dashed border-blanco/50" />
                 </div>
-                <div ref={promptRef} className="absolute inset-x-0 top-0 max-h-[42%] overflow-y-auto bg-negro/65 p-4 text-xl leading-snug font-semibold whitespace-pre-line" tabIndex={0} aria-label="Teleprompter">
+                <div ref={promptRef} className="absolute inset-x-0 top-0 max-h-[42%] overflow-y-auto bg-scrim/65 p-4 text-xl leading-snug font-semibold whitespace-pre-line" tabIndex={0} aria-label="Teleprompter">
                   {text || "Esta parte no tiene texto en el guion."}
                 </div>
-                {phase === "cuenta" && <div className="absolute inset-0 grid place-items-center bg-negro/40 text-8xl font-black">{count}</div>}
+                {phase === "cuenta" && <div className="absolute inset-0 grid place-items-center bg-scrim/40 text-8xl font-black">{count}</div>}
                 {phase === "grabando" && (
-                  <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-negro/70 px-3 py-1 text-xs font-bold" role="status">
+                  <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-md bg-scrim/70 px-3 py-1 text-xs font-bold" role="status">
                     <span className="size-2 animate-pulse rounded-full bg-danger" aria-hidden /> {elapsed}s
                   </span>
                 )}
@@ -522,7 +522,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
       </div>
 
       {phase !== "apagada" && phase !== "revision" && (
-        <div className="flex flex-col gap-2 rounded-xl bg-ink-800 p-3 text-sm">
+        <div className="flex flex-col gap-2 rounded-lg bg-card p-3 text-sm">
           <label htmlFor="mic" className="font-semibold">
             Micrófono
           </label>
@@ -531,7 +531,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
             value={micId}
             onChange={(e) => void changeMic(e.target.value)}
             disabled={phase === "cuenta" || phase === "grabando"}
-            className="h-11 rounded-lg border border-ink-600 bg-ink-900 px-3 text-base text-blanco disabled:opacity-50"
+            className="h-11 rounded-lg border border-line-input bg-canvas px-3 text-base text-ink disabled:opacity-50"
           >
             <option value="">Predeterminado del teléfono</option>
             {mics
@@ -542,21 +542,21 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
                 </option>
               ))}
           </select>
-          <div className="h-2 overflow-hidden rounded-full bg-ink-700" role="meter" aria-label="Nivel del micrófono" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)}>
+          <div className="h-2 overflow-hidden rounded-full bg-active" role="meter" aria-label="Nivel del micrófono" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)}>
             <div className="h-full rounded-full bg-stage-won transition-[width] duration-100" style={{ width: `${Math.round(level * 100)}%` }} />
           </div>
-          <p className="text-xs text-ink-300">Habla y mira que la barra se mueva. Si conectas un micrófono externo, elígelo aquí.</p>
-          <p className="text-xs text-ink-300">¿No ves tu micrófono USB (DJI, etc.)? Conéctalo, espera unos segundos y activa «Audio sin filtros»: en Android, sin esa opción el teléfono sigue usando su micrófono interno. Si aun así la barra no se mueve, usa «Abrir la cámara del teléfono», que sí lo detecta.</p>
+          <p className="text-xs text-muted">Habla y mira que la barra se mueva. Si conectas un micrófono externo, elígelo aquí.</p>
+          <p className="text-xs text-muted">¿No ves tu micrófono USB (DJI, etc.)? Conéctalo, espera unos segundos y activa «Audio sin filtros»: en Android, sin esa opción el teléfono sigue usando su micrófono interno. Si aun así la barra no se mueve, usa «Abrir la cámara del teléfono», que sí lo detecta.</p>
           {micNote && <p className="text-xs font-semibold text-accent-text">{micNote}</p>}
           {mics.length > 0 && !mics.some((m) => /usb|dji|wireless|bluetooth|extern/i.test(m.label)) && (
             <p role="status" className="rounded-lg bg-stage-conv-bg p-2 text-xs font-semibold text-ink">
               El teléfono no le está pasando tu micrófono USB al navegador (solo ve los internos). Para grabar con él usa «Abrir la cámara del teléfono» (abajo): la cámara nativa sí lo reconoce.
             </p>
           )}
-          <p className="text-xs text-ink-300">
-            En uso: <strong className="text-blanco">{activeMic || "micrófono predeterminado"}</strong>
+          <p className="text-xs text-muted">
+            En uso: <strong className="text-ink">{activeMic || "micrófono predeterminado"}</strong>
           </p>
-          <details className="text-xs text-ink-300">
+          <details className="text-xs text-muted">
             <summary className="cursor-pointer font-semibold">Ver los micrófonos que detecta tu teléfono ({mics.length})</summary>
             <ul className="mt-1 list-disc pl-5">
               {mics.length === 0 && <li>Ninguno todavía (se ven después de dar el permiso).</li>}
@@ -566,7 +566,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
             </ul>
             <p className="mt-1">Si tu micrófono USB no está en esta lista, el navegador del teléfono no lo expone: usa la cámara nativa (video) o una grabadora y sube el audio (voz en off).</p>
           </details>
-          <label className="flex items-center gap-2 text-xs text-ink-300">
+          <label className="flex items-center gap-2 text-xs text-muted">
             <input type="checkbox" checked={rawAudio} onChange={(e) => void changeMic(micId, e.target.checked)} disabled={phase === "cuenta" || phase === "grabando"} className="size-4 accent-blanco" />
             Audio sin filtros (recomendado con micrófono externo)
           </label>
@@ -576,7 +576,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
       )}
 
       {IN_APP_CAMERA && error && (
-        <p role="alert" className="rounded-xl bg-danger/15 p-3 text-sm text-blanco">
+        <p role="alert" className="rounded-lg bg-tint-red-bg p-3 text-sm text-tint-red-fg">
           {error}
         </p>
       )}
@@ -585,7 +585,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
       <>
       {phase !== "revision" && (
         <div className="flex items-center gap-3 text-sm">
-          <label htmlFor="vel" className="text-ink-300">
+          <label htmlFor="vel" className="text-muted">
             Velocidad
           </label>
           <input id="vel" type="range" min={1} max={5} value={speed} onChange={(e) => setSpeed(clampSpeed(Number(e.target.value)))} className="flex-1 accent-blanco" disabled={phase === "grabando"} />
@@ -593,13 +593,13 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
         </div>
       )}
 
-      <div className="sticky bottom-24 z-20 flex items-center justify-between gap-3 rounded-full bg-negro/85 px-3 py-2 backdrop-blur">
+      <div className="sticky bottom-24 z-20 flex items-center justify-between gap-3 rounded-md bg-scrim/85 px-3 py-2 backdrop-blur">
         {phase === "revision" ? (
           <>
-            <button type="button" onClick={() => (setTake(null), setPhase(streamRef.current ? "lista" : "apagada"))} className="tap rounded-full border border-ink-600 px-4 text-sm font-semibold">
+            <button type="button" onClick={() => (setTake(null), setPhase(streamRef.current ? "lista" : "apagada"))} className="tap rounded-md border border-line-input px-4 text-sm font-semibold">
               Repetir parte
             </button>
-            <button type="button" onClick={useTake} className="tap rounded-full bg-card px-5 text-sm font-semibold text-ink">
+            <button type="button" onClick={useTake} className="tap rounded-md bg-card px-5 text-sm font-semibold text-ink">
               Usar esta toma
             </button>
           </>
@@ -611,7 +611,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
               onClick={phase === "grabando" ? stop : begin}
               disabled={phase === "apagada" || phase === "cuenta"}
               aria-label={phase === "grabando" ? "Detener" : "Grabar"}
-              className={cn("size-20 rounded-full border-4 border-blanco shadow-[0_0_0_4px_rgb(254_104_7/0.25)] disabled:opacity-40", phase === "grabando" ? "bg-danger" : "bg-accent")}
+              className={cn("size-20 rounded-full border-4 border-blanco shadow-[0_0_0_4px_rgb(var(--accent)/0.3)] disabled:opacity-40", phase === "grabando" ? "bg-danger" : "bg-accent")}
             >
               {phase === "grabando" && <span className="mx-auto block size-6 rounded bg-card" aria-hidden />}
             </button>
@@ -623,7 +623,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
       )}
 
       {queue.length > 0 && (
-        <div className="flex flex-col gap-2 rounded-lg bg-ink-800 p-4 text-sm" aria-live="polite">
+        <div className="flex flex-col gap-2 rounded-lg bg-card p-4 text-sm" aria-live="polite">
           <p className="font-semibold">Subiendo tus grabaciones</p>
           {queue.map((q) => (
             <div key={q.id} className="flex flex-col gap-1">
@@ -632,7 +632,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
                 {q.pct !== undefined ? ` · ${q.pct} %` : q.waiting ? " · esperando WiFi" : q.msg ? ` · ${q.msg}` : " · en cola"}
               </p>
               {q.pct !== undefined && (
-                <div className="h-1.5 overflow-hidden rounded-full bg-ink-700" role="progressbar" aria-valuenow={q.pct} aria-valuemin={0} aria-valuemax={100}>
+                <div className="h-1.5 overflow-hidden rounded-full bg-active" role="progressbar" aria-valuenow={q.pct} aria-valuemin={0} aria-valuemax={100}>
                   <div className="h-full bg-accent" style={{ width: `${q.pct}%` }} />
                 </div>
               )}
@@ -640,8 +640,8 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
           ))}
           {queue.some((q) => q.waiting) && (
             <div className="flex flex-col gap-2">
-              <p className="text-xs text-ink-300">Estás con datos móviles. Cada parte pesa varios MB: puedes esperar a tener WiFi (se sube sola) o subir ahora.</p>
-              <button type="button" onClick={() => void flush(true)} className="tap self-start rounded-full bg-card px-4 text-sm font-semibold text-ink">
+              <p className="text-xs text-muted">Estás con datos móviles. Cada parte pesa varios MB: puedes esperar a tener WiFi (se sube sola) o subir ahora.</p>
+              <button type="button" onClick={() => void flush(true)} className="tap self-start rounded-md bg-card px-4 text-sm font-semibold text-ink">
                 Subir con datos móviles
               </button>
             </div>
@@ -650,7 +650,7 @@ export function RecordingStudio({ pieceId, texts, done }: { pieceId: string; tex
         </div>
       )}
 
-      {complete && pending.size === 0 && <p className="rounded-xl bg-stage-won/20 p-3 text-sm font-semibold">¡Listo! Las 3 partes están subidas. Tu video quedó marcado como grabado.</p>}
+      {complete && pending.size === 0 && <p className="rounded-lg bg-stage-won/20 p-3 text-sm font-semibold">¡Listo! Las 3 partes están subidas. Tu video quedó marcado como grabado.</p>}
     </div>
   );
 }

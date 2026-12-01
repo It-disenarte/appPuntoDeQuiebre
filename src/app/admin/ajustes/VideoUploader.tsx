@@ -55,7 +55,7 @@ export function VideoUploader() {
         type="file"
         accept="video/mp4,video/webm,video/quicktime"
         onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-        className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-nav-active-bg file:px-4 file:py-2 file:font-semibold file:text-accent-text"
+        className="text-sm file:mr-3 file:rounded-md file:border-0 file:bg-nav-active-bg file:px-4 file:py-2 file:font-semibold file:text-accent-text"
         aria-label="Elegir video"
       />
       {progress !== null && (

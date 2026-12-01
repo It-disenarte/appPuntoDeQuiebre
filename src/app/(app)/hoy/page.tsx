@@ -1,4 +1,4 @@
-import { Camera, Flame } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink, Card, Chip, cn, PageHeader } from "@/components/ui";
@@ -69,8 +69,8 @@ export default async function HoyPage() {
         eyebrow={`Hola, ${firstName}`}
         title="Tu día"
         action={
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-2 text-sm font-semibold text-accent-fg">
-            <Flame className="size-4" aria-hidden /> {streak} {streak === 1 ? "día" : "días"}
+          <span className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-stage-orange-bg px-2.5 text-sm font-semibold tabular-nums text-stage-orange-fg">
+            <Icon name="flame" className="size-4" aria-hidden /> {streak} {streak === 1 ? "día" : "días"}
           </span>
         }
       />
@@ -118,20 +118,20 @@ export default async function HoyPage() {
 
           {todays.length > 0 ? (
             todays.map((p) => (
-              <section key={p.id} data-tour="tarea" className="relative overflow-hidden rounded-lg bg-accent p-6 text-blanco">
-                <p className="rotulo text-azul-100">Tarea de hoy</p>
-                <h2 className="font-display mt-3 text-3xl lg:text-4xl">
+              <Card key={p.id} data-tour="tarea" className="border-l-4 border-l-accent">
+                <p className="rotulo text-muted">Tarea de hoy</p>
+                <h2 className="titular mt-1.5 text-lg">
                   {p.kind === "video" ? "Publica tu video" : "Publica tu carrusel"}: {p.topic}
                 </h2>
-                <div className="mt-4 flex gap-2">
-                  <Chip tone="invert">{CATEGORY_LABEL[p.category]}</Chip>
-                  <Chip tone="outlineLight">{p.type === "prueba" ? "Prueba" : "Probado"}</Chip>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Chip tone="azul">{CATEGORY_LABEL[p.category]}</Chip>
+                  <Chip>{p.type === "prueba" ? "Prueba" : "Probado"}</Chip>
                 </div>
-                <p className="mt-4 text-sm text-azul-100">A las {p.publishTime} h</p>
-                <ButtonLink href={`/semana/${p.id}`} variant="light" className="mt-5">
+                <p className="mt-3 text-[13px] text-muted tabular-nums">A las {p.publishTime} h</p>
+                <ButtonLink href={`/semana/${p.id}`} className="mt-3">
                   Ver guion y textos
                 </ButtonLink>
-              </section>
+              </Card>
             ))
           ) : (
             <Card data-tour="tarea">
@@ -150,14 +150,14 @@ export default async function HoyPage() {
           {storyView && story ? (
             <div data-tour="historia" className="flex flex-col gap-2">
               <p className="flex items-center gap-2 text-sm font-semibold">
-                <Camera className="size-4" aria-hidden /> Historia del día
+                <Icon name="camera" className="size-4" aria-hidden /> Historia del día
               </p>
               <StoryCard id={story.id} dayLabel="Hoy" tipo={storyView.tipo} idea={storyView.idea} texto={storyView.texto} sticker={storyView.sticker} minutos={storyView.minutos} own={storyView.own} vote={story.vote} done={story.done} mode="rapido" />
             </div>
           ) : (
             <Card data-tour="historia" className="flex items-center gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-stage-conv-bg text-ink">
-                <Camera className="size-5" aria-hidden />
+              <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-stage-conv-bg text-ink">
+                <Icon name="camera" className="size-5" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-muted">Historia del día</p>

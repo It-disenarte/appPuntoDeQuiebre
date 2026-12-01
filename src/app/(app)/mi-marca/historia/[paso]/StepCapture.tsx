@@ -1,6 +1,6 @@
 "use client";
 
-import { Mic, Square } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { Button, cn, FormError } from "@/components/ui";
@@ -132,30 +132,30 @@ function Recorder({ step, choice }: { step: Step; choice: string }) {
   const needsChoice = step.id === "historia" && !choice;
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-lg bg-negro p-6 text-blanco">
+    <div className="glass-card flex flex-col items-center gap-4 rounded-lg border border-line p-6 shadow-card">
       <p className="font-display text-6xl tabular-nums">{fmt(seconds)}</p>
       <Progress value={seconds} max={step.minSeconds} label="Tiempo hablado" />
-      <p className="text-sm text-ink-300">
+      <p className="text-sm text-muted">
         {phase === "idle" && `Habla al menos ${step.minSeconds} segundos. Puedes parar cuando quieras.`}
         {phase === "recording" && (enough ? "¡Muy bien! Puedes seguir o detener cuando termines." : "Sigue, cuéntanos más…")}
         {phase === "recorded" && "Escúchalo y envíalo, o grábalo de nuevo."}
         {phase === "uploading" && "Procesando tu respuesta…"}
       </p>
-      {warned && phase === "recorded" && <p className="rounded-xl bg-nav-active-bg px-4 py-3 text-sm text-ink">{step.followUp} Puedes grabar de nuevo, o enviarla así.</p>}
+      {warned && phase === "recorded" && <p className="rounded-lg bg-nav-active-bg px-4 py-3 text-sm text-ink">{step.followUp} Puedes grabar de nuevo, o enviarla así.</p>}
       {error && (
-        <p role="alert" className="rounded-xl bg-tint-red-bg px-4 py-2 text-sm font-semibold text-danger">
+        <p role="alert" className="rounded-lg bg-tint-red-bg px-4 py-2 text-sm font-semibold text-danger">
           {error}
         </p>
       )}
       {phase === "idle" && (
         <Button type="button" variant="accent" size="lg" onClick={start} disabled={needsChoice}>
-          <Mic className="size-5" aria-hidden /> Empezar a grabar
+          <Icon name="mic" className="size-5" aria-hidden /> Empezar a grabar
         </Button>
       )}
-      {needsChoice && phase === "idle" && <p className="text-xs text-ink-300">Elige primero qué historia vas a contar.</p>}
+      {needsChoice && phase === "idle" && <p className="text-xs text-muted">Elige primero qué historia vas a contar.</p>}
       {phase === "recording" && (
         <Button type="button" variant="light" size="lg" onClick={stop}>
-          <Square className="size-5" aria-hidden /> Detener
+          <Icon name="stop" className="size-5" aria-hidden /> Detener
         </Button>
       )}
       {(phase === "recorded" || phase === "uploading") && audioUrl && (
@@ -165,7 +165,7 @@ function Recorder({ step, choice }: { step: Step; choice: string }) {
             <Button type="button" variant="accent" onClick={upload} disabled={phase === "uploading"}>
               {phase === "uploading" ? "Enviando…" : warned ? "Enviar así" : "Enviar respuesta"}
             </Button>
-            <Button type="button" variant="ghost" className="text-blanco hover:bg-ink-800" onClick={reset} disabled={phase === "uploading"}>
+            <Button type="button" variant="ghost" className="text-ink hover:bg-hover" onClick={reset} disabled={phase === "uploading"}>
               Grabar de nuevo
             </Button>
           </div>
@@ -195,7 +195,7 @@ function TextAnswer({ step, choice, initial }: { step: Step; choice: string; ini
         value={text}
         onChange={(e) => setText(e.target.value)}
         maxLength={6000}
-        className="min-h-56 rounded-xl border border-line-input bg-card px-4 py-3 text-base text-ink outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15"
+        className="min-h-56 rounded-lg border border-line-input bg-card px-4 py-3 text-base text-ink outline-none transition focus:border-muted focus:ring-1 focus:ring-muted"
       />
       <Progress value={words} max={step.minWords} label="Palabras escritas" />
       <p className="text-xs text-muted">
@@ -222,7 +222,7 @@ export function StepCapture({ step, initialText, initialChoice }: { step: Step; 
               <label
                 key={c.value}
                 className={cn(
-                  "tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none",
+                  "tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none",
                   choice === c.value ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover",
                 )}
               >
@@ -242,7 +242,7 @@ export function StepCapture({ step, initialText, initialChoice }: { step: Step; 
             type="button"
             aria-selected={mode === m}
             onClick={() => setMode(m)}
-            className={cn("tap rounded-full px-4 text-sm font-semibold", mode === m ? "bg-card text-ink shadow-card" : "text-muted")}
+            className={cn("tap rounded-md px-4 text-sm font-semibold", mode === m ? "bg-card text-ink shadow-card" : "text-muted")}
           >
             {m === "voz" ? "Hablar" : "Escribir"}
           </button>

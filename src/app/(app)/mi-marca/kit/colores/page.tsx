@@ -19,7 +19,7 @@ export default async function ColoresPage() {
       <Steps overview={overview} current="kit" />
       <PageHeader eyebrow="Antes de empezar" title="Tus colores" />
       <p className="text-fg-2">Si ya tienes colores de marca o algunos que te encantan, partimos de ahí para armar tus paletas.</p>
-      {started && <p className="rounded-xl bg-stage-conv-bg p-3 text-sm text-ink">Al cambiar tus colores se vuelven a armar las rondas 1 y 2 (las paletas). Tus letras, títulos y elementos se conservan.</p>}
+      {started && <p className="rounded-lg bg-stage-conv-bg p-3 text-sm text-ink">Al cambiar tus colores se vuelven a armar las rondas 1 y 2 (las paletas). Tus letras, títulos y elementos se conservan.</p>}
       <ColorsForm />
       <Link href="/mi-marca/kit" className="self-start text-sm font-semibold text-accent-text underline underline-offset-4">
         Ver todas las rondas

@@ -65,7 +65,7 @@ export function Welcome({ slides, hasVideo }: { slides: Slide[]; hasVideo: boole
       {step === 0 && (
         <section className="overflow-hidden rounded-lg bg-negro">
           {hasVideo ? (
-            <video controls playsInline preload="metadata" className="aspect-video w-full bg-negro" src="/api/media/bienvenida">
+            <video controls playsInline preload="metadata" className="aspect-video w-full bg-video" src="/api/media/bienvenida">
               Tu navegador no puede reproducir este video.
             </video>
           ) : (

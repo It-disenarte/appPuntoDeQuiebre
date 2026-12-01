@@ -6,7 +6,7 @@ import { deleteUserAction, resetPasswordAction, revokeSessionsAction, setProOver
 
 export function TempPasswordNotice({ password }: { password: string }) {
   return (
-    <div role="status" className="rounded-xl bg-nav-active-bg p-4 text-sm">
+    <div role="status" className="rounded-lg bg-nav-active-bg p-4 text-sm">
       <p className="font-semibold">Contraseña temporal (se muestra solo esta vez):</p>
       <p className="mt-2 rounded-lg bg-card px-3 py-2 font-mono text-base tracking-wider select-all">{password}</p>
       <p className="mt-2 text-muted">Compártela por un canal privado. Al entrar se le pedirá crear una nueva.</p>
@@ -58,7 +58,7 @@ export function ClientActions({ userId, disabled, email, proOverride }: { userId
           </Button>
         </form>
       </div>
-      <form action={proAction} className="flex flex-col gap-2 rounded-xl bg-hover p-3">
+      <form action={proAction} className="flex flex-col gap-2 rounded-lg bg-hover p-3">
         <input type="hidden" name="userId" value={userId} />
         <input type="hidden" name="on" value={proOverride ? "0" : "1"} />
         <p className="text-sm font-semibold">Plan Pro de cortesía: {proOverride ? "activado" : "apagado"}</p>
@@ -75,7 +75,7 @@ export function ClientActions({ userId, disabled, email, proOverride }: { userId
           onSubmit={(e) => {
             if (!confirm("Esto elimina para siempre la cuenta y todos sus datos y archivos, y cancela su suscripción en Stripe. No se puede deshacer. ¿Continuar?")) e.preventDefault();
           }}
-          className="flex flex-col gap-3 rounded-xl border border-danger/40 bg-tint-red-bg/40 p-4"
+          className="flex flex-col gap-3 rounded-lg border border-danger/40 bg-tint-red-bg/40 p-4"
         >
           <h3 className="text-sm font-semibold text-danger">Eliminar definitivamente</h3>
           <p className="text-xs text-fg-2">Borra su perfil, marca, grabaciones, carruseles, fotos, métricas, pagos y solicitudes de factura de nuestra base y sus archivos. También cancela de inmediato su suscripción en Stripe, sin reembolso automático. En Stripe se conservan sus pagos. La bitácora guarda que lo hiciste.</p>

@@ -12,7 +12,7 @@ import { CustomColor } from "./CustomColor";
 type BrandColor = { hex: string; nombre: string };
 
 const pick = (list: string[], id: string, max: number) => (list.includes(id) ? list.filter((x) => x !== id) : list.length < max ? [...list, id] : list);
-const chip = "tap flex cursor-pointer items-center gap-2 rounded-full border border-line-input bg-card px-3 py-2 text-sm font-semibold has-[:checked]:border-accent has-[:checked]:ring-4 has-[:checked]:ring-accent/15";
+const chip = "tap flex cursor-pointer items-center gap-2 rounded-md border border-line-input bg-card px-3 py-2 text-sm font-semibold has-[:checked]:border-accent has-[:checked]:ring-4 has-[:checked]:ring-accent/15";
 
 /** Antes de las paletas: manual de identidad en PDF o colores y tonos favoritos. */
 export function ColorsForm() {
@@ -73,7 +73,7 @@ export function ColorsForm() {
               accept="application/pdf,.pdf"
               disabled={reading}
               onChange={(e) => (void upload(e.target.files?.[0]), (e.target.value = ""))}
-              className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-nav-active-bg file:px-4 file:py-2 file:font-semibold file:text-accent-text"
+              className="text-sm file:mr-3 file:rounded-md file:border-0 file:bg-nav-active-bg file:px-4 file:py-2 file:font-semibold file:text-accent-text"
             />
             {reading && <LoadingOverlay title="Leyendo los colores de tu manual…" />}
             <FormError message={readError} />
@@ -146,7 +146,7 @@ export function ColorsForm() {
               <label htmlFor="nota-color" className="text-sm font-semibold text-ink">
                 ¿Algo más sobre tus colores? (opcional)
               </label>
-              <input id="nota-color" name="nota" maxLength={200} placeholder="Por ejemplo: el verde de mi logo, nada de rosa" className="h-12 rounded-xl border border-line-input bg-card px-4 text-base outline-none focus:border-accent focus:ring-4 focus:ring-accent/15" />
+              <input id="nota-color" name="nota" maxLength={200} placeholder="Por ejemplo: el verde de mi logo, nada de rosa" className="h-12 rounded-md border border-line-input bg-card px-4 text-base outline-none focus:border-muted focus:ring-1 focus:ring-muted" />
             </div>
             <FormError message={state?.error} />
             <Button type="submit" size="lg" disabled={pending} className="self-start">

@@ -170,7 +170,7 @@ export function ExportButtons({ items, name, carouselId, animation }: { items: I
         </p>
       )}
       {animation && carouselId && (
-        <div className="mt-2 flex flex-col gap-3 rounded-xl border border-line p-4">
+        <div className="mt-2 flex flex-col gap-3 rounded-lg border border-line p-4">
           <div>
             <p className="font-semibold">Carrusel animado</p>
             <p className="text-xs text-muted">Una IA mira cada slide y decide qué animar y cómo (cómo entran las letras, el ícono o la imagen, qué hace el fondo). Cada slide queda como un video corto (4:5) para subirlos a Instagram en orden, como un carrusel con videos.</p>
@@ -196,7 +196,7 @@ export function ExportButtons({ items, name, carouselId, animation }: { items: I
                   <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {animation.clips.map((c) => (
                       <li key={c.n} className="flex flex-col gap-1.5">
-                        <video controls playsInline muted loop preload="metadata" className="aspect-[4/5] w-full rounded-lg bg-negro" src={`/api/carruseles/${carouselId}/animado?n=${c.n}#t=2`}>
+                        <video controls playsInline muted loop preload="metadata" className="aspect-[4/5] w-full rounded-lg bg-video" src={`/api/carruseles/${carouselId}/animado?n=${c.n}#t=2`}>
                           Tu navegador no puede reproducir este video.
                         </video>
                         {c.porque && <p className="text-xs text-muted">{c.porque}</p>}
@@ -207,7 +207,7 @@ export function ExportButtons({ items, name, carouselId, animation }: { items: I
                     ))}
                   </ul>
                   <div className="flex flex-wrap items-center gap-2">
-                    <a href={`/api/carruseles/${carouselId}/animado?descargar=1`} className="tap inline-flex items-center rounded-full bg-accent px-5 text-sm font-semibold text-blanco">
+                    <a href={`/api/carruseles/${carouselId}/animado?descargar=1`} className="tap inline-flex items-center rounded-md bg-accent px-5 text-sm font-semibold text-blanco">
                       Descargar todos (ZIP)
                     </a>
                     <span className="text-xs text-muted">Se conservan 30 días: descárgalos antes.</span>
@@ -215,7 +215,7 @@ export function ExportButtons({ items, name, carouselId, animation }: { items: I
                 </div>
               )}
               {animation.status === "error" && (
-                <p role="alert" className="rounded-xl bg-tint-red-bg p-3 text-sm font-semibold text-danger">
+                <p role="alert" className="rounded-lg bg-tint-red-bg p-3 text-sm font-semibold text-danger">
                   No pudimos animar tu carrusel: {animation.error || "algo falló."} Inténtalo de nuevo.
                 </p>
               )}

@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { cn } from "@/components/ui";
 import type { BrujulaOverview } from "@/lib/brujula/service";
@@ -26,17 +26,17 @@ export function Steps({ overview, current }: { overview: BrujulaOverview; curren
               href={s.href}
               aria-current={s.id === current ? "step" : undefined}
               className={cn(
-                "flex flex-col items-center gap-1.5 rounded-xl px-1 py-2.5 text-center text-xs font-semibold",
+                "flex flex-col items-center gap-1.5 rounded-lg px-1 py-2.5 text-center text-xs font-semibold",
                 s.id === current ? "bg-nav-active-bg text-accent-text" : "text-muted hover:bg-track/60",
                 isNext(s) && "ring-2 ring-accent",
               )}
             >
               <span className={cn("grid size-7 place-items-center rounded-full text-xs font-semibold", s.done ? "bg-stage-won text-blanco" : s.id === current ? "bg-accent text-blanco" : "bg-track text-fg-2")}>
-                {s.done ? <Check className="size-4" aria-hidden /> : i + 1}
+                {s.done ? <Icon name="check" className="size-4" aria-hidden /> : i + 1}
               </span>
               {s.label}
               {s.done && <span className="sr-only"> (completado)</span>}
-              {isNext(s) && <span className="-mt-1 rounded-full bg-accent px-1.5 text-[0.625rem] font-semibold text-accent-fg">Sigue</span>}
+              {isNext(s) && <span className="-mt-1 rounded-md bg-accent px-1.5 text-[0.625rem] font-semibold text-accent-fg">Sigue</span>}
             </Link>
           </li>
         ))}

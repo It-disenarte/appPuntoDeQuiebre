@@ -1,4 +1,4 @@
-import { Film, GalleryHorizontal } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink, Card, Chip, cn, PageHeader } from "@/components/ui";
@@ -22,7 +22,7 @@ const STATUS = {
   publicado: { label: "Publicado", tone: "exito" },
   descartado: { label: "Descartado", tone: "neutral" },
 } as const;
-const MIX_COLOR = { viral: "bg-accent", nicho: "bg-negro", conversion: "bg-accent" } as const;
+const MIX_COLOR = { viral: "bg-stage-new", nicho: "bg-stage-prop", conversion: "bg-stage-orange" } as const;
 
 const monthName = (iso: string) => new Intl.DateTimeFormat("es-MX", { timeZone: "UTC", month: "long" }).format(new Date(`${iso}T00:00:00Z`));
 const dayNum = (iso: string) => Number(iso.slice(8, 10));
@@ -56,7 +56,7 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
         <PageHeader eyebrow={`Semana del ${dayNum(nextWeek)} al ${dayNum(addDays(nextWeek, 6))} de ${monthName(addDays(nextWeek, 6))}`} title="Tu parrilla" />
         {jobFailed && (
-          <p role="alert" className="rounded-xl bg-tint-red-bg p-4 text-sm font-semibold text-danger">
+          <p role="alert" className="rounded-lg bg-tint-red-bg p-4 text-sm font-semibold text-danger">
             No pudimos armar tu semana: {jobFailedText} Inténtalo de nuevo.
           </p>
         )}
@@ -98,7 +98,7 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
   return (
     <div className="flex flex-col gap-4">
       <PageHeader eyebrow={`Semana del ${dayNum(plan.weekStart)} al ${dayNum(addDays(plan.weekStart, 6))} de ${monthName(addDays(plan.weekStart, 6))}`} title="Tu parrilla" />
-      {plan.mock && <p className="rounded-xl bg-stage-conv-bg p-3 text-xs text-ink">Versión de prueba: los guiones los arma un generador de reglas, no la IA.</p>}
+      {plan.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Versión de prueba: los guiones los arma un generador de reglas, no la IA.</p>}
 
       <Card data-tour="mezcla">
         <p className="text-xs text-muted">Mezcla de esta semana · Etapa de {STAGE_LABEL[plan.stage].toLowerCase()}</p>
@@ -124,7 +124,7 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
           const idx = dowMon0(p.day);
           const isToday = p.day === today;
           const st = p.kind === "carrusel" && p.status === "grabado" ? { label: "Armado", tone: "azul" as const } : STATUS[p.status];
-          const Icon = p.kind === "video" ? Film : GalleryHorizontal;
+          const kindIcon = p.kind === "video" ? "video" : "carousel";
           return (
             <li key={p.id}>
               <Link href={`/semana/${p.id}`} className="block">
@@ -135,7 +135,7 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-1.5 truncate font-semibold">
-                      <Icon className="size-4 shrink-0" aria-hidden />
+                      <Icon name={kindIcon} size={16} />
                       <span className="truncate">{p.type === "prueba" ? "Variante · " : ""}{p.topic}</span>
                     </p>
                     <p className="text-xs text-muted">

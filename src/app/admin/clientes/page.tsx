@@ -35,13 +35,13 @@ export default async function ClientesPage({ searchParams }: PageProps<"/admin/c
       <PageHeader eyebrow={`${total} ${total === 1 ? "cliente" : "clientes"}`} title="Clientes" />
 
       <form className="grid grid-cols-1 gap-3 rounded-lg bg-card p-4 shadow-card md:grid-cols-[1fr_auto_auto_auto_auto]" role="search">
-        <input name="q" defaultValue={q} placeholder="Buscar por nombre o correo" aria-label="Buscar" className="h-11 rounded-xl border border-line-input px-4" />
-        <select name="plan" defaultValue={plan ?? ""} aria-label="Plan" className="h-11 rounded-xl border border-line-input px-3">
+        <input name="q" defaultValue={q} placeholder="Buscar por nombre o correo" aria-label="Buscar" className="h-11 rounded-md border border-line-input px-4" />
+        <select name="plan" defaultValue={plan ?? ""} aria-label="Plan" className="h-11 rounded-md border border-line-input px-3">
           <option value="">Todos los planes</option>
           <option value="basico">Básico</option>
           <option value="pro">Pro</option>
         </select>
-        <select name="estado" defaultValue={status ?? ""} aria-label="Estado de pago" className="h-11 rounded-xl border border-line-input px-3">
+        <select name="estado" defaultValue={status ?? ""} aria-label="Estado de pago" className="h-11 rounded-md border border-line-input px-3">
           <option value="">Todos los estados</option>
           {Object.entries(STATUS_OPTIONS).map(([v, t]) => (
             <option key={v} value={v}>
@@ -49,12 +49,12 @@ export default async function ClientesPage({ searchParams }: PageProps<"/admin/c
             </option>
           ))}
         </select>
-        <select name="cuenta" defaultValue={account ?? ""} aria-label="Estado de la cuenta" className="h-11 rounded-xl border border-line-input px-3">
+        <select name="cuenta" defaultValue={account ?? ""} aria-label="Estado de la cuenta" className="h-11 rounded-md border border-line-input px-3">
           <option value="">Activas y desactivadas</option>
           <option value="activa">Solo activas</option>
           <option value="desactivada">Solo desactivadas</option>
         </select>
-        <button type="submit" className="tap h-11 rounded-full bg-accent px-5 font-semibold text-blanco">
+        <button type="submit" className="tap h-11 rounded-md bg-accent px-5 font-semibold text-blanco">
           Filtrar
         </button>
       </form>

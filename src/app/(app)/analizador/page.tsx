@@ -1,4 +1,4 @@
-import { Star, Trash2 } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import { AddCompetitorForm, StartRunForm } from "@/components/analyzer/Forms";
 import { BankVideoButton, IdeaActions } from "@/components/analyzer/IdeaActions";
@@ -57,7 +57,7 @@ export default async function AnalizadorPage() {
               <form action={removeCompetitorAction}>
                 <input type="hidden" name="id" value={c.id} />
                 <Button type="submit" variant="ghost" size="sm" aria-label={`Quitar a @${c.username}`}>
-                  <Trash2 className="size-4" aria-hidden />
+                  <Icon name="trash" className="size-4" aria-hidden />
                 </Button>
               </form>
             </li>
@@ -176,7 +176,7 @@ export default async function AnalizadorPage() {
                   <form action={toggleStarAction}>
                     <input type="hidden" name="id" value={v.id} />
                     <Button type="submit" variant="ghost" size="sm" aria-label={v.starred ? "Quitar de favoritos" : "Guardar en favoritos"} aria-pressed={v.starred}>
-                      <Star className={v.starred ? "size-5 fill-accent text-accent-text" : "size-5"} aria-hidden />
+                      <Icon name="star" className={v.starred ? "size-5 fill-accent text-accent-text" : "size-5"} aria-hidden />
                     </Button>
                   </form>
                 </div>

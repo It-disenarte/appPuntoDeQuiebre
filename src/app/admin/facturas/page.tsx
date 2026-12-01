@@ -46,7 +46,7 @@ export default async function FacturasPage() {
             <input type="hidden" name="id" value={r.id} />
             <label className="flex flex-1 flex-col gap-1.5 text-sm font-semibold">
               Nota para el cliente (opcional)
-              <input name="adminNote" maxLength={500} className="h-11 rounded-xl border border-line-input px-4 font-normal" />
+              <input name="adminNote" maxLength={500} className="h-11 rounded-md border border-line-input px-4 font-normal" />
             </label>
             <Button type="submit" name="status" value="emitida">
               Marcar emitida

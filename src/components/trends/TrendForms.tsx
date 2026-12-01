@@ -21,7 +21,7 @@ export function RequestForm({ disabled }: { disabled: boolean }) {
 export function RefreshForm({ useId }: { useId: string }) {
   const [state, action, pending] = useActionState<TrendActionState, FormData>(refreshUseAction, undefined);
   return (
-    <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-xl bg-hover p-3">
+    <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-lg bg-hover p-3">
       <FormError message={state?.error} />
       <input type="hidden" name="uso" value={useId} />
       <TextAreaField id={`nota-${useId}`} label="Ninguna me convence porque…" name="nota" rows={2} maxLength={300} required />
@@ -35,7 +35,7 @@ export function RefreshForm({ useId }: { useId: string }) {
 export function ChooseForm({ useId, options }: { useId: string; options: Record<string, string> }) {
   const [state, action, pending] = useActionState<TrendActionState, FormData>(chooseTrendAction, undefined);
   return (
-    <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-xl bg-hover p-3">
+    <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-lg bg-hover p-3">
       <FormError message={state?.error} />
       <input type="hidden" name="uso" value={useId} />
       <SelectField id={`sel-${useId}`} label="O elige una tendencia de la lista" name="tendencia" options={options} placeholder="Elige una…" required />

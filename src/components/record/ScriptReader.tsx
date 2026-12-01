@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { clampSpeed, estimateSeconds, SPEED_LABEL, SPEEDS } from "@/lib/recording/rules";
 
 const CW = 360;
@@ -81,6 +81,9 @@ function draw(ctx: CanvasRenderingContext2D, lines: string[], progress: number, 
  * ventana flotante (Picture-in-Picture) que se queda encima de otras apps; mantiene la pantalla encendida y avanza a tu ritmo.
  * El estado vive en refs (no en el ciclo de React) para que la ventana flotante siga respondiendo con la app en segundo plano.
  */
+const noSubscribe = () => () => {};
+const canFloat = () => Boolean(document.pictureInPictureEnabled) && "captureStream" in HTMLCanvasElement.prototype;
+
 export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = "1. Abrir el teleprompter flotante", openedNote = "Listo. En la cámara empieza a grabar y toca ▶ en la ventana flotante.", onOpened, onClosed }: { text: string; onClose: () => void; floatingOnly?: boolean; openLabel?: string; openedNote?: string; onOpened?: () => void; onClosed?: () => void }) {
   const [speed, setSpeed] = useState(3);
   const [running, setRunningState] = useState(false);
@@ -104,7 +107,8 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
   useEffect(() => {
     onClosedRef.current = onClosed;
   });
-  const supportsPip = typeof document !== "undefined" && Boolean(document.pictureInPictureEnabled) && typeof HTMLCanvasElement !== "undefined" && "captureStream" in HTMLCanvasElement.prototype;
+  // El servidor no sabe qué navegador es: primero se dibuja como "no" y luego se actualiza (así no se rompe la hidratación).
+  const supportsPip = useSyncExternalStore(noSubscribe, canFloat, () => false);
 
   useEffect(() => {
     speedRef.current = speed;
@@ -276,18 +280,18 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
       <div className="flex flex-col gap-3">
         {supportsPip ? (
           pip ? (
-            <button type="button" onClick={closePip} className="tap self-start rounded-full border border-ink-600 px-5 text-sm font-semibold">
+            <button type="button" onClick={closePip} className="tap self-start rounded-md border border-line-input px-5 text-sm font-semibold">
               Cerrar el teleprompter flotante
             </button>
           ) : (
-            <button type="button" onClick={() => void openPip()} className="tap h-14 w-full rounded-full bg-accent px-6 text-base font-semibold text-accent-fg shadow-card">
+            <button type="button" onClick={() => void openPip()} className="tap h-14 w-full rounded-md bg-accent px-6 text-base font-semibold text-accent-fg shadow-card">
               {openLabel}
             </button>
           )
         ) : (
-          <p className="text-xs text-ink-300">Tu navegador no permite la ventana flotante. Usa Chrome actualizado en Android.</p>
+          <p className="text-xs text-muted">Tu navegador no permite la ventana flotante. Usa Chrome actualizado en Android.</p>
         )}
-        <details className="text-xs text-ink-300">
+        <details className="text-xs text-muted">
           <summary className="cursor-pointer font-semibold">Velocidad del teleprompter: {SPEED_LABEL[speed - 1]}</summary>
           <div className="mt-2 flex items-center gap-3">
             <label htmlFor="rd-vel" className="sr-only">
@@ -311,35 +315,35 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
         <div ref={boxRef} className="h-[44dvh] overflow-y-auto p-4 text-2xl leading-snug font-semibold whitespace-pre-line" tabIndex={0} aria-label="Teleprompter">
           {text || "Esta pieza no tiene guion."}
         </div>
-        {running && count > 0 && <div className="absolute inset-0 grid place-items-center bg-negro/60 text-8xl font-black">{count}</div>}
+        {running && count > 0 && <div className="absolute inset-0 grid place-items-center bg-scrim/60 text-8xl font-black">{count}</div>}
       </div>
       <div className="flex items-center gap-3 text-sm">
-        <label htmlFor="rd-vel" className="text-ink-300">
+        <label htmlFor="rd-vel" className="text-muted">
           Velocidad
         </label>
         <input id="rd-vel" type="range" min={1} max={5} value={speed} onChange={(e) => setSpeed(clampSpeed(Number(e.target.value)))} className="flex-1 accent-blanco" />
         <span className="w-24 text-right font-semibold">{SPEED_LABEL[speed - 1]}</span>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onClick={() => (restart(), closePip(), onClose())} className="tap rounded-full border border-ink-600 px-4 text-sm font-semibold">
+        <button type="button" onClick={() => (restart(), closePip(), onClose())} className="tap rounded-md border border-line-input px-4 text-sm font-semibold">
           Cerrar
         </button>
         <div className="flex gap-2">
-          <button type="button" onClick={restart} className="tap rounded-full border border-ink-600 px-4 text-sm font-semibold">
+          <button type="button" onClick={restart} className="tap rounded-md border border-line-input px-4 text-sm font-semibold">
             Reiniciar
           </button>
-          <button type="button" onClick={() => (running ? setRun(false) : begin())} className="tap rounded-full bg-card px-5 text-sm font-semibold text-ink">
+          <button type="button" onClick={() => (running ? setRun(false) : begin())} className="tap rounded-md bg-card px-5 text-sm font-semibold text-ink">
             {running ? "Pausar" : started ? "Continuar" : "Empezar"}
           </button>
         </div>
       </div>
       {supportsPip && !pip && (
-        <button type="button" onClick={() => void openPip()} className="tap self-start rounded-full bg-accent px-5 text-sm font-semibold text-accent-fg">
+        <button type="button" onClick={() => void openPip()} className="tap self-start rounded-md bg-accent px-5 text-sm font-semibold text-accent-fg">
           Abrir en ventana flotante
         </button>
       )}
       {pip && (
-        <button type="button" onClick={closePip} className="tap self-start rounded-full border border-ink-600 px-5 text-sm font-semibold">
+        <button type="button" onClick={closePip} className="tap self-start rounded-md border border-line-input px-5 text-sm font-semibold">
           Cerrar la ventana flotante
         </button>
       )}
@@ -348,7 +352,7 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
           {note}
         </p>
       )}
-      <p className="text-xs text-ink-300">{supportsPip ? "La ventana flotante se queda encima de otras apps (como tu cámara). Con ella, el ▶ y la pausa de la ventana controlan el texto." : "Empieza a grabar en tu otro aparato, toca «Empezar» y lee. La pantalla se mantiene encendida."}</p>
+      <p className="text-xs text-muted">{supportsPip ? "La ventana flotante se queda encima de otras apps (como tu cámara). Con ella, el ▶ y la pausa de la ventana controlan el texto." : "Empieza a grabar en tu otro aparato, toca «Empezar» y lee. La pantalla se mantiene encendida."}</p>
     </div>
   );
 }

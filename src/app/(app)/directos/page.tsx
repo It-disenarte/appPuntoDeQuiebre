@@ -62,7 +62,7 @@ function LiveCard({ l, guide }: { l: Live; guide: GuideRow }) {
             <strong>Cierre:</strong> {l.cierre}
           </p>
           {l.momento_clip && (
-            <div className="rounded-xl bg-nav-active-bg p-3">
+            <div className="rounded-lg bg-nav-active-bg p-3">
               <p className="font-semibold">🎬 Momento para clip</p>
               <p>{l.momento_clip.pregunta}</p>
               <p className="text-xs text-muted">Antes de responder di “{l.momento_clip.frase_marca}”. {l.momento_clip.como_decirlo}</p>

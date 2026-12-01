@@ -14,7 +14,7 @@ export function RequestReviewForm({ pieceId, label }: { pieceId: string; label: 
         {pending ? "Enviando…" : label}
       </Button>
       {state?.error && (
-        <p role="alert" className="text-sm text-alerta-100">
+        <p role="alert" className="text-sm text-danger">
           {state.error}
         </p>
       )}

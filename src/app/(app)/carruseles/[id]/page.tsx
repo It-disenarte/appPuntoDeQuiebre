@@ -57,7 +57,7 @@ export default async function CarruselPage({ params }: PageProps<"/carruseles/[i
         </>
       )}
       {failed && job && (
-        <p role="alert" className="rounded-xl bg-tint-red-bg p-4 text-sm font-semibold text-danger">
+        <p role="alert" className="rounded-lg bg-tint-red-bg p-4 text-sm font-semibold text-danger">
           No pudimos completar este paso: {jobError} Inténtalo de nuevo.
         </p>
       )}

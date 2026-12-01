@@ -23,7 +23,7 @@ function Chips({ legend, hint, name, options, initial, max }: { legend: string; 
             <label
               key={o.value}
               className={cn(
-                "tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none",
+                "tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none",
                 on ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover",
                 !on && selected.length >= limit && "opacity-50",
               )}

@@ -60,7 +60,7 @@ export function HighlightCovers({ items, ring }: { items: Highlight[]; ring: str
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
         {items.map((h, i) => (
           <div key={`${h.nombre}-${i}`} className="flex flex-col items-center gap-1 text-center">
-            <Scaled w={W} h={H} className="relative w-full overflow-hidden rounded-xl">
+            <Scaled w={W} h={H} className="relative w-full overflow-hidden rounded-lg">
               <Cover h={h} ring={ring} />
             </Scaled>
             <p className="text-xs font-semibold">{h.nombre}</p>

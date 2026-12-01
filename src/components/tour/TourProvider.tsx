@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleHelp } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui";
@@ -172,7 +172,7 @@ export function TourProvider({ seen }: { seen: string[] }) {
     else cardStyle = { left: "50%", bottom: 16, transform: "translateX(-50%)" };
   }
 
-  const shade = "pointer-events-auto absolute bg-negro/65";
+  const shade = "pointer-events-auto absolute bg-scrim/70";
   const clickThrough = Boolean(step?.click && box);
 
   return (
@@ -185,9 +185,9 @@ export function TourProvider({ seen }: { seen: string[] }) {
             if (id) start(id);
           }}
           aria-label="Ver la guía de esta sección"
-          className="tap pb-safe fixed bottom-24 left-4 z-40 grid size-11 place-items-center rounded-full bg-negro text-blanco shadow-card lg:bottom-6 lg:left-auto lg:right-6"
+          className="tap pb-safe fixed bottom-24 left-4 z-40 grid size-11 place-items-center rounded-full border border-line-input bg-raised text-ink shadow-lift lg:bottom-6 lg:left-auto lg:right-6"
         >
-          <CircleHelp className="size-6" aria-hidden />
+          <Icon name="help" className="size-6" aria-hidden />
         </button>
       )}
 
@@ -200,18 +200,18 @@ export function TourProvider({ seen }: { seen: string[] }) {
               <div className={shade} style={{ top: box.top + box.height, left: 0, right: 0, bottom: 0 }} />
               <div className={shade} style={{ top: box.top, height: box.height, left: 0, width: Math.max(0, box.left) }} />
               <div className={shade} style={{ top: box.top, height: box.height, left: box.left + box.width, right: 0 }} />
-              <div className="pointer-events-none absolute animate-pulse rounded-xl ring-4 ring-accent" style={box} />
+              <div className="pointer-events-none absolute animate-pulse rounded-lg ring-4 ring-accent" style={box} />
             </>
           ) : box ? (
-            <div className="pointer-events-none absolute rounded-xl ring-2 ring-accent transition-all duration-200" style={{ ...box, boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.65)" }} />
+            <div className="pointer-events-none absolute rounded-lg ring-2 ring-accent transition-all duration-200" style={{ ...box, boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.65)" }} />
           ) : (
-            <div className="absolute inset-0 bg-negro/65" />
+            <div className="absolute inset-0 bg-scrim/70" />
           )}
-          <div ref={cardRef} tabIndex={-1} className="pointer-events-auto absolute w-[min(22rem,calc(100vw-2rem))] rounded-lg bg-card p-4 text-ink shadow-card outline-none" style={cardStyle}>
+          <div ref={cardRef} tabIndex={-1} className="anim-pop pointer-events-auto absolute w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-line bg-card p-4 text-ink outline-none" style={cardStyle}>
             <p className="text-xs font-semibold text-muted">
               {i + 1} de {active.steps.length}
             </p>
-            <h2 className="font-display mt-1 text-2xl">{step.title}</h2>
+            <h2 className="titular mt-1 text-lg">{step.title}</h2>
             <p className="mt-1 text-sm text-fg-2">{step.text}</p>
             {step.click && <p className="mt-2 text-sm font-bold text-accent-text">👆 Tócalo para continuar</p>}
             <div className="mt-4 flex items-center justify-between gap-2">

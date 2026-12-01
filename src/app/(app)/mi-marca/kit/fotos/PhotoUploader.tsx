@@ -1,6 +1,6 @@
 "use client";
 
-import { ImagePlus } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useRouter } from "next/navigation";
 import { useActionState, useRef, useState } from "react";
 import { Button, FormError } from "@/components/ui";
@@ -45,29 +45,29 @@ export function PhotoUploader({ photos }: { photos: Photo[] }) {
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {photos.map((p) => (
-          <div key={p.id} className="relative overflow-hidden rounded-xl bg-hover" style={{ aspectRatio: "4 / 5" }}>
+          <div key={p.id} className="relative overflow-hidden rounded-lg bg-hover" style={{ aspectRatio: "4 / 5" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/api/kit/foto/${p.id}`} alt="Foto subida" className="size-full object-cover" />
             <form action={deletePhotoAction} className="absolute right-1.5 top-1.5">
               <input type="hidden" name="id" value={p.id} />
-              <button type="submit" aria-label="Borrar esta foto" className="tap grid size-9 place-items-center rounded-full bg-negro/70 text-sm font-bold text-blanco">
+              <button type="submit" aria-label="Borrar esta foto" className="tap grid size-9 place-items-center rounded-full bg-scrim/70 text-sm font-bold text-blanco">
                 ✕
               </button>
             </form>
           </div>
         ))}
         {photos.length < MAX && (
-          <label className="tap grid cursor-pointer place-items-center rounded-xl border-2 border-dashed border-line-input text-center text-sm font-semibold text-muted hover:bg-hover" style={{ aspectRatio: "4 / 5" }}>
+          <label className="tap grid cursor-pointer place-items-center rounded-lg border-2 border-dashed border-line-input text-center text-sm font-semibold text-muted hover:bg-hover" style={{ aspectRatio: "4 / 5" }}>
             <input ref={input} type="file" accept={ACCEPT} multiple className="sr-only" onChange={(e) => upload(e.target.files)} disabled={busy} />
             <span className="flex flex-col items-center gap-1">
-              <ImagePlus className="size-6" aria-hidden />
+              <Icon name="imagePlus" className="size-6" aria-hidden />
               {busy ? "Subiendo…" : "Subir fotos"}
             </span>
           </label>
         )}
       </div>
       {error && (
-        <p role="alert" className="rounded-xl bg-tint-red-bg px-4 py-3 text-sm font-semibold text-danger">
+        <p role="alert" className="rounded-lg bg-tint-red-bg px-4 py-3 text-sm font-semibold text-danger">
           {error}
         </p>
       )}

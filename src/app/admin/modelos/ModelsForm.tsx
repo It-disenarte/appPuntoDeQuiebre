@@ -19,7 +19,7 @@ function ModelField({ kind, label, hint, value, options, costs = false, optional
         {label}
       </label>
       <div className="flex gap-2">
-        <select id={kind} name={kind} value={val} onChange={(e) => setVal(e.target.value)} className="h-12 min-w-0 flex-1 rounded-xl border border-line-input bg-card px-3 text-base text-ink outline-none focus:border-accent focus:ring-4 focus:ring-accent/15">
+        <select id={kind} name={kind} value={val} onChange={(e) => setVal(e.target.value)} className="h-12 min-w-0 flex-1 rounded-md border border-line-input bg-card px-3 text-base text-ink outline-none focus:border-muted focus:ring-1 focus:ring-muted">
           {optional && <option value="">Igual que Básico</option>}
           {[...new Set([val, value, ...options])].filter(Boolean).map((o) => (
             <option key={o} value={o}>
@@ -87,7 +87,7 @@ export function ModelsForm({ v, skills, suggestions }: { v: Models; skills: read
               <label htmlFor={`route_${s.key}`} className="text-sm text-ink">
                 {s.label}
               </label>
-              <select id={`route_${s.key}`} name={`route_${s.key}`} value={routing[s.key] ?? "claude"} onChange={(e) => setRouting((r) => ({ ...r, [s.key]: e.target.value as "claude" | "gemini" }))} className="h-11 rounded-xl border border-line-input bg-card px-3 text-sm text-ink">
+              <select id={`route_${s.key}`} name={`route_${s.key}`} value={routing[s.key] ?? "claude"} onChange={(e) => setRouting((r) => ({ ...r, [s.key]: e.target.value as "claude" | "gemini" }))} className="h-11 rounded-md border border-line-input bg-card px-3 text-sm text-ink">
                 <option value="claude">Claude primero</option>
                 <option value="gemini">Gemini primero</option>
               </select>

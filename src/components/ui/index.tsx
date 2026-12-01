@@ -3,7 +3,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-// tailwind-merge resuelve conflictos (p. ej. "text-muted" + "text-blanco" → gana la última).
+// tailwind-merge resuelve conflictos (p. ej. "text-muted" + "text-ink" → gana la última).
 // Se registran los colores del diseño para que los reconozca.
 const twMerge = extendTailwindMerge({
   extend: {
@@ -76,7 +76,7 @@ const chipTones: Record<ChipTone, string> = {
   alerta: "bg-tint-red-bg text-tint-red-fg",
   invert: "bg-card text-accent-text",
   // Para usar sobre superficies oscuras.
-  outlineLight: "border border-blanco/70 text-blanco",
+  outlineLight: "border border-blanco/70 text-ink",
 };
 
 export function Chip({ tone = "neutral", className, children }: { tone?: ChipTone; className?: string; children: ReactNode }) {
@@ -105,8 +105,8 @@ export function PageHeader({
   return (
     <header data-tour="pagina" className={cn("flex items-end justify-between gap-4", className)}>
       <div className="min-w-0">
-        {eyebrow && <p className={cn("text-[13px]", dark ? "text-ink-300" : "text-muted")}>{eyebrow}</p>}
-        <h1 className={cn("titular mt-0.5 text-2xl", dark ? "text-blanco" : "text-ink")}>{title}</h1>
+        {eyebrow && <p className={cn("text-[13px]", dark ? "text-muted" : "text-muted")}>{eyebrow}</p>}
+        <h1 className={cn("titular mt-0.5 text-2xl", dark ? "text-ink" : "text-ink")}>{title}</h1>
       </div>
       {action}
     </header>
@@ -203,33 +203,6 @@ export function FormError({ message }: { message?: string }) {
     <p role="alert" className="rounded-md bg-tint-red-bg px-3.5 py-2.5 text-sm font-medium text-tint-red-fg">
       {message}
     </p>
-  );
-}
-
-/* ---------- Corte del sistema gráfico (manual §12) ---------- */
-
-/**
- * Banda inferior con el corte inclinado a 4.65° (sube hacia la derecha) y la grieta.
- * `from` es el color de arriba (lo da el contenedor), `to` el de abajo.
- */
-export function Corte({
-  to = "negro",
-  grieta = "naranja",
-  className,
-}: {
-  to?: "negro" | "azul" | "blanco";
-  grieta?: "naranja" | "negro" | "azul";
-  className?: string;
-}) {
-  const fill = { negro: "#09080D", azul: "#191BDF", blanco: "#FBFBFB" }[to];
-  const crack = { naranja: "#FE6807", negro: "#09080D", azul: "#191BDF" }[grieta];
-  // tan(4.65°) ≈ 0.0813 → en un ancho de 1000 sube 81.3 unidades.
-  return (
-    // Sin preserveAspectRatio="none": la proporción fija mantiene el ángulo exacto en cualquier ancho.
-    <svg viewBox="0 0 1000 120" className={cn("block h-auto w-full", className)} aria-hidden>
-      <polygon points="0,101.3 1000,20 1000,120 0,120" fill={fill} />
-      <polygon points="0,101.3 1000,20 1000,30 0,111.3" fill={crack} />
-    </svg>
   );
 }
 

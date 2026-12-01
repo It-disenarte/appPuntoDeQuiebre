@@ -1,4 +1,4 @@
-import { Check, ChevronRight } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button, ButtonLink, Card, Chip, cn, PageHeader } from "@/components/ui";
@@ -28,8 +28,8 @@ export default async function KitPage({ searchParams }: PageProps<"/mi-marca/kit
       <p className="text-fg-2">
         Eliges jugando lo mínimo para que tus reels y carruseles se vean siempre como tú: <strong>4 colores, 2 tipografías, el estilo de tus títulos y hasta 2 elementos</strong>. Son 5 rondas rápidas y una revelación final con tus propias fotos.
       </p>
-      {params.error && <p role="alert" className="rounded-xl bg-tint-red-bg p-4 text-sm font-semibold text-danger">No pudimos completar el kit con la IA. Intenta de nuevo en un momento.</p>}
-      {kit.mock && <p className="rounded-xl bg-stage-conv-bg p-4 text-sm text-ink"><strong>Versión de prueba.</strong> Las opciones las arma un generador de reglas, no la IA. Úsalo para conocer el proceso.</p>}
+      {params.error && <p role="alert" className="rounded-lg bg-tint-red-bg p-4 text-sm font-semibold text-danger">No pudimos completar el kit con la IA. Intenta de nuevo en un momento.</p>}
+      {kit.mock && <p className="rounded-lg bg-stage-conv-bg p-4 text-sm text-ink"><strong>Versión de prueba.</strong> Las opciones las arma un generador de reglas, no la IA. Úsalo para conocer el proceso.</p>}
 
       {p.approved && kit.final ? (
         <Card className="flex flex-col gap-4">
@@ -46,7 +46,7 @@ export default async function KitPage({ searchParams }: PageProps<"/mi-marca/kit
           </p>
           <div className="flex gap-3">
             {kit.final.elementos.map((e) => (
-              <span key={e.id} title={ELEMENTS.find((x) => x.id === e.id)?.label} className="grid size-11 place-items-center rounded-xl bg-hover">
+              <span key={e.id} title={ELEMENTS.find((x) => x.id === e.id)?.label} className="grid size-11 place-items-center rounded-lg bg-hover">
                 <ElementGlyph id={e.id} color={e.color === kit.final!.colores.fondo ? "#09080D" : e.color} size={28} />
               </span>
             ))}
@@ -78,23 +78,23 @@ export default async function KitPage({ searchParams }: PageProps<"/mi-marca/kit
           <ul className="mt-3 divide-y divide-line">
             <li>
               <Link href="/mi-marca/kit/colores" className="flex items-center gap-3 px-5 py-4 hover:bg-hover">
-                <span className={cn("grid size-8 place-items-center rounded-full text-sm font-semibold", kit.state.preferencias ? "bg-stage-won text-blanco" : "bg-track text-fg-2")}>{kit.state.preferencias ? <Check className="size-4" aria-hidden /> : 0}</span>
+                <span className={cn("grid size-8 place-items-center rounded-full text-sm font-semibold", kit.state.preferencias ? "bg-stage-won text-blanco" : "bg-track text-fg-2")}>{kit.state.preferencias ? <Icon name="check" className="size-4" aria-hidden /> : 0}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">Tus colores</span>
                   <span className="block truncate text-xs text-muted">Tu manual de identidad o tus favoritos</span>
                 </span>
-                <ChevronRight className="size-4 text-fg-faint" aria-hidden />
+                <Icon name="chevronRight" className="size-4 text-fg-faint" aria-hidden />
               </Link>
             </li>
             {[1, 2, 3, 4, 5].map((n) => (
               <li key={n}>
                 <Link href={`/mi-marca/kit/ronda/${n}`} className="flex items-center gap-3 px-5 py-4 hover:bg-hover">
-                  <span className={cn("grid size-8 place-items-center rounded-full text-sm font-semibold", done(n) ? "bg-stage-won text-blanco" : "bg-track text-fg-2")}>{done(n) ? <Check className="size-4" aria-hidden /> : n}</span>
+                  <span className={cn("grid size-8 place-items-center rounded-full text-sm font-semibold", done(n) ? "bg-stage-won text-blanco" : "bg-track text-fg-2")}>{done(n) ? <Icon name="check" className="size-4" aria-hidden /> : n}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{ROUND_TITLES[n]}</span>
                     <span className="block truncate text-xs text-muted">{done(n) ? "Elegida · toca para cambiarla" : n === 5 ? "Hasta 2 elementos simples" : "Elige entre varias opciones"}</span>
                   </span>
-                  <ChevronRight className="size-4 text-fg-faint" aria-hidden />
+                  <Icon name="chevronRight" className="size-4 text-fg-faint" aria-hidden />
                 </Link>
               </li>
             ))}
@@ -105,7 +105,7 @@ export default async function KitPage({ searchParams }: PageProps<"/mi-marca/kit
                   <span className="block font-semibold">Revelación con tus fotos</span>
                   <span className="block truncate text-xs text-muted">Subes 3 o 4 fotos y calificas tus portadas</span>
                 </span>
-                <ChevronRight className="size-4 text-fg-faint" aria-hidden />
+                <Icon name="chevronRight" className="size-4 text-fg-faint" aria-hidden />
               </Link>
             </li>
           </ul>

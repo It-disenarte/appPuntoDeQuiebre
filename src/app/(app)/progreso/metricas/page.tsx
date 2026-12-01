@@ -33,7 +33,7 @@ export default async function MetricasPage({ searchParams }: PageProps<"/progres
       <PageHeader eyebrow="Progreso" title="Mis métricas" />
       <nav aria-label="Mes" className="flex flex-wrap gap-2">
         {options.map((o) => (
-          <Link key={o.period} href={`/progreso/metricas?mes=${o.period}`} aria-current={o.period === period ? "page" : undefined} className={cn("tap inline-flex items-center rounded-full border px-4 text-sm font-semibold", o.period === period ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-hover")}>
+          <Link key={o.period} href={`/progreso/metricas?mes=${o.period}`} aria-current={o.period === period ? "page" : undefined} className={cn("tap inline-flex items-center rounded-md border px-4 text-sm font-semibold", o.period === period ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-hover")}>
             {o.label}
           </Link>
         ))}

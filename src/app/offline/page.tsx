@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Logo } from "@/components/brand/Logo";
+import { ThemedLogo } from "@/components/brand/Logo";
 
 export const metadata: Metadata = { title: "Sin conexión" };
 
 // Página que el service worker guarda (con sus encabezados) para mostrarla cuando no hay red.
 export default function OfflinePage() {
   return (
-    <div className="pt-safe flex min-h-dvh flex-col items-center justify-center gap-8 bg-accent px-8 text-center text-blanco">
-      <Logo surface="azul" className="w-48" />
-      <div>
-        <h1 className="titular text-2xl">Sin conexión</h1>
-        <p className="mt-3 max-w-xs text-azul-100">Revisa tu internet y vuelve a intentarlo. Tus guiones te esperan.</p>
+    <div className="pt-safe flex min-h-dvh flex-col items-center justify-center gap-6 px-6 text-center">
+      <ThemedLogo className="h-16 w-auto" />
+      <div className="w-full max-w-sm rounded-2xl border border-line bg-card p-8 shadow-card">
+        <h1 className="titular text-xl">Sin conexión</h1>
+        <p className="mt-2 text-sm text-muted">Revisa tu internet y vuelve a intentarlo. Tus guiones te esperan.</p>
+        <a href="/hoy" className="btn btn-primary btn-lg mt-5 w-full">
+          Reintentar
+        </a>
       </div>
-      <a href="/hoy" className="tap rounded-full bg-card px-6 py-3 font-semibold text-accent-text">
-        Reintentar
-      </a>
     </div>
   );
 }

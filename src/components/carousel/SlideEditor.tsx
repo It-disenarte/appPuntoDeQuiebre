@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Copy, ImagePlus } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useRouter } from "next/navigation";
 import { useActionState, useRef, useState } from "react";
 import { Button, Field, FormError, SelectField, TextAreaField } from "@/components/ui";
@@ -79,7 +79,7 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
                 <input type="hidden" name="n" value={slide.n} />
                 <input type="hidden" name="dir" value={dir} />
                 <button type="submit" disabled={dir === "up" ? slide.n <= 2 : slide.n >= total} aria-label={dir === "up" ? "Subir de lugar" : "Bajar de lugar"} className="tap grid size-9 place-items-center rounded-full border border-line-input disabled:opacity-30">
-                  {dir === "up" ? <ArrowUp className="size-4" aria-hidden /> : <ArrowDown className="size-4" aria-hidden />}
+                  {dir === "up" ? <Icon name="arrowUp" className="size-4" aria-hidden /> : <Icon name="arrowDown" className="size-4" aria-hidden />}
                 </button>
               </form>
             ))}
@@ -107,13 +107,13 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
         </form>
 
         {wantsImage && (
-          <div className="flex flex-col gap-3 rounded-xl bg-hover p-3">
+          <div className="flex flex-col gap-3 rounded-lg bg-hover p-3">
             <p className="text-sm font-semibold">{slide.imagen.fuente === "ia" ? "Imagen creada con IA" : "Tu foto"}</p>
             {slide.imagen.fuente === "ia" && slide.imagen.prompt_ia && (
               <div className="flex flex-col gap-2">
                 <p className="text-xs whitespace-pre-line text-fg-2">{slide.imagen.prompt_ia}</p>
                 <Button type="button" variant="outline" size="sm" onClick={() => copy(slide.imagen.prompt_ia!)} className="self-start">
-                  <Copy className="size-4" aria-hidden /> {copied ? "Copiado" : "Copiar prompt"}
+                  <Icon name="copy" className="size-4" aria-hidden /> {copied ? "Copiado" : "Copiar prompt"}
                 </Button>
                 {aiImages?.enabled && (
                   <form action={genAction} className="flex flex-col gap-1">
@@ -147,9 +147,9 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
               </ul>
             )}
             <div className="flex flex-wrap items-center gap-2">
-              <label className="tap inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-input bg-card px-4 text-sm font-semibold">
+              <label className="tap inline-flex cursor-pointer items-center gap-2 rounded-md border border-line-input bg-card px-4 text-sm font-semibold">
                 <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} disabled={busy} />
-                <ImagePlus className="size-4" aria-hidden /> {busy ? "Subiendo…" : image ? "Cambiar imagen" : "Subir imagen"}
+                <Icon name="imagePlus" className="size-4" aria-hidden /> {busy ? "Subiendo…" : image ? "Cambiar imagen" : "Subir imagen"}
               </label>
               {image && (
                 <form action={removeImageAction}>

@@ -10,10 +10,10 @@ export function PieceJourney({ steps }: { steps: JourneyStep[] }) {
         {steps.map((s, i) => (
           <li key={s.id}>
             <a href={s.href} aria-current={s.state === "current" ? "step" : undefined} className="flex flex-col items-center gap-1.5 text-center">
-              <span className={cn("h-1.5 w-full rounded-full", s.state === "done" ? "bg-stage-won" : s.state === "current" ? "bg-accent" : "bg-ink-700")} />
+              <span className={cn("h-1.5 w-full rounded-full", s.state === "done" ? "bg-stage-won" : s.state === "current" ? "bg-accent" : "bg-active")} />
               <span className="flex items-center gap-1.5">
-                <span className={cn("grid size-5 place-items-center rounded-full text-[0.6875rem] font-semibold", s.state === "done" ? "bg-stage-won text-ink" : s.state === "current" ? "bg-accent text-accent-fg" : "bg-ink-700 text-ink-300")}>{s.state === "done" ? "✓" : i + 1}</span>
-                <span className={cn("text-xs", s.state === "current" ? "font-semibold text-blanco" : s.state === "done" ? "font-semibold text-ink-100" : "text-fg-faint")}>{s.label}</span>
+                <span className={cn("grid size-5 place-items-center rounded-full text-[0.6875rem] font-semibold", s.state === "done" ? "bg-stage-won text-ink" : s.state === "current" ? "bg-accent text-accent-fg" : "bg-active text-muted")}>{s.state === "done" ? "✓" : i + 1}</span>
+                <span className={cn("text-xs", s.state === "current" ? "font-semibold text-ink" : s.state === "done" ? "font-semibold text-fg-2" : "text-fg-faint")}>{s.label}</span>
               </span>
             </a>
           </li>

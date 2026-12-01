@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HighlightCovers } from "@/components/profile/HighlightCovers";
@@ -21,7 +21,7 @@ function Applied({ part, done }: { part: ProfilePart; done: boolean }) {
     <form action={toggleAppliedAction}>
       <input type="hidden" name="parte" value={part} />
       <Button type="submit" size="sm" variant={done ? "primary" : "outline"} aria-pressed={done}>
-        {done ? <Check className="size-4" aria-hidden /> : null} {done ? "Ya lo apliqué" : "Marcar como aplicado"}
+        {done ? <Icon name="check" className="size-4" aria-hidden /> : null} {done ? "Ya lo apliqué" : "Marcar como aplicado"}
       </Button>
     </form>
   );
@@ -168,7 +168,7 @@ export default async function PerfilPage() {
             const prev = photos[i - 1];
             const crop = cropStyle(p.result.recorte_sugerido);
             return (
-              <div key={p.key} className="flex flex-col gap-3 rounded-xl border border-line p-3">
+              <div key={p.key} className="flex flex-col gap-3 rounded-lg border border-line p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="titular text-xl">{p.result.calificacion}/10</span>
                   {best === i && <Chip tone="exito">Tu mejor foto</Chip>}

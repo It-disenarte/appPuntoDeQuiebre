@@ -48,7 +48,7 @@ export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ron
       <Steps overview={overview} current="kit" />
       <PageHeader eyebrow={`Ronda ${n} de 5`} title={ROUND_TITLES[n]!} />
       <p className="text-fg-2">{INTRO[n]}</p>
-      {kit.mock && <p className="rounded-xl bg-stage-conv-bg p-3 text-xs text-ink">Versión de prueba: opciones generadas con reglas, no con IA.</p>}
+      {kit.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Versión de prueba: opciones generadas con reglas, no con IA.</p>}
 
       {n <= 2 && (
         <div className="flex flex-col gap-4 rounded-lg border-2 border-accent bg-nav-active-bg p-5">

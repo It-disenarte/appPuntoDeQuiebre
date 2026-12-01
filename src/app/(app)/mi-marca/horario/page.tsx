@@ -1,4 +1,4 @@
-import { Lightbulb } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button, Card, Chip, FormSuccess, PageHeader } from "@/components/ui";
@@ -54,7 +54,7 @@ export default async function HorarioPage({ searchParams }: PageProps<"/mi-marca
               <p className="text-sm text-ink">{r.mensaje}</p>
               <ul className="flex flex-col gap-3">
                 {r.bloques.map((b, i) => (
-                  <li key={i} className="flex items-center justify-between gap-3 rounded-xl bg-hover px-4 py-3">
+                  <li key={i} className="flex items-center justify-between gap-3 rounded-lg bg-hover px-4 py-3">
                     <div>
                       <p className="font-semibold">{b.flotante ? "Día de respaldo flotante" : dayLabel(b.dia)}</p>
                       <p className="text-sm text-muted">{b.flotante ? b.nota : blockRange(b)}</p>
@@ -66,7 +66,7 @@ export default async function HorarioPage({ searchParams }: PageProps<"/mi-marca
               <p className="text-sm text-fg-2">
                 Suman <strong>{r.horas_semana} h</strong> a la semana{r.horas_con_extra ? ` (${r.horas_con_extra} h con tu día extra)` : ""}.
               </p>
-              {r.sugerencia && <p className="rounded-xl bg-nav-active-bg p-4 text-sm text-ink">{r.sugerencia}</p>}
+              {r.sugerencia && <p className="rounded-lg bg-nav-active-bg p-4 text-sm text-ink">{r.sugerencia}</p>}
               <p className="text-sm text-fg-2">
                 Publicas a las <strong>{r.publicar.hora}</strong>. {r.publicar.por_que}.
               </p>
@@ -74,7 +74,7 @@ export default async function HorarioPage({ searchParams }: PageProps<"/mi-marca
 
             <Card className="flex flex-col gap-2">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Lightbulb className="size-4" aria-hidden /> Consejos para tus grabaciones
+                <Icon name="bulb" className="size-4" aria-hidden /> Consejos para tus grabaciones
               </h2>
               <ul className="list-disc pl-5 text-sm text-fg-2">{r.consejos.map((c, i) => <li key={`${c}-${i}`}>{c}</li>)}</ul>
             </Card>

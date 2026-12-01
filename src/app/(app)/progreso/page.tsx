@@ -1,4 +1,4 @@
-import { BarChart3 } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import { BgStatus } from "@/components/BgStatus";
 import { Button, ButtonLink, Card, Chip, PageHeader } from "@/components/ui";
@@ -61,8 +61,8 @@ export default async function ProgresoPage() {
         </>
       ) : (
         <Card data-tour="informe" className="flex flex-col items-start gap-3">
-          <span className="grid size-12 place-items-center rounded-xl bg-nav-active-bg text-accent-text" aria-hidden>
-            <BarChart3 className="size-6" />
+          <span className="grid size-12 place-items-center rounded-lg bg-nav-active-bg text-accent-text" aria-hidden>
+            <Icon name="chart" className="size-6" />
           </span>
           <p className="font-semibold">Todavía no tienes un informe</p>
           <p className="text-sm text-muted">Sube las capturas de tus estadísticas de Instagram y te mostramos tu progreso con gráficas sencillas y comparado con tus propios resultados.</p>

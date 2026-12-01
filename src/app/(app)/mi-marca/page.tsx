@@ -1,4 +1,4 @@
-import { ChevronRight, LogOut } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { ResetToursButton } from "@/components/tour/ResetToursButton";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -62,9 +62,9 @@ export default async function MiMarcaPage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
-          <section data-tour="plan" className="rounded-lg bg-negro p-5 text-blanco">
+          <section data-tour="plan" className="glass-card rounded-lg border border-line p-5 shadow-card">
             <p className="font-semibold">{sub ? `Plan ${PLANS[sub.plan].name}` : "Cuenta de administrador"}</p>
-            <p className="mt-1 text-sm text-ink-300">{sub ? subscriptionSummary(access.state, sub, access.graceEndsAt) : "Vista previa sin suscripción."}</p>
+            <p className="mt-1 text-sm text-muted">{sub ? subscriptionSummary(access.state, sub, access.graceEndsAt) : "Vista previa sin suscripción."}</p>
             {sub && (
               <div className="mt-4 flex flex-wrap gap-2">
                 <form action={portalAction}>
@@ -72,7 +72,7 @@ export default async function MiMarcaPage() {
                     {sub.plan === "basico" ? "Cambiar a Pro o gestionar pago" : "Gestionar pago"}
                   </Button>
                 </form>
-                <ButtonLink href="/mi-marca/factura" variant="ghost" size="sm" className="text-blanco hover:bg-ink-800">
+                <ButtonLink href="/mi-marca/factura" variant="ghost" size="sm" className="text-ink hover:bg-hover">
                   Solicitar factura
                 </ButtonLink>
               </div>
@@ -185,7 +185,7 @@ export default async function MiMarcaPage() {
               <form action={startPauseAction} className="flex flex-wrap items-end gap-2">
                 <label className="flex flex-col gap-1 text-sm font-semibold">
                   Por cuántos días
-                  <select name="dias" defaultValue="3" className="h-11 rounded-xl border border-line-input bg-card px-3 font-normal">
+                  <select name="dias" defaultValue="3" className="h-11 rounded-md border border-line-input bg-card px-3 font-normal">
                     {[1, 2, 3, 4, 5, 6, 7].map((n) => (
                       <option key={n} value={n}>
                         {n} {n === 1 ? "día" : "días"}
@@ -210,7 +210,7 @@ export default async function MiMarcaPage() {
                     <p className="truncate text-xs text-muted">{r.sub}</p>
                   </div>
                   {r.done && <Chip tone="exito">Listo</Chip>}
-                  <ChevronRight className="size-4 text-fg-faint" aria-hidden />
+                  <Icon name="chevronRight" className="size-4 text-fg-faint" aria-hidden />
                 </Link>
               </li>
             ))}
@@ -244,7 +244,7 @@ export default async function MiMarcaPage() {
         </Link>
         <form action={logoutAction}>
           <Button variant="ghost" type="submit">
-            <LogOut className="size-4" aria-hidden /> Cerrar sesión
+            <Icon name="logout" className="size-4" aria-hidden /> Cerrar sesión
           </Button>
         </form>
       </div>

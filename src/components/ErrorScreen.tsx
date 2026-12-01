@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Isotipo } from "@/components/brand/Logo";
+import { ThemedIsotipo } from "@/components/brand/Logo";
 import { Button, ButtonLink } from "@/components/ui";
 
 /**
@@ -13,8 +13,8 @@ export function ErrorScreen({ error, retry, compact = false }: { error: Error & 
     console.error(error);
   }, [error]);
   return (
-    <div role="alert" className={compact ? "flex flex-col items-center gap-4 px-6 py-16 text-center" : "flex min-h-dvh flex-col items-center justify-center gap-5 bg-hover px-8 text-center"}>
-      <Isotipo surface="blanco" className="h-20" />
+    <div role="alert" className={compact ? "flex flex-col items-center gap-4 px-6 py-16 text-center" : "flex min-h-dvh flex-col items-center justify-center gap-5 px-8 text-center"}>
+      <ThemedIsotipo className="h-16" />
       <h1 className="titular text-xl">Estamos teniendo algunos problemas</h1>
       <p className="max-w-md text-muted">Algo no salió como esperábamos, pero tu información está a salvo. Intenta de nuevo en un momento; si sigue pasando, avísanos.</p>
       <div className="flex flex-wrap justify-center gap-3">

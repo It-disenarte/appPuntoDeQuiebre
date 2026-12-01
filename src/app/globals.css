@@ -395,6 +395,21 @@ html {
   }
 }
 
+/* Tablas del panel (guía, sección 7): cabecera sobre panel, filas separadas y resaltadas al pasar. */
+.admin-main thead {
+  background-color: rgb(var(--panel));
+}
+.admin-main tbody tr {
+  border-bottom: 1px solid rgb(var(--line-subtle));
+}
+.admin-main tbody tr:hover {
+  background-color: rgb(var(--hover));
+}
+.admin-main td,
+.admin-main th {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Ventanas y menús flotantes (llevan anim-pop): vidrio con sombra amplia. */
 .anim-pop.bg-card,
 .anim-pop.bg-panel {

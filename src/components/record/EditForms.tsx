@@ -11,11 +11,11 @@ function Simple({ action, pieceId, label, busy, variant = "light", modo }: { act
     <form onSubmit={submitKeepingState(act)} className="flex flex-col gap-2">
       <input type="hidden" name="pieza" value={pieceId} />
       {modo && <input type="hidden" name="modo" value={modo} />}
-      <Button type="submit" variant={variant} disabled={pending} className={variant === "ghost" ? "self-start text-blanco hover:bg-ink-700" : "self-start"}>
+      <Button type="submit" variant={variant} disabled={pending} className={variant === "ghost" ? "self-start text-ink hover:bg-hover" : "self-start"}>
         {pending ? busy : label}
       </Button>
       {state?.error && (
-        <p role="alert" className="text-sm text-alerta-100">
+        <p role="alert" className="text-sm text-danger">
           {state.error}
         </p>
       )}
@@ -30,13 +30,13 @@ export const RenderButton = ({ pieceId }: { pieceId: string }) => <Simple action
 export function AdjustForm({ pieceId, left }: { pieceId: string; left: number }) {
   const [state, action, pending] = useActionState<EditActionState, FormData>(requestAdjustAction, undefined);
   return (
-    <details className="rounded-xl bg-ink-700 p-3">
+    <details className="rounded-lg bg-active p-3">
       <summary className="cursor-pointer text-sm font-semibold">Pedir un cambio ({left} {left === 1 ? "ajuste" : "ajustes"})</summary>
       <form onSubmit={submitKeepingState(action)} className="mt-2 flex flex-col gap-2">
         <FormError message={state?.error} />
         <input type="hidden" name="pieza" value={pieceId} />
         <TextAreaField label="¿Qué quieres que cambie?" name="nota" rows={2} maxLength={300} required />
-        <p className="text-xs text-ink-300">Solo cambiamos lo que pidas; lo demás queda igual.</p>
+        <p className="text-xs text-muted">Solo cambiamos lo que pidas; lo demás queda igual.</p>
         <Button type="submit" variant="light" size="sm" disabled={pending || left <= 0} className="self-start">
           {pending ? "Enviando…" : "Pedir el cambio"}
         </Button>
@@ -52,11 +52,11 @@ export function TextEditor({ pieceId, index, initial, kind }: { pieceId: string;
     <form onSubmit={submitKeepingState(action)} className="flex flex-wrap items-center gap-2">
       <input type="hidden" name="pieza" value={pieceId} />
       <input type="hidden" name="i" value={index} />
-      <input name="texto" defaultValue={initial} maxLength={kind === "subtitulo" ? 200 : 120} aria-label={kind === "subtitulo" ? "Texto del subtítulo" : "Texto en pantalla"} className="h-10 min-w-0 flex-1 rounded-lg border border-ink-600 bg-ink-800 px-3 text-sm text-blanco" />
-      <Button type="submit" size="sm" variant="ghost" disabled={pending} className="text-blanco hover:bg-ink-600">
+      <input name="texto" defaultValue={initial} maxLength={kind === "subtitulo" ? 200 : 120} aria-label={kind === "subtitulo" ? "Texto del subtítulo" : "Texto en pantalla"} className="h-10 min-w-0 flex-1 rounded-lg border border-line-input bg-card px-3 text-sm text-ink" />
+      <Button type="submit" size="sm" variant="ghost" disabled={pending} className="text-ink hover:bg-hover">
         {pending ? "…" : "Guardar"}
       </Button>
-      {state?.error && <span className="w-full text-xs text-alerta-100">{state.error}</span>}
+      {state?.error && <span className="w-full text-xs text-danger">{state.error}</span>}
     </form>
   );
 }

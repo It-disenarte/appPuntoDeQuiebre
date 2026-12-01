@@ -11,7 +11,7 @@ export function ReportView({ explanation, cuenta, mock }: { explanation: Explana
 
   return (
     <div className="flex flex-col gap-4">
-      {mock && <p className="rounded-xl bg-stage-conv-bg p-3 text-xs text-ink">Datos de ejemplo: todavía no se leyeron capturas reales con la IA.</p>}
+      {mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Datos de ejemplo: todavía no se leyeron capturas reales con la IA.</p>}
       <p className="rounded-lg bg-nav-active-bg p-4 text-ink">{explanation.resumen}</p>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -63,8 +63,8 @@ export function ReportView({ explanation, cuenta, mock }: { explanation: Explana
         </div>
       )}
       {explanation.siguiente_paso && (
-        <div className="rounded-lg bg-accent p-5 text-blanco">
-          <p className="text-xs text-azul-100">Tu siguiente paso</p>
+        <div className="glass-card rounded-lg border border-l-4 border-line border-l-accent p-5 shadow-card">
+          <p className="rotulo text-muted">Tu siguiente paso</p>
           <p className="mt-1 font-semibold">{explanation.siguiente_paso}</p>
         </div>
       )}

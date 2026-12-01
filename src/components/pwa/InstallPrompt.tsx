@@ -1,6 +1,6 @@
 "use client";
 
-import { Share, SquarePlus, X } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 
 type BeforeInstallPromptEvent = Event & {
@@ -58,23 +58,23 @@ export function InstallPrompt() {
   if (mode === "hidden") return null;
 
   return (
-    <div className="mx-4 mt-3 flex items-start gap-3 rounded-2xl bg-negro p-4 text-blanco lg:hidden" role="region" aria-label="Instalar la app">
+    <div className="mx-4 mt-3 flex items-start gap-3 rounded-lg border border-line glass-card p-4 shadow-card lg:hidden" role="region" aria-label="Instalar la app">
       <div className="flex-1 text-sm leading-snug">
         <p className="font-semibold">Instala la app en tu teléfono</p>
         {mode === "ios" ? (
-          <p className="mt-1 text-ink-300">
-            Toca <Share className="inline size-4 align-text-bottom" aria-label="Compartir" /> y luego{" "}
+          <p className="mt-1 text-muted">
+            Toca <Icon name="share" className="inline size-4 align-text-bottom" aria-label="Compartir" /> y luego{" "}
             <span className="whitespace-nowrap">
-              <SquarePlus className="inline size-4 align-text-bottom" aria-hidden /> “Agregar a inicio”
+              <Icon name="squarePlus" className="inline size-4 align-text-bottom" aria-hidden /> “Agregar a inicio”
             </span>
             . Así podrás grabar y recibir recordatorios.
           </p>
         ) : (
           <>
-            <p className="mt-1 text-ink-300">Grabas mejor y recibes tus recordatorios.</p>
+            <p className="mt-1 text-muted">Grabas mejor y recibes tus recordatorios.</p>
             <button
               type="button"
-              className="tap mt-3 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-fg"
+              className="tap mt-3 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-fg"
               onClick={async () => {
                 if (!deferred) return;
                 await deferred.prompt();
@@ -88,8 +88,8 @@ export function InstallPrompt() {
           </>
         )}
       </div>
-      <button type="button" onClick={dismiss} className="tap -m-1 rounded-full p-1 text-ink-300" aria-label="Cerrar aviso">
-        <X className="size-5" />
+      <button type="button" onClick={dismiss} className="tap -m-1 rounded-full p-1 text-muted" aria-label="Cerrar aviso">
+        <Icon name="x" className="size-5" />
       </button>
     </div>
   );

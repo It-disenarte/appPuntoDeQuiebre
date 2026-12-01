@@ -1,35 +1,65 @@
-import { LogOut } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/brand/Logo";
+import { ThemedLogo } from "@/components/brand/Logo";
+import { ThemeSwitch } from "@/components/shell/ThemeSwitch";
+import { Icon } from "@/components/ui/Icon";
 import { logoutAction } from "@/lib/auth/actions";
 import { requireAdmin } from "@/lib/auth/dal";
 import { errorSummary } from "@/lib/errors";
 import { AdminNav } from "./AdminNav";
 
+const sideLink = "flex h-9 w-full items-center gap-2.5 rounded-md px-3 text-sm font-medium text-fg-2 hover:bg-hover hover:text-ink";
+
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   const admin = await requireAdmin();
   const errors = await errorSummary().catch(() => ({ open: 0, repeating: 0 }));
   return (
-    <div className="min-h-dvh bg-hover lg:flex">
-      <aside className="pt-safe bg-negro text-blanco lg:fixed lg:inset-y-0 lg:w-64 lg:px-5 lg:py-7">
-        <div className="flex items-center justify-between px-4 py-4 lg:block lg:px-2 lg:py-0">
-          <Logo surface="negro" className="w-32 lg:w-40" />
-          <p className="rotulo text-accent-text lg:mt-4">Administrador</p>
+    <div className="min-h-dvh">
+      {/* Menú lateral en computadora */}
+      <aside className="glass-layer fixed inset-y-0 left-0 z-30 hidden w-sidebar flex-col border-r px-3 pt-4 pb-3 lg:flex">
+        <div className="px-1.5">
+          <ThemedLogo className="h-9 w-auto" />
         </div>
-        <AdminNav errors={errors} />
-        <div className="flex items-center justify-between border-t border-ink-700 px-3 py-1 lg:absolute lg:inset-x-5 lg:bottom-7 lg:block lg:px-0 lg:pt-5">
-          <Link href="/hoy" className="block rounded-xl px-3 py-2 text-sm text-ink-300 hover:bg-ink-800">
-            Ver app de creador
+        <p className="mt-4 px-3 text-[11px] font-semibold tracking-[0.06em] text-fg-faint uppercase">Administrador</p>
+        <div className="mt-1 min-h-0 flex-1 overflow-y-auto">
+          <AdminNav errors={errors} />
+        </div>
+        <div className="flex flex-col gap-1 border-t border-line pt-2">
+          <Link href="/hoy" className={sideLink}>
+            <Icon name="user" size={19} /> Ver como creador
           </Link>
-          <p className="mt-2 hidden truncate px-3 text-sm text-fg-faint lg:block">{admin.email}</p>
           <form action={logoutAction}>
-            <button type="submit" className="tap mt-2 flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-fg-faint hover:bg-ink-800 hover:text-blanco">
-              <LogOut className="size-4" aria-hidden /> Cerrar sesión
+            <button type="submit" className={sideLink}>
+              <Icon name="logout" size={19} /> Cerrar sesión
             </button>
           </form>
+          <p className="truncate px-3 pt-1 text-xs text-muted">{admin.email}</p>
         </div>
       </aside>
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 lg:ml-64 lg:px-10 lg:py-10">{children}</main>
+
+      <div className="lg:pl-sidebar">
+        <header className="glass-layer pt-safe sticky top-0 z-20 border-b">
+          <div className="flex h-topbar items-center gap-2 px-4">
+            <ThemedLogo className="h-8 w-auto lg:hidden" />
+            <p className="rotulo text-muted lg:hidden">Admin</p>
+            <div className="ml-auto flex items-center gap-2">
+              <ThemeSwitch />
+              <Link href="/hoy" className="btn btn-ghost btn-sm lg:hidden">
+                Creador
+              </Link>
+              <form action={logoutAction} className="lg:hidden">
+                <button type="submit" className="btn btn-icon" aria-label="Cerrar sesión">
+                  <Icon name="logout" />
+                </button>
+              </form>
+            </div>
+          </div>
+          {/* En celular, las secciones se recorren de lado. */}
+          <div className="px-3 pb-2 lg:hidden">
+            <AdminNav errors={errors} horizontal />
+          </div>
+        </header>
+        <main className="admin-main anim-page mx-auto w-full max-w-6xl p-5 select-text">{children}</main>
+      </div>
     </div>
   );
 }

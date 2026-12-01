@@ -22,20 +22,20 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
   const left = Math.max(0, quota.limit - quota.used);
 
   return (
-    <section className="flex flex-col gap-3 rounded-lg bg-ink-800 p-4" aria-label="El Lente">
+    <section className="flex flex-col gap-3 rounded-lg bg-card p-4" aria-label="El Lente">
       {working && <Poller />}
       <h2 className="font-semibold">El Lente</h2>
 
       {real.length === 0 && !working && (
         <>
           <p className="text-sm">{declined ? "Elegiste publicarlo así. Si cambias de opinión, aún puedes pedir la revisión." : "¿Quieres que le echemos un lente?"}</p>
-          <p className="text-xs text-ink-300">Vemos y escuchamos tu video y te decimos qué te salió bien y qué puedes mejorar antes de publicar. Te quedan {left} {left === 1 ? "revisión" : "revisiones"} este mes.</p>
+          <p className="text-xs text-muted">Vemos y escuchamos tu video y te decimos qué te salió bien y qué puedes mejorar antes de publicar. Te quedan {left} {left === 1 ? "revisión" : "revisiones"} este mes.</p>
           <div className="flex flex-wrap items-start gap-3">
             <RequestReviewForm pieceId={pieceId} label="Sí, échale un lente" />
             {!declined && (
               <form action={declineReviewAction}>
                 <input type="hidden" name="pieza" value={pieceId} />
-                <Button type="submit" variant="ghost" className="text-blanco hover:bg-ink-700">
+                <Button type="submit" variant="ghost" className="text-ink hover:bg-hover">
                   Así lo publico
                 </Button>
               </form>
@@ -52,7 +52,7 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
 
       {failed && !working && (
         <div className="flex flex-col gap-2">
-          <p role="alert" className="text-sm text-alerta-100">
+          <p role="alert" className="text-sm text-danger">
             No pudimos revisar el video: {failed.error ?? "algo falló"}.
           </p>
           <RequestReviewForm pieceId={pieceId} label="Reintentar" />
@@ -64,32 +64,32 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
         if (!out) return null;
         const votes = (r.votes && typeof r.votes === "object" ? r.votes : {}) as Record<string, { voto?: string }>;
         return (
-          <article key={r.id} className="flex flex-col gap-3 rounded-xl bg-ink-700 p-3">
-            <p className="text-xs text-ink-300">
+          <article key={r.id} className="flex flex-col gap-3 rounded-lg bg-active p-3">
+            <p className="text-xs text-muted">
               Revisión {r.numero} de {MAX_REVIEWS_PER_VIDEO}
               {r.mock ? " · de ejemplo (sin IA)" : ""}
             </p>
             <p className="font-semibold">{out.titular}</p>
             <p className="text-sm">
-              <strong>✓ Lo que salió bien</strong> <span className="text-ink-300">({AREA_LABEL[out.logro.area]} · {clock(out.logro.segundo)})</span>
+              <strong>✓ Lo que salió bien</strong> <span className="text-muted">({AREA_LABEL[out.logro.area]} · {clock(out.logro.segundo)})</span>
               <br />
               {out.logro.texto}
             </p>
             {out.mejoras.map((m, i) => (
-              <div key={i} className="flex flex-col gap-1 rounded-lg bg-ink-800 p-3 text-sm">
+              <div key={i} className="flex flex-col gap-1 rounded-lg bg-card p-3 text-sm">
                 <p>
-                  <strong>{AREA_LABEL[m.area]}</strong> <span className="text-ink-300">· {clock(m.segundo)}</span>
+                  <strong>{AREA_LABEL[m.area]}</strong> <span className="text-muted">· {clock(m.segundo)}</span>
                 </p>
                 <p>{m.que_paso}</p>
-                <p className="text-ink-100">{m.como_mejorarlo}</p>
+                <p className="text-fg-2">{m.como_mejorarlo}</p>
                 {m.frase_sugerida && <p className="italic">“{m.frase_sugerida}”</p>}
                 <form action={voteImprovementAction} className="flex items-center gap-2">
                   <input type="hidden" name="review" value={r.id} />
                   <input type="hidden" name="i" value={i} />
-                  <Button type="submit" name="voto" value="si" size="sm" variant={votes[String(i)]?.voto === "si" ? "light" : "ghost"} className="text-blanco" aria-label="Me sirvió" aria-pressed={votes[String(i)]?.voto === "si"}>
+                  <Button type="submit" name="voto" value="si" size="sm" variant={votes[String(i)]?.voto === "si" ? "light" : "ghost"} className="text-ink" aria-label="Me sirvió" aria-pressed={votes[String(i)]?.voto === "si"}>
                     👍
                   </Button>
-                  <Button type="submit" name="voto" value="no" size="sm" variant={votes[String(i)]?.voto === "no" ? "light" : "ghost"} className="text-blanco" aria-label="No me sirvió" aria-pressed={votes[String(i)]?.voto === "no"}>
+                  <Button type="submit" name="voto" value="no" size="sm" variant={votes[String(i)]?.voto === "no" ? "light" : "ghost"} className="text-ink" aria-label="No me sirvió" aria-pressed={votes[String(i)]?.voto === "no"}>
                     👎
                   </Button>
                 </form>
@@ -101,7 +101,7 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
                 {out.comparacion.sigue_pendiente.length > 0 && <p>⏳ Sigue pendiente: {out.comparacion.sigue_pendiente.join(" · ")}</p>}
               </div>
             )}
-            <p className="text-sm text-ink-100">{out.cierre}</p>
+            <p className="text-sm text-fg-2">{out.cierre}</p>
           </article>
         );
       })}
@@ -110,13 +110,13 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
         <div className="flex flex-wrap items-start gap-3">
           {canSecond && <RequestReviewForm pieceId={pieceId} label="Revisar mi nueva toma" />}
           {last.numero < MAX_REVIEWS_PER_VIDEO && !canSecond && parseResult(last.result)?.veredicto === "otra_toma_opcional" && (
-            <p className="text-xs text-ink-300">Si quieres otra toma, vuelve a grabar las partes que quieras y aquí podrás pedir tu segunda revisión.</p>
+            <p className="text-xs text-muted">Si quieres otra toma, vuelve a grabar las partes que quieras y aquí podrás pedir tu segunda revisión.</p>
           )}
-          <Link href={`/semana/${pieceId}`} className="tap inline-flex items-center rounded-full bg-card px-4 text-sm font-semibold text-ink">
+          <Link href={`/semana/${pieceId}`} className="tap inline-flex items-center rounded-md bg-card px-4 text-sm font-semibold text-ink">
             Seguir a mis textos
           </Link>
           {sub?.plan === "pro" && (
-            <a href="#edicion" className="tap inline-flex items-center rounded-full border border-ink-600 px-4 text-sm font-semibold">
+            <a href="#edicion" className="tap inline-flex items-center rounded-md border border-line-input px-4 text-sm font-semibold">
               Ir a la edición automática
             </a>
           )}

@@ -54,7 +54,7 @@ export default async function VozPage({ searchParams }: PageProps<"/mi-marca/voz
             Editar mi voz
           </ButtonLink>
           {profile.mock && (
-            <p className="rounded-xl bg-stage-conv-bg p-4 text-sm text-ink">
+            <p className="rounded-lg bg-stage-conv-bg p-4 text-sm text-ink">
               <strong>Versión de prueba.</strong> Se calculó con reglas sobre tus respuestas (y, si grabaste, con un texto de ejemplo en lugar de la transcripción real). El perfil real lo hace la IA.
             </p>
           )}
@@ -105,7 +105,7 @@ export default async function VozPage({ searchParams }: PageProps<"/mi-marca/voz
           <Card className="flex flex-col gap-2">
             <h2 className="text-sm font-semibold">Así sonaría en tu voz</h2>
             <p className="text-sm text-muted">Genérico: {profile.content.ejemplo.generico}</p>
-            <p className="rounded-xl bg-nav-active-bg p-4 text-sm text-ink">En tu voz: {profile.content.ejemplo.en_su_voz}</p>
+            <p className="rounded-lg bg-nav-active-bg p-4 text-sm text-ink">En tu voz: {profile.content.ejemplo.en_su_voz}</p>
           </Card>
 
           <Card>

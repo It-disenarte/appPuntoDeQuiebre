@@ -16,7 +16,7 @@ export function RecipeButton({ pieceId, label = "Armar mi receta" }: { pieceId: 
         {pending ? "Enviando…" : label}
       </Button>
       {state?.error && (
-        <p role="alert" className="text-sm text-alerta-100">
+        <p role="alert" className="text-sm text-danger">
           {state.error}
         </p>
       )}
@@ -27,7 +27,7 @@ export function RecipeButton({ pieceId, label = "Armar mi receta" }: { pieceId: 
 export function RecipeAdjustForm({ pieceId, left }: { pieceId: string; left: number }) {
   const [state, action, pending] = useActionState<RecipeActionState, FormData>(requestRecipeAdjustAction, undefined);
   return (
-    <details className="rounded-xl bg-ink-700 p-3">
+    <details className="rounded-lg bg-active p-3">
       <summary className="cursor-pointer text-sm font-semibold">Pedir un cambio ({left} {left === 1 ? "ajuste" : "ajustes"})</summary>
       <form onSubmit={submitKeepingState(action)} className="mt-2 flex flex-col gap-2">
         <FormError message={state?.error} />
@@ -105,21 +105,21 @@ export function ClipUploader({ pieceId, count, max, voiceOver = false }: { piece
 
   return (
     <div className="flex flex-col gap-2">
-      <label className="tap inline-flex cursor-pointer items-center self-start rounded-full bg-card px-5 text-sm font-semibold text-ink">
+      <label className="tap inline-flex cursor-pointer items-center self-start rounded-md bg-card px-5 text-sm font-semibold text-ink">
         <input ref={input} type="file" accept="video/mp4,video/quicktime,video/webm,video/*" multiple className="sr-only" onChange={(e) => upload(e.target.files)} disabled={busy || count >= max} />
         {busy ? "Subiendo…" : count === 0 ? "Subir mis tomas" : "Subir más tomas"}
       </label>
       {status && (
-        <p className="text-xs text-ink-300" aria-live="polite">
+        <p className="text-xs text-muted" aria-live="polite">
           {status}
         </p>
       )}
       {error && (
-        <p role="alert" className="text-sm text-alerta-100">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
-      <p className="text-xs text-ink-300">
+      <p className="text-xs text-muted">
         {count} de {max} tomas · MP4, MOV o WebM{voiceOver ? ", de hasta 20 s cada una" : ""}. Se conservan 30 días.
       </p>
     </div>

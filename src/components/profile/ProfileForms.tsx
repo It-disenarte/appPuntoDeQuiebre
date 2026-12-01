@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useRouter } from "next/navigation";
 import { useActionState, useRef, useState } from "react";
 import { Button, Field, FormError, TextAreaField } from "@/components/ui";
@@ -64,7 +64,7 @@ export function OptionPicker({ part, rounds, chosen, canRefresh, max }: { part: 
         <div key={ri} className="flex flex-col gap-2">
           {r.note && <p className="text-xs text-muted">Otras opciones según tu nota: “{r.note}”</p>}
           {r.options.map((o, i) => (
-            <div key={`${ri}-${i}`} className={`flex flex-col gap-2 rounded-xl border p-3 ${o === chosen ? "border-accent bg-nav-active-bg" : "border-line bg-card"}`}>
+            <div key={`${ri}-${i}`} className={`flex flex-col gap-2 rounded-lg border p-3 ${o === chosen ? "border-accent bg-nav-active-bg" : "border-line bg-card"}`}>
               <p className="text-sm whitespace-pre-line">{o}</p>
               <div className="flex flex-wrap items-center gap-2">
                 <form onSubmit={submitKeepingState(action)} className="inline">
@@ -75,7 +75,7 @@ export function OptionPicker({ part, rounds, chosen, canRefresh, max }: { part: 
                   </Button>
                 </form>
                 <Button type="button" size="sm" variant="ghost" onClick={() => copy(o)}>
-                  <Copy className="size-4" aria-hidden /> {copied === o ? "Copiado" : "Copiar"}
+                  <Icon name="copy" className="size-4" aria-hidden /> {copied === o ? "Copiado" : "Copiar"}
                 </Button>
                 {part === "biografia" && <span className="text-xs text-muted">{[...o].length}/{max}</span>}
               </div>
@@ -84,7 +84,7 @@ export function OptionPicker({ part, rounds, chosen, canRefresh, max }: { part: 
         </div>
       ))}
 
-      <form ref={form} onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-xl bg-hover p-3">
+      <form ref={form} onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-lg bg-hover p-3">
         <input type="hidden" name="parte" value={part} />
         <input type="hidden" name="editado" value="1" />
         <TextAreaField id={`own-${part}`} label={part === "nombre" ? "O escribe el tuyo" : "O escribe o ajusta la tuya"} name="texto" value={own} onChange={(e) => setOwn(e.target.value)} rows={part === "nombre" ? 1 : 3} />
@@ -138,7 +138,7 @@ export function PhotoUploader({ count, max }: { count: number; max: number }) {
   }
   return (
     <div className="flex flex-col gap-2">
-      <label className="tap inline-flex cursor-pointer items-center self-start rounded-full bg-accent px-5 text-sm font-semibold text-blanco">
+      <label className="tap inline-flex cursor-pointer items-center self-start rounded-md bg-accent px-5 text-sm font-semibold text-blanco">
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} disabled={busy} />
         {busy ? "Calificando… (unos segundos)" : count === 0 ? "Subir mi foto de perfil" : "Probar otra foto"}
       </label>

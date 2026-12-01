@@ -33,7 +33,7 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <PageHeader eyebrow="Mi marca" title="Mi Instagram" />
       {msg && (
-        <p role="status" className={`rounded-xl p-3 text-sm font-semibold ${msg.tone === "exito" ? "bg-stage-won-bg text-stage-won-fg" : msg.tone === "alerta" ? "bg-tint-red-bg text-danger" : "bg-stage-conv-bg text-ink"}`}>
+        <p role="status" className={`rounded-lg p-3 text-sm font-semibold ${msg.tone === "exito" ? "bg-stage-won-bg text-stage-won-fg" : msg.tone === "alerta" ? "bg-tint-red-bg text-danger" : "bg-stage-conv-bg text-ink"}`}>
           {msg.text}
         </p>
       )}
@@ -50,7 +50,7 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
           </ul>
           {canConnect() ? (
             // Es una ruta que redirige al sitio de Instagram: se usa un enlace normal (no navegación interna de Next).
-            <a href="/api/instagram/connect" className="tap inline-flex items-center self-start rounded-full bg-accent px-5 text-sm font-semibold text-blanco">
+            <a href="/api/instagram/connect" className="tap inline-flex items-center self-start rounded-md bg-accent px-5 text-sm font-semibold text-blanco">
               Conectar mi Instagram
             </a>
           ) : (
@@ -82,7 +82,7 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
                 ["Siguiendo", p.follows],
                 ["Publicaciones", p.mediaCount],
               ].map(([l, v]) => (
-                <div key={String(l)} className="rounded-xl bg-hover p-3">
+                <div key={String(l)} className="rounded-lg bg-hover p-3">
                   <dd className="font-display text-2xl">{num.format(Number(v))}</dd>
                   <dt className="text-xs text-muted">{String(l)}</dt>
                 </div>

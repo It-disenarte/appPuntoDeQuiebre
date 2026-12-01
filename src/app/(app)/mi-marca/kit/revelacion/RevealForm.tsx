@@ -67,13 +67,13 @@ export function RevealForm({ looks, carousel, photos, hook, pieces, maxAdjust }:
                     <div className="flex flex-col gap-2">
                       <div className="flex flex-wrap gap-1.5">
                         {VOTE_REASONS.map((r) => (
-                          <label key={r.id} className="tap inline-flex cursor-pointer items-center rounded-full border border-line-input px-3 text-xs font-semibold has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco">
+                          <label key={r.id} className="tap inline-flex cursor-pointer items-center rounded-md border border-line-input px-3 text-xs font-semibold has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco">
                             <input type="checkbox" name={`motivos_${p.id}`} value={r.id} className="sr-only" />
                             {r.label}
                           </label>
                         ))}
                       </div>
-                      <input name={`nota_${p.id}`} maxLength={300} placeholder="¿Qué cambiarías? (opcional)" className="h-11 rounded-xl border border-line-input px-3 text-sm outline-none focus:border-accent focus:ring-4 focus:ring-accent/15" />
+                      <input name={`nota_${p.id}`} maxLength={300} placeholder="¿Qué cambiarías? (opcional)" className="h-11 rounded-md border border-line-input px-3 text-sm outline-none focus:border-muted focus:ring-1 focus:ring-muted" />
                       <p className="text-[11px] text-muted">Ajustes usados: {st.ajustes} de {maxAdjust}</p>
                     </div>
                   )}

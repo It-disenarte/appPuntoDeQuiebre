@@ -11,7 +11,7 @@ function Chips({ name, items, value, onChange }: { name: string; items: readonly
   return (
     <div className="flex flex-wrap gap-2" role="radiogroup">
       {items.map((t) => (
-        <label key={t.id} className={cn("tap inline-flex cursor-pointer flex-col justify-center rounded-xl border px-4 py-2 text-left text-sm select-none", value === t.id ? "border-accent bg-nav-active-bg" : "border-line-input bg-card hover:bg-hover")}>
+        <label key={t.id} className={cn("tap inline-flex cursor-pointer flex-col justify-center rounded-lg border px-4 py-2 text-left text-sm select-none", value === t.id ? "border-accent bg-nav-active-bg" : "border-line-input bg-card hover:bg-hover")}>
           <input type="radio" name={name} value={t.id} checked={value === t.id} onChange={() => onChange(t.id)} className="sr-only" />
           <span className="font-semibold">{t.label}</span>
           {t.hint && <span className="text-xs text-muted">{t.hint}</span>}
@@ -52,7 +52,7 @@ export function BriefForm({ tema = "", pieza, plan = "basico" }: { tema?: string
         <legend className="text-sm font-semibold">¿Lo quieres con movimiento?</legend>
         <input type="hidden" name="animado" value={animado ? "1" : "0"} />
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => (setAnimado(false), setInvite(false))} aria-pressed={!animado} className={cn("tap inline-flex items-center rounded-xl border px-4 py-2 text-sm font-semibold", !animado ? "border-accent bg-nav-active-bg" : "border-line-input bg-card")}>
+          <button type="button" onClick={() => (setAnimado(false), setInvite(false))} aria-pressed={!animado} className={cn("tap inline-flex items-center rounded-lg border px-4 py-2 text-sm font-semibold", !animado ? "border-accent bg-nav-active-bg" : "border-line-input bg-card")}>
             Estático (PNG)
           </button>
           <button
@@ -60,7 +60,7 @@ export function BriefForm({ tema = "", pieza, plan = "basico" }: { tema?: string
             onClick={() => (plan === "pro" ? setAnimado(true) : setInvite(true))}
             aria-pressed={animado}
             aria-disabled={plan !== "pro"}
-            className={cn("tap inline-flex items-center rounded-xl border px-4 py-2 text-sm font-semibold", plan !== "pro" ? "border-line bg-hover text-fg-faint" : animado ? "border-accent bg-nav-active-bg" : "border-line-input bg-card")}
+            className={cn("tap inline-flex items-center rounded-lg border px-4 py-2 text-sm font-semibold", plan !== "pro" ? "border-line bg-hover text-fg-faint" : animado ? "border-accent bg-nav-active-bg" : "border-line-input bg-card")}
           >
             Animado {plan !== "pro" && "· Pro"}
           </button>
@@ -89,7 +89,7 @@ export function IdeasStep({ id, rounds, canRefresh, recommended }: { id: string;
   return (
     <div className="flex flex-col gap-4">
       {recommended.tipo && (
-        <p className="rounded-xl bg-nav-active-bg p-3 text-sm">
+        <p className="rounded-lg bg-nav-active-bg p-3 text-sm">
           Te recomendamos el tipo <strong>{TYPES.find((t) => t.id === recommended.tipo)?.label ?? recommended.tipo}</strong>. {recommended.porque}
         </p>
       )}
@@ -102,7 +102,7 @@ export function IdeasStep({ id, rounds, canRefresh, recommended }: { id: string;
               <form key={idea.id} onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-lg bg-card p-4 shadow-card">
                 <input type="hidden" name="id" value={id} />
                 <input type="hidden" name="idea" value={idea.id} />
-                <span className="text-xs font-semibold uppercase tracking-wide text-accent-text">{idea.angulo}</span>
+                <span className="rotulo text-accent-text">{idea.angulo}</span>
                 <p className="font-semibold">{idea.titulo}</p>
                 <p className="text-sm text-muted">{idea.promesa}</p>
                 <Button type="submit" size="sm" disabled={pending} className="mt-auto self-start">
@@ -116,7 +116,7 @@ export function IdeasStep({ id, rounds, canRefresh, recommended }: { id: string;
       {pending && <p className="text-sm text-muted">Armando tu carrusel. Puede tardar hasta un minuto…</p>}
 
       {canRefresh ? (
-        <form onSubmit={submitKeepingState(rAction)} className="flex flex-col gap-2 rounded-xl bg-hover p-4">
+        <form onSubmit={submitKeepingState(rAction)} className="flex flex-col gap-2 rounded-lg bg-hover p-4">
           <input type="hidden" name="id" value={id} />
           <TextAreaField label="Ninguna me convence porque…" name="nota" rows={2} maxLength={300} required />
           <Button type="submit" variant="outline" size="sm" disabled={rPending} className="self-start">
@@ -124,7 +124,7 @@ export function IdeasStep({ id, rounds, canRefresh, recommended }: { id: string;
           </Button>
         </form>
       ) : (
-        <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-xl bg-hover p-4">
+        <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-lg bg-hover p-4">
           <input type="hidden" name="id" value={id} />
           <Field label="Escribe tu propia idea" name="propia" value={own} onChange={(e) => setOwn(e.target.value)} maxLength={100} />
           <Button type="submit" variant="outline" size="sm" disabled={pending || own.trim().length < 3} className="self-start">
@@ -154,7 +154,7 @@ export function InterviewStep({ id, interview, previous }: { id: string; intervi
           <legend className="text-sm font-semibold">{estilo.texto}</legend>
           <div className="flex flex-wrap gap-2">
             {[...estilo.opciones, "elige_por_mi"].map((o) => (
-              <label key={o} className={cn("tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none", est === o ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-hover")}>
+              <label key={o} className={cn("tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none", est === o ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-hover")}>
                 <input type="radio" name="estilo" value={o} checked={est === o} onChange={() => setEst(o)} className="sr-only" />
                 {o === "elige_por_mi" ? "Elige por mí" : o}
                 {estilo.recomendada === o && " ★"}
@@ -169,7 +169,7 @@ export function InterviewStep({ id, interview, previous }: { id: string; intervi
           <legend className="text-sm font-semibold">{q("ambiente")!.texto}</legend>
           <div className="flex flex-wrap gap-2">
             {q("ambiente")!.opciones.map((o) => (
-              <label key={o} className="tap inline-flex cursor-pointer items-center rounded-full border border-line-input bg-card px-4 text-sm font-semibold has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco">
+              <label key={o} className="tap inline-flex cursor-pointer items-center rounded-md border border-line-input bg-card px-4 text-sm font-semibold has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco">
                 <input type="checkbox" name="ambiente" value={o} className="sr-only" />
                 {o}
               </label>

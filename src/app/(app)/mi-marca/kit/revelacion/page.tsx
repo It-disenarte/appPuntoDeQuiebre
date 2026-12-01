@@ -27,7 +27,7 @@ export default async function RevelacionPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <Steps overview={overview} current="kit" />
       <PageHeader eyebrow="Último paso" title="Así queda tu kit" />
-      {kit.mock && <p className="rounded-xl bg-stage-conv-bg p-3 text-xs text-ink">Versión de prueba: el kit lo armó un generador de reglas, no la IA.</p>}
+      {kit.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Versión de prueba: el kit lo armó un generador de reglas, no la IA.</p>}
       <FormSuccess message={approved ? "¡Tu kit está aprobado! Todo lo que hagas en la app se verá así." : undefined} />
 
       {!final ? (

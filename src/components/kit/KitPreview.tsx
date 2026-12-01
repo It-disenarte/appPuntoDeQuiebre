@@ -240,7 +240,7 @@ export function ReelCover({ look, text, photo, label }: { look: Look; text: stri
   const overPhoto = Boolean(photo);
   const ink = overPhoto ? "#FFFFFF" : c.texto;
   return (
-    <figure aria-label={label ?? "Portada de reel"} className="m-0">
+    <figure aria-label={label ?? "Portada de reel"} className="mx-auto my-0 w-full max-w-48">
       <div style={{ ...frame, aspectRatio: "9 / 16", background: overPhoto ? "#000" : c.fondo }}>
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element

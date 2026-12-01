@@ -1,6 +1,6 @@
 "use client";
 
-import { Pipette } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useCallback, useState, type PointerEvent } from "react";
 import { Button, FormError } from "@/components/ui";
 import { HEX, normHex } from "@/lib/kit/contrast";
@@ -69,9 +69,9 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl bg-hover p-4">
+    <div className="flex flex-col gap-3 rounded-lg bg-hover p-4">
       <p className="flex items-center gap-2 text-sm font-semibold">
-        <Pipette className="size-4" aria-hidden /> ¿Un color muy específico?
+        <Icon name="pipette" className="size-4" aria-hidden /> ¿Un color muy específico?
       </p>
 
       <ColorBoard
@@ -83,7 +83,7 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
       />
 
       <div className="flex items-center gap-3">
-        <span aria-hidden className="size-12 shrink-0 rounded-xl border border-line-input" style={{ background: valid ? value : "transparent" }} />
+        <span aria-hidden className="size-12 shrink-0 rounded-lg border border-line-input" style={{ background: valid ? value : "transparent" }} />
         <input
           aria-label="Código del color"
           value={value}
@@ -92,7 +92,7 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
           onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), valid && !full && onAdd(normHex(value)))}
           maxLength={7}
           spellCheck={false}
-          className="h-12 min-w-0 flex-1 rounded-xl border border-line-input bg-card px-4 font-mono text-base uppercase outline-none focus:border-accent focus:ring-4 focus:ring-accent/15"
+          className="h-12 min-w-0 flex-1 rounded-md border border-line-input bg-card px-4 font-mono text-base uppercase outline-none focus:border-muted focus:ring-1 focus:ring-muted"
         />
       </div>
 
@@ -102,7 +102,7 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
             Cuentagotas en pantalla
           </Button>
         )}
-        <label className="tap inline-flex h-9 cursor-pointer items-center rounded-full border border-line-input bg-card px-4 text-sm font-semibold">
+        <label className="tap inline-flex h-9 cursor-pointer items-center rounded-md border border-line-input bg-card px-4 text-sm font-semibold">
           Cuentagotas en una foto
           <input type="file" accept="image/*" className="sr-only" onChange={(e) => (void openPhoto(e.target.files?.[0]), (e.target.value = ""))} />
         </label>

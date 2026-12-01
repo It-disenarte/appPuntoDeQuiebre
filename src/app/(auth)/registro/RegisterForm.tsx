@@ -41,7 +41,7 @@ export function RegisterForm({ initialCode }: { initialCode?: string }) {
           {show ? "Ocultar contraseña" : "Mostrar contraseña"}
         </button>
       </div>
-      <details open={Boolean(code)} className="rounded-xl bg-hover px-4 py-3">
+      <details open={Boolean(code)} className="rounded-lg bg-hover px-4 py-3">
         <summary className="cursor-pointer text-sm font-semibold text-ink">¿Tienes un código?</summary>
         <div className="mt-3">
           <Field label="Código del webinar" name="code" autoCapitalize="characters" spellCheck={false} maxLength={40} defaultValue={code} hint="Con tu código tienes 30 días gratis del plan Básico." />

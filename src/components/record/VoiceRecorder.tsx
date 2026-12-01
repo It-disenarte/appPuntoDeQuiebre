@@ -286,17 +286,17 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
       {uploading && <LoadingOverlay title="Subiendo tu voz…" hint="Un momento." />}
 
       {waiting && (
-        <div role="status" aria-live="polite" className="flex flex-col gap-1 rounded-xl bg-ink-700 p-3 text-sm">
+        <div role="status" aria-live="polite" className="flex flex-col gap-1 rounded-lg bg-active p-3 text-sm">
           <p className="font-semibold">Tu voz está guardada en el teléfono · {waiting.seconds} s</p>
-          <p className="text-xs text-ink-300">{waiting.msg} Se sube sola en cuanto haya internet; no hace falta grabarla otra vez.</p>
+          <p className="text-xs text-muted">{waiting.msg} Se sube sola en cuanto haya internet; no hace falta grabarla otra vez.</p>
         </div>
       )}
 
       {phase === "apagada" && (
         <div className="flex flex-col gap-3">
-          <div className="flex flex-col gap-2 rounded-xl bg-ink-700 p-3">
+          <div className="flex flex-col gap-2 rounded-lg bg-active p-3">
             <p className="text-sm font-semibold">Grabar con tu grabadora y leer el guion flotando</p>
-            <p className="text-xs text-ink-300">Ideal con un micrófono externo (DJI, etc.): el guion se queda en una ventanita encima de la grabadora de tu teléfono.</p>
+            <p className="text-xs text-muted">Ideal con un micrófono externo (DJI, etc.): el guion se queda en una ventanita encima de la grabadora de tu teléfono.</p>
             <ScriptReader
               floatingOnly
               openLabel="1. Abrir el guion flotante"
@@ -307,21 +307,21 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
               onClosed={() => setFloatOpen(false)}
             />
             {floatOpen && (
-              <ol className="list-decimal pl-5 text-xs text-ink-300">
+              <ol className="list-decimal pl-5 text-xs text-muted">
                 <li>Abre tu grabadora y empieza a grabar.</li>
                 <li>Toca ▶ en la ventana flotante y lee.</li>
                 <li>Al terminar, guarda el audio y vuelve aquí.</li>
               </ol>
             )}
-            <label className={cn("tap inline-flex cursor-pointer items-center justify-center self-start rounded-full px-5 text-sm font-semibold", floatOpen ? "bg-accent text-accent-fg" : "border border-ink-600")}>
+            <label className={cn("tap inline-flex cursor-pointer items-center justify-center self-start rounded-md px-5 text-sm font-semibold", floatOpen ? "bg-accent text-accent-fg" : "border border-line-input")}>
               <input type="file" accept="audio/*,.m4a,.mp3,.aac,.ogg,.webm" className="sr-only" onChange={(e) => (void pickFile(e.target.files?.[0]), (e.target.value = ""))} />
               {floatOpen ? "3. Ya grabé: subir mi audio" : "Subir un audio que ya tengo"}
             </label>
           </div>
-          <button type="button" onClick={() => void openMic()} className="tap self-start rounded-full bg-card px-5 text-sm font-semibold text-ink">
+          <button type="button" onClick={() => void openMic()} className="tap self-start rounded-md bg-card px-5 text-sm font-semibold text-ink">
             {hasVoice ? "Grabar la voz otra vez aquí en la app" : "O grabar aquí en la app con el micrófono del navegador"}
           </button>
-          <p className="text-xs text-ink-300">Hasta {VO_MAX_SECONDS / 60} minutos. Con micrófono USB o inalámbrico, usa la grabadora de arriba: el navegador del teléfono a veces no lo ve.</p>
+          <p className="text-xs text-muted">Hasta {VO_MAX_SECONDS / 60} minutos. Con micrófono USB o inalámbrico, usa la grabadora de arriba: el navegador del teléfono a veces no lo ve.</p>
         </div>
       )}
 
@@ -331,27 +331,27 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
             <div ref={promptRef} className="h-[34dvh] overflow-y-auto p-4 text-xl leading-snug font-semibold whitespace-pre-line" tabIndex={0} aria-label="Teleprompter">
               {text || "Esta pieza no tiene guion: di lo que quieras."}
             </div>
-            {phase === "cuenta" && <div className="absolute inset-0 grid place-items-center bg-negro/60 text-8xl font-black">{count}</div>}
+            {phase === "cuenta" && <div className="absolute inset-0 grid place-items-center bg-scrim/60 text-8xl font-black">{count}</div>}
             {phase === "grabando" && (
-              <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-ink-800 px-3 py-1 text-xs font-bold" role="status">
+              <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-md bg-card px-3 py-1 text-xs font-bold" role="status">
                 <span className="size-2 animate-pulse rounded-full bg-danger" aria-hidden /> {elapsed}s
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-3 text-sm">
-            <label htmlFor="vo-vel" className="text-ink-300">
+            <label htmlFor="vo-vel" className="text-muted">
               Velocidad
             </label>
             <input id="vo-vel" type="range" min={1} max={5} value={speed} onChange={(e) => setSpeed(clampSpeed(Number(e.target.value)))} className="flex-1 accent-blanco" disabled={phase === "grabando"} />
             <span className="w-24 text-right font-semibold">{SPEED_LABEL[speed - 1]}</span>
           </div>
 
-          <div className="flex flex-col gap-2 rounded-xl bg-ink-700 p-3 text-sm">
+          <div className="flex flex-col gap-2 rounded-lg bg-active p-3 text-sm">
             <label htmlFor="vo-mic" className="font-semibold">
               Micrófono
             </label>
-            <select id="vo-mic" value={micId} onChange={(e) => void openMic(e.target.value)} disabled={busy} className="h-11 rounded-lg border border-ink-600 bg-ink-900 px-3 text-base text-blanco disabled:opacity-50">
+            <select id="vo-mic" value={micId} onChange={(e) => void openMic(e.target.value)} disabled={busy} className="h-11 rounded-lg border border-line-input bg-canvas px-3 text-base text-ink disabled:opacity-50">
               <option value="">Predeterminado del teléfono</option>
               {mics
                 .filter((m) => m.deviceId && m.deviceId !== "default")
@@ -361,21 +361,21 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
                   </option>
                 ))}
             </select>
-            <div className="h-2 overflow-hidden rounded-full bg-ink-600" role="meter" aria-label="Nivel del micrófono" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)}>
+            <div className="h-2 overflow-hidden rounded-full bg-track" role="meter" aria-label="Nivel del micrófono" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)}>
               <div className="h-full rounded-full bg-stage-won transition-[width] duration-100" style={{ width: `${Math.round(level * 100)}%` }} />
             </div>
-            <p className="text-xs text-ink-300">Habla y mira que la barra se mueva. Con un micrófono externo, elígelo aquí.</p>
-            <p className="text-xs text-ink-300">¿No ves tu micrófono USB (DJI, etc.)? Conéctalo, espera unos segundos y activa «Audio sin filtros»: en Android, sin esa opción el teléfono sigue usando su micrófono interno. Si aun así la barra no se mueve, graba con la grabadora del teléfono y sube el audio.</p>
+            <p className="text-xs text-muted">Habla y mira que la barra se mueva. Con un micrófono externo, elígelo aquí.</p>
+            <p className="text-xs text-muted">¿No ves tu micrófono USB (DJI, etc.)? Conéctalo, espera unos segundos y activa «Audio sin filtros»: en Android, sin esa opción el teléfono sigue usando su micrófono interno. Si aun así la barra no se mueve, graba con la grabadora del teléfono y sube el audio.</p>
           {micNote && <p className="text-xs font-semibold text-accent-text">{micNote}</p>}
           {mics.length > 0 && !mics.some((m) => /usb|dji|wireless|bluetooth|extern/i.test(m.label)) && (
             <p role="status" className="rounded-lg bg-stage-conv-bg p-2 text-xs font-semibold text-ink">
               El teléfono no le está pasando tu micrófono USB al navegador (solo ve los internos). Grábate con la grabadora de tu teléfono (o la de tu micrófono) y súbelo con «Subir un audio que ya tengo»; para ver el guion mientras grabas, usa «Solo leer el guion».
             </p>
           )}
-          <p className="text-xs text-ink-300">
-            En uso: <strong className="text-blanco">{activeMic || "micrófono predeterminado"}</strong>
+          <p className="text-xs text-muted">
+            En uso: <strong className="text-ink">{activeMic || "micrófono predeterminado"}</strong>
           </p>
-          <details className="text-xs text-ink-300">
+          <details className="text-xs text-muted">
             <summary className="cursor-pointer font-semibold">Ver los micrófonos que detecta tu teléfono ({mics.length})</summary>
             <ul className="mt-1 list-disc pl-5">
               {mics.length === 0 && <li>Ninguno todavía (se ven después de dar el permiso).</li>}
@@ -385,14 +385,14 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
             </ul>
             <p className="mt-1">Si tu micrófono USB no está en esta lista, el navegador del teléfono no lo expone: usa la cámara nativa (video) o una grabadora y sube el audio (voz en off).</p>
           </details>
-            <label className="flex items-center gap-2 text-xs text-ink-300">
+            <label className="flex items-center gap-2 text-xs text-muted">
               <input type="checkbox" checked={rawAudio} onChange={(e) => void openMic(micId, e.target.checked)} disabled={busy} className="size-4 accent-blanco" />
               Audio sin filtros (recomendado con micrófono externo)
             </label>
           </div>
 
           <div className="flex items-center justify-between gap-3">
-            <button type="button" onClick={() => (stopMic(), setPhase("apagada"))} disabled={busy} className="tap rounded-full border border-ink-600 px-4 text-sm font-semibold disabled:opacity-40">
+            <button type="button" onClick={() => (stopMic(), setPhase("apagada"))} disabled={busy} className="tap rounded-md border border-line-input px-4 text-sm font-semibold disabled:opacity-40">
               Cancelar
             </button>
             <button
@@ -400,7 +400,7 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
               onClick={phase === "grabando" ? stop : begin}
               disabled={phase === "cuenta"}
               aria-label={phase === "grabando" ? "Detener" : "Grabar"}
-              className={cn("size-20 rounded-full border-4 border-blanco shadow-[0_0_0_4px_rgb(254_104_7/0.25)] disabled:opacity-40", phase === "grabando" ? "bg-danger" : "bg-accent")}
+              className={cn("size-20 rounded-full border-4 border-blanco shadow-[0_0_0_4px_rgb(var(--accent)/0.3)] disabled:opacity-40", phase === "grabando" ? "bg-danger" : "bg-accent")}
             >
               {phase === "grabando" && <span className="mx-auto block size-6 rounded bg-card" aria-hidden />}
             </button>
@@ -410,14 +410,14 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
       )}
 
       {phase === "revision" && take && (
-        <div className="flex flex-col gap-3 rounded-xl bg-ink-700 p-3">
+        <div className="flex flex-col gap-3 rounded-lg bg-active p-3">
           <p className="text-sm font-semibold">Escúchala · {take.seconds} s · {megabytes(take.blob.size)} MB</p>
           <audio src={take.url} controls className="w-full" />
           <div className="flex items-center justify-between gap-3">
-            <button type="button" onClick={() => (setTake(null), setPhase("lista"))} className="tap rounded-full border border-ink-600 px-4 text-sm font-semibold">
+            <button type="button" onClick={() => (setTake(null), setPhase("lista"))} className="tap rounded-md border border-line-input px-4 text-sm font-semibold">
               Repetir
             </button>
-            <button type="button" onClick={() => void send(take.blob, take.seconds)} className="tap rounded-full bg-card px-5 text-sm font-semibold text-ink">
+            <button type="button" onClick={() => void send(take.blob, take.seconds)} className="tap rounded-md bg-card px-5 text-sm font-semibold text-ink">
               Usar esta voz
             </button>
           </div>
@@ -425,7 +425,7 @@ export function VoiceRecorder({ pieceId, text, hasVoice }: { pieceId: string; te
       )}
 
       {error && (
-        <p role="alert" className="rounded-xl bg-danger/15 p-3 text-sm text-blanco">
+        <p role="alert" className="rounded-lg bg-tint-red-bg p-3 text-sm text-tint-red-fg">
           {error}
         </p>
       )}

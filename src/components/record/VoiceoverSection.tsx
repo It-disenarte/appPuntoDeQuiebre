@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { ClipUploader } from "@/components/record/RecipeForms";
 import { RequestEditButton } from "@/components/record/EditForms";
@@ -17,10 +17,10 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
 
   if (!quota.allowed) {
     return (
-      <section className="flex flex-col gap-2 rounded-lg bg-ink-800 p-4" aria-label="Voz en off">
+      <section className="flex flex-col gap-2 rounded-lg bg-card p-4" aria-label="Voz en off">
         <h2 className="font-semibold">Voz en off con tomas · Pro</h2>
-        <p className="text-sm text-ink-300">Subes tus tomas, grabas tu voz y la IA arma el video: pone cada toma donde va con lo que dices, con subtítulos de tu estilo y portada.</p>
-        <Link href="/mi-marca" className="tap inline-flex items-center self-start rounded-full bg-card px-5 text-sm font-semibold text-ink">
+        <p className="text-sm text-muted">Subes tus tomas, grabas tu voz y la IA arma el video: pone cada toma donde va con lo que dices, con subtítulos de tu estilo y portada.</p>
+        <Link href="/mi-marca" className="tap inline-flex items-center self-start rounded-md bg-card px-5 text-sm font-semibold text-ink">
           Conocer el plan Pro
         </Link>
       </section>
@@ -28,20 +28,20 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
   }
 
   return (
-    <section className="flex flex-col gap-5 rounded-lg bg-ink-800 p-4" aria-label="Voz en off">
+    <section className="flex flex-col gap-5 rounded-lg bg-card p-4" aria-label="Voz en off">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="font-semibold">Voz en off con tomas</h2>
-        <span className="text-xs text-ink-300">
+        <span className="text-xs text-muted">
           {quota.used} de {quota.limit} este mes
         </span>
       </div>
-      <p className="text-sm text-ink-300">Sube tus tomas y graba tu voz. La IA escucha tu voz, mira cada toma y las acomoda donde van, con subtítulos de tu estilo, tu gancho en pantalla y una portada. Tú revisas antes de armarlo.</p>
+      <p className="text-sm text-muted">Sube tus tomas y graba tu voz. La IA escucha tu voz, mira cada toma y las acomoda donde van, con subtítulos de tu estilo, tu gancho en pantalla y una portada. Tú revisas antes de armarlo.</p>
 
       <div className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold">1. Tus tomas</h3>
         <ul className="flex flex-col gap-2">
           {clips.map((c, i) => (
-            <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-ink-700 p-2 text-sm">
+            <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-active p-2 text-sm">
               <span>
                 Toma {i + 1} · {c.seconds} s
                 {c.seconds > VO_MAX_CLIP_SECONDS && <span className="ml-1 text-xs text-accent-text">(se usa hasta donde la IA lo necesite)</span>}
@@ -51,14 +51,14 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
                   <form key={dir} action={moveClipAction}>
                     <input type="hidden" name="id" value={c.id} />
                     <input type="hidden" name="dir" value={dir} />
-                    <button type="submit" disabled={dir === "up" ? i === 0 : i === clips.length - 1} aria-label={dir === "up" ? "Subir de lugar" : "Bajar de lugar"} className="tap grid size-9 place-items-center rounded-full border border-ink-600 disabled:opacity-30">
-                      {dir === "up" ? <ArrowUp className="size-4" aria-hidden /> : <ArrowDown className="size-4" aria-hidden />}
+                    <button type="submit" disabled={dir === "up" ? i === 0 : i === clips.length - 1} aria-label={dir === "up" ? "Subir de lugar" : "Bajar de lugar"} className="tap grid size-9 place-items-center rounded-full border border-line-input disabled:opacity-30">
+                      {dir === "up" ? <Icon name="arrowUp" className="size-4" aria-hidden /> : <Icon name="arrowDown" className="size-4" aria-hidden />}
                     </button>
                   </form>
                 ))}
                 <form action={removeClipAction}>
                   <input type="hidden" name="id" value={c.id} />
-                  <Button type="submit" size="sm" variant="ghost" className="text-blanco hover:bg-ink-600">
+                  <Button type="submit" size="sm" variant="ghost" className="text-ink hover:bg-hover">
                     Quitar
                   </Button>
                 </form>
@@ -72,12 +72,12 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
       <div className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold">2. Tu voz en off</h3>
         {voice && (
-          <div className="flex flex-col gap-2 rounded-xl bg-ink-700 p-3">
+          <div className="flex flex-col gap-2 rounded-lg bg-active p-3">
             <p className="text-sm font-semibold">Tu voz · {voice.seconds} s</p>
             <audio src={`/api/grabaciones/voz/${pieceId}?t=${voice.createdAt.getTime()}`} controls preload="metadata" className="w-full" />
             <form action={removeVoiceoverAction}>
               <input type="hidden" name="pieza" value={pieceId} />
-              <button type="submit" className="tap rounded-full px-3 text-xs font-semibold text-ink-300 underline underline-offset-4">
+              <button type="submit" className="tap rounded-md px-3 text-xs font-semibold text-muted underline underline-offset-4">
                 Borrar mi voz
               </button>
             </form>
@@ -88,7 +88,7 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
 
       <div className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold">3. Que la IA lo arme</h3>
-        {clips.length > 0 && voice ? <RequestEditButton pieceId={pieceId} modo="voz_en_off" label={again ? "Armar de nuevo la edición" : "Armar mi edición"} /> : <p className="text-xs text-ink-300">Sube al menos una toma y graba tu voz para continuar.</p>}
+        {clips.length > 0 && voice ? <RequestEditButton pieceId={pieceId} modo="voz_en_off" label={again ? "Armar de nuevo la edición" : "Armar mi edición"} /> : <p className="text-xs text-muted">Sube al menos una toma y graba tu voz para continuar.</p>}
       </div>
     </section>
   );

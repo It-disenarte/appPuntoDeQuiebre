@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useActionState, useState } from "react";
 import { Button, Chip, cn, FormError } from "@/components/ui";
 import { generateTextsAction, reviewTextsAction, type PlanActionState } from "@/lib/plan/actions";
@@ -41,9 +41,9 @@ function CopyButton({ text, onCopied }: { text: string; onCopied: () => void }) 
           /* el navegador no permitió copiar */
         }
       }}
-      className="tap inline-flex items-center gap-1.5 rounded-full border border-line-input bg-card px-3 text-sm font-semibold hover:bg-track/60"
+      className="tap inline-flex items-center gap-1.5 rounded-md border border-line-input bg-card px-3 text-sm font-semibold hover:bg-track/60"
     >
-      {done ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+      {done ? <Icon name="check" className="size-4" aria-hidden /> : <Icon name="copy" className="size-4" aria-hidden />}
       {done ? "Copiado" : "Copiar"}
     </button>
   );
@@ -57,7 +57,7 @@ function Review({ id, net, vote }: { id: string; net: Net; vote?: "si" | "editad
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="network" value={net} />
       <input type="hidden" name="voto" value={voto} />
-      <button type="submit" disabled={pending} className={cn("tap rounded-full border px-3 text-sm font-semibold", vote === voto ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-track/60")}>
+      <button type="submit" disabled={pending} className={cn("tap rounded-md border px-3 text-sm font-semibold", vote === voto ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-track/60")}>
         {label}
       </button>
     </form>
@@ -106,7 +106,7 @@ function NetworkCard({ id, net, block, view }: { id: string; net: Net; block: Bl
           <input type="hidden" name="id" value={id} />
           <input type="hidden" name="network" value={net} />
           <input type="hidden" name="voto" value="editado" />
-          <textarea name="edited" defaultValue={shown} maxLength={4000} className="min-h-40 rounded-xl border border-line-input bg-card px-3 py-2 text-sm outline-none focus:border-accent focus:ring-4 focus:ring-accent/15" />
+          <textarea name="edited" defaultValue={shown} maxLength={4000} className="min-h-40 rounded-md border border-line-input bg-card px-3 py-2 text-sm outline-none focus:border-muted focus:ring-1 focus:ring-muted" />
           <div className="flex gap-2">
             <Button type="submit" size="sm" disabled={pending}>
               Guardar
@@ -123,7 +123,7 @@ function NetworkCard({ id, net, block, view }: { id: string; net: Net; block: Bl
       {block.extra && <p className="text-xs text-muted">{block.extra}</p>}
       <div className="flex flex-wrap items-center gap-2">
         {!editing && (
-          <button type="button" onClick={() => setEditing(true)} className="tap rounded-full border border-line-input bg-card px-3 text-sm font-semibold hover:bg-track/60">
+          <button type="button" onClick={() => setEditing(true)} className="tap rounded-md border border-line-input bg-card px-3 text-sm font-semibold hover:bg-track/60">
             ✏️ Editar
           </button>
         )}
@@ -158,7 +158,7 @@ export function TextsPanel({ id, view }: { id: string; view: TextsView }) {
                 <form onSubmit={send}>
                   <input type="hidden" name="id" value={id} />
                   <input type="hidden" name="gancho" value={i} />
-                  <button type="submit" disabled={pending} className={cn("tap w-full rounded-xl border px-3 py-2 text-left text-sm", i === view.elegido ? "border-accent bg-nav-active-bg font-semibold" : "border-line-input bg-card hover:bg-hover")}>
+                  <button type="submit" disabled={pending} className={cn("tap w-full rounded-lg border px-3 py-2 text-left text-sm", i === view.elegido ? "border-accent bg-nav-active-bg font-semibold" : "border-line-input bg-card hover:bg-hover")}>
                     {g}
                   </button>
                 </form>

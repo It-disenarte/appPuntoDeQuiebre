@@ -22,7 +22,7 @@ export function SellForm({ initialMode, initialText }: { initialMode: string; in
               <label
                 key={o.value}
                 className={cn(
-                  "tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none",
+                  "tap inline-flex cursor-pointer items-center rounded-md border px-4 text-sm font-semibold select-none",
                   mode === o.value ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover",
                 )}
               >
