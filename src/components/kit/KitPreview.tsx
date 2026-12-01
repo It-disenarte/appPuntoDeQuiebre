@@ -25,54 +25,156 @@ export const DEFAULT_TITLE: TitleLook = { mayusculas: false, caja: "ninguna", al
 /* ───────────── Elementos gráficos (biblioteca fija) ───────────── */
 
 export function ElementGlyph({ id, color, size = 40 }: { id: ElementId; color: string; size?: number }) {
-  const common = { width: size, height: size, viewBox: "0 0 40 40", fill: "none", stroke: color, strokeWidth: 3, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  const line = { width: size, height: size, viewBox: "0 0 40 40", fill: "none", stroke: color, strokeWidth: 3, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  const solid = { ...line, fill: color, stroke: "none" };
   switch (id) {
+    /* ── Tanda 1 ── */
+    case "rayos":
+      return (
+        <svg {...line}>
+          <path d="M20 4v7M20 29v7M4 20h7M29 20h7M9 9l5 5M26 26l5 5M31 9l-5 5M14 26l-5 5" />
+        </svg>
+      );
+    case "corazon":
+      return (
+        <svg {...line}>
+          <path d="M20 34S5 25 5 14.500A8.500 8.500 0 0 1 20 10a8.500 8.500 0 0 1 15 4.500C35 25 20 34 20 34z" />
+        </svg>
+      );
+    case "rayo":
+      return (
+        <svg {...solid}>
+          <path d="M23 3 9 23h10l-2 14 14-20H21z" />
+        </svg>
+      );
+    case "puntos":
+      return (
+        <svg {...solid}>
+          {[8, 20, 32].flatMap((x) => [8, 20, 32].map((y) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2.600" />))}
+        </svg>
+      );
+    case "corchetes":
+      return (
+        <svg {...line}>
+          <path d="M13 7H7v26h6M27 7h6v26h-6" />
+        </svg>
+      );
+    case "zigzag":
+      return (
+        <svg {...line}>
+          <path d="M4 26l6-12 6 12 6-12 6 12 6-12" />
+        </svg>
+      );
+    case "espiral":
+      return (
+        <svg {...line}>
+          <path d="M20 20a3 3 0 0 1 6 0 6 6 0 0 1-12 0 9 9 0 0 1 18 0 12 12 0 0 1-24 0" />
+        </svg>
+      );
+    case "asterisco":
+      return (
+        <svg {...line}>
+          <path d="M20 5v30M7 12.500l26 15M7 27.500l26-15" />
+        </svg>
+      );
+    /* ── Tanda 2 ── */
+    case "comillas":
+      return (
+        <svg {...solid}>
+          <path d="M6 22c0-7 3-11 9-13l1.500 3c-3.500 1.500-4.500 3.500-4.500 6h4v10H6zM22 22c0-7 3-11 9-13l1.500 3c-3.500 1.500-4.500 3.500-4.500 6h4v10H22z" />
+        </svg>
+      );
+    case "check":
+      return (
+        <svg {...line}>
+          <circle cx="20" cy="20" r="15" />
+          <path d="M12 20.500l5.500 5.500L28 14" />
+        </svg>
+      );
+    case "luna":
+      return (
+        <svg {...solid}>
+          <path d="M27 5A15 15 0 1 0 35 27 12 12 0 0 1 27 5z" />
+        </svg>
+      );
+    case "flecha_curva":
+      return (
+        <svg {...line}>
+          <path d="M6 29c2-14 14-20 26-16M24 7l9 6-6 8" />
+        </svg>
+      );
+    case "rombo":
+      return (
+        <svg {...solid}>
+          <path d="M20 3l15 17-15 17L5 20z" />
+        </svg>
+      );
+    case "burbuja":
+      return (
+        <svg {...line}>
+          <path d="M6 7h28a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H18l-8 7v-7H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" />
+        </svg>
+      );
+    case "corona":
+      return (
+        <svg {...line}>
+          <path d="M5 29 8 12l8 8 4-11 4 11 8-8 3 17zM5 34h30" />
+        </svg>
+      );
+    case "visor":
+      return (
+        <svg {...line}>
+          <path d="M5 13V7h6M29 7h6v6M35 27v6h-6M11 33H5v-6" />
+          <circle cx="20" cy="20" r="3" />
+        </svg>
+      );
+    /* ── Los de antes (solo para kits ya guardados) ── */
     case "onda":
       return (
-        <svg {...common}>
+        <svg {...line}>
           <path d="M3 20c4-8 7-8 11 0s7 8 11 0 7-8 11 0" />
         </svg>
       );
     case "destello":
       return (
-        <svg {...common} fill={color} stroke="none">
-          <path d="M20 2c1.5 9 4 12 18 18-14 6-16.500 9-18 18-1.500-9-4-12-18-18 14-6 16.500-9 18-18z" />
+        <svg {...solid}>
+          <path d="M20 2c1.500 9 4 12 18 18-14 6-16.500 9-18 18-1.500-9-4-12-18-18 14-6 16.500-9 18-18z" />
         </svg>
       );
     case "linea":
       return (
-        <svg {...common}>
+        <svg {...line}>
           <path d="M4 20h32" />
         </svg>
       );
     case "circulo":
       return (
-        <svg {...common}>
+        <svg {...line}>
           <circle cx="20" cy="20" r="15" />
         </svg>
       );
     case "etiqueta_serie":
       return (
-        <svg {...common}>
+        <svg {...line}>
           <rect x="3" y="11" width="34" height="18" rx="9" />
           <path d="M15 20h10" />
         </svg>
       );
     case "flecha":
       return (
-        <svg {...common}>
+        <svg {...line}>
           <path d="M5 20h28M24 10l10 10-10 10" />
         </svg>
       );
     case "subrayado":
       return (
-        <svg {...common}>
+        <svg {...line}>
           <path d="M3 24c5-6 8-6 12 0s8 6 12 0 6-4 10-2" />
         </svg>
       );
     default:
       return (
-        <svg {...common} fill={color} stroke="none">
+        <svg {...solid}>
           <path d="m20 3 5 11 12 1.500-9 8 2.500 12L20 30l-10.500 5.500L12 23.500l-9-8L15 14z" />
         </svg>
       );

@@ -99,7 +99,14 @@ export async function chooseManualAction(_prev: KitActionState, fd: FormData): P
 
 export async function chooseElementsAction(_prev: KitActionState, fd: FormData): Promise<KitActionState> {
   const { user } = await requireCreatorAccess();
-  const r = await chooseElements(user.id, fd.getAll("elemento").filter((v): v is string => typeof v === "string"));
+  const picks = fd
+    .getAll("elemento")
+    .filter((v): v is string => typeof v === "string")
+    .map((id) => {
+      const c = fd.get(`color_${id}`);
+      return { id, color: typeof c === "string" && c ? c : null };
+    });
+  const r = await chooseElements(user.id, picks);
   if (!r.ok) return { error: r.error };
   return goNext(user.id, user.name);
 }

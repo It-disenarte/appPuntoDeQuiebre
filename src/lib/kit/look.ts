@@ -1,7 +1,8 @@
 // Arma el "aspecto" (colores, letras, estilo de título y elementos) que usan las vistas previas.
 import type { Look, TitleLook } from "@/components/kit/KitPreview";
 import { DEFAULT_TITLE } from "@/components/kit/KitPreview";
-import type { FinalKit, FontOption, PaletteOption, TitleOption } from "./schemas";
+import { elementColor } from "./element-colors";
+import type { ElementPick, FinalKit, FontOption, PaletteOption, TitleOption } from "./schemas";
 
 export const BASE_LOOK: Look = {
   colores: { principal: "#191BDF", acento: "#FE6807", fondo: "#FFFFFF", texto: "#09080D" },
@@ -14,14 +15,14 @@ export const BASE_LOOK: Look = {
 export const titleLookOf = (o: Pick<TitleOption, "mayusculas" | "caja" | "alineacion" | "resaltado" | "diseno">): TitleLook => ({ mayusculas: o.mayusculas, caja: o.caja, alineacion: o.alineacion, resaltado: o.resaltado, diseno: o.diseno });
 
 /** Aspecto con lo elegido hasta ahora (para mostrar las rondas con lo que ya decidió el creador). */
-export function lookFromChoices(c: { palette?: PaletteOption; fonts?: FontOption; title?: TitleOption; elementos?: string[] }): Look {
+export function lookFromChoices(c: { palette?: PaletteOption; fonts?: FontOption; title?: TitleOption; elementos?: ElementPick[] }): Look {
   const colores = c.palette?.colores ?? BASE_LOOK.colores;
   return {
     colores,
     titulos: c.fonts?.titulos ?? BASE_LOOK.titulos,
     texto: c.fonts?.texto ?? BASE_LOOK.texto,
     title: c.title ? titleLookOf(c.title) : DEFAULT_TITLE,
-    elementos: (c.elementos ?? []).map((id) => ({ id: id as Look["elementos"][number]["id"], color: colores.acento })),
+    elementos: (c.elementos ?? []).map((e) => ({ id: e.id, color: elementColor(e.color, colores) })),
   };
 }
 

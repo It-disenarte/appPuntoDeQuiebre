@@ -8,6 +8,8 @@ import { db } from "@/lib/db";
 import { kitPhotos, kitVisual } from "@/lib/db/schema";
 import { runKitFinal, runKitRound } from "@/lib/skills";
 import { deleteObject, getObject, putObjectStream, storageConfigured } from "@/lib/storage";
+import { HEX, normHex } from "./contrast";
+import { elementColor } from "./element-colors";
 import { manualPalettes, manualTitleStyles, mockKitFinal, mockKitRound, type KitInput } from "./mock";
 import { colorPrefsSchema, followsColors, palettesFromColors, type ColorPrefs } from "./preferences";
 import { designTanda, nextDesign, type DesignId } from "./designs";
@@ -18,6 +20,7 @@ import {
   keepAllowedFonts,
   keepReadablePalettes,
   MAX_ELEMENTS,
+  OFFERED_IDS,
   MAX_PIECE_ADJUSTMENTS,
   PIECE_IDS,
   type ElementId,
@@ -44,7 +47,8 @@ const stateSchema = z.object({
   r2: roundSchema.optional(),
   r3: roundSchema.optional(),
   r4: roundSchema.optional(),
-  elementos: z.array(z.enum(ELEMENT_IDS)).optional(),
+  // Antes se guardaba solo el id; ahora también el color elegido.
+  elementos: z.array(z.preprocess((v) => (typeof v === "string" ? { id: v, color: null } : v), z.object({ id: z.enum(ELEMENT_IDS), color: z.string().regex(HEX).transform(normHex).nullable().default(null) }))).optional(),
   final: z.unknown().optional(),
   votes: z.record(z.string(), voteSchema).optional(),
 });
@@ -115,7 +119,7 @@ async function buildInput(userId: string, name: string, k: KitData, round: numbe
   for (const n of [1, 2, 3, 4] as const) {
     for (const opt of k.state[rkey(n)]?.chosen ?? []) previas.push({ ronda: n, eligio: String((opt as { id?: string }).id ?? ""), opcion: opt });
   }
-  for (const id of k.state.elementos ?? []) previas.push({ ronda: 5, eligio: id, opcion: { id } });
+  for (const e of k.state.elementos ?? []) previas.push({ ronda: 5, eligio: e.id, opcion: { id: e.id, color: e.color } });
   return {
     modo,
     numero_ronda: round,
@@ -271,14 +275,21 @@ export async function chooseManual(userId: string, n: 1 | 2 | 3 | 4, pick: { pre
   return ok ? { ok: true } : { ok: false, error: CONFLICT };
 }
 
+/** Los elementos del kit final son los que eligió la persona, con su color (la IA no los cambia). */
+function withElements(kit: FinalKit, picks: KitState["elementos"]): FinalKit {
+  return { ...kit, elementos: (picks ?? []).map((p) => ({ id: p.id, color: elementColor(p.color, kit.colores) })) };
+}
+
 export const MANUAL_FONT_LISTS = { titulos: ALL_FONTS, texto: [...TEXT_FONTS] as string[] };
 
 /* ───────────── Ronda 5 · elementos (biblioteca fija, sin IA) ───────────── */
 
-export async function chooseElements(userId: string, ids: string[]): Promise<{ ok: true } | { ok: false; error: string }> {
-  const valid = [...new Set(ids)].filter((i): i is ElementId => (ELEMENT_IDS as string[]).includes(i));
-  if (valid.length !== new Set(ids).size) return { ok: false, error: "Elemento no válido." };
-  if (valid.length > MAX_ELEMENTS) return { ok: false, error: `Elige máximo ${MAX_ELEMENTS}.` };
+export async function chooseElements(userId: string, picks: { id: string; color: string | null }[]): Promise<{ ok: true } | { ok: false; error: string }> {
+  const ids = picks.map((p) => p.id);
+  if (new Set(ids).size !== ids.length || ids.some((i) => !OFFERED_IDS.includes(i))) return { ok: false, error: "Elemento no válido." };
+  if (picks.length > MAX_ELEMENTS) return { ok: false, error: `Elige máximo ${MAX_ELEMENTS}.` };
+  if (picks.some((p) => p.color !== null && !HEX.test(p.color))) return { ok: false, error: "Color no válido." };
+  const valid = picks.map((p) => ({ id: p.id as ElementId, color: p.color === null ? null : normHex(p.color) }));
   const k = await getKit(userId);
   const next: KitState = { ...k.state, elementos: valid };
   delete next.final;
@@ -354,7 +365,7 @@ export async function startReveal(userId: string, name: string): Promise<{ ok: t
   if (k.photos.length < MIN_PHOTOS) return { ok: false, error: `Sube al menos ${MIN_PHOTOS} fotos.` };
   const input = await buildInput(userId, name, k, 5, { numero: 0, nota: null, rechazadas: [] }, "final");
   const res = await runKitFinal(userId, input, null);
-  const kit = withDesigns(checked(res.output, () => mockKitFinal(input, null)), (k.state.r4?.chosen ?? []) as TitleOption[]);
+  const kit = withElements(withDesigns(checked(res.output, () => mockKitFinal(input, null)), (k.state.r4?.chosen ?? []) as TitleOption[]), k.state.elementos);
   const votes = Object.fromEntries(PIECE_IDS.map((p) => [p, { voto: "pendiente" as const, motivos: [], nota: "", ajustes: 0, noUsar: false }]));
   const ok = await saveState(userId, k.updatedAt, { ...k.state, final: kit, votes }, k.mock || res.mock, false);
   return ok ? { ok: true } : { ok: false, error: CONFLICT };
@@ -390,7 +401,7 @@ export async function submitVotes(userId: string, name: string, input: VoteInput
   if (toAdjust.length) {
     const inputSkill = await buildInput(userId, name, k, 5, { numero: 0, nota: null, rechazadas: [] }, "final", toAdjust);
     const res = await runKitFinal(userId, inputSkill, k.final);
-    final = swapDesigns(checked(res.output, () => mockKitFinal(inputSkill, k.final)), k.final, toAdjust.map((v) => v.pieza));
+    final = withElements(swapDesigns(checked(res.output, () => mockKitFinal(inputSkill, k.final)), k.final, toAdjust.map((v) => v.pieza)), k.state.elementos);
     mock = mock || res.mock;
   }
   final = { ...final, preferencias_visuales: prefs.length > final.preferencias_visuales.length ? [...final.preferencias_visuales.filter((p) => !prefs.some((q) => q.sobre === p.sobre && !q.le_gusta)), ...prefs.filter((p) => !p.le_gusta)] : final.preferencias_visuales };

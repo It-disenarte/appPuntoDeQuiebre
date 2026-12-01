@@ -42,7 +42,30 @@ export const titleRoundSchema = z.object({ skill_version: str.optional(), ronda:
 
 /* ───────────── Elementos (ronda 5, biblioteca fija) ───────────── */
 
-export const ELEMENTS = [
+// Dos tandas de 8 (la persona ve la segunda si pide otros). Son dibujos propios, sin IA.
+const SET_A = [
+  { id: "rayos", label: "Rayos" },
+  { id: "corazon", label: "Corazón" },
+  { id: "rayo", label: "Rayo" },
+  { id: "puntos", label: "Puntos" },
+  { id: "corchetes", label: "Corchetes" },
+  { id: "zigzag", label: "Zigzag" },
+  { id: "espiral", label: "Espiral" },
+  { id: "asterisco", label: "Asterisco" },
+] as const;
+const SET_B = [
+  { id: "comillas", label: "Comillas" },
+  { id: "check", label: "Palomita" },
+  { id: "luna", label: "Luna" },
+  { id: "flecha_curva", label: "Flecha curva" },
+  { id: "rombo", label: "Rombo" },
+  { id: "burbuja", label: "Burbuja" },
+  { id: "corona", label: "Corona" },
+  { id: "visor", label: "Visor" },
+] as const;
+export const ELEMENT_SETS = [SET_A, SET_B] as const;
+/** Los de antes: ya no se ofrecen, pero se siguen dibujando en los kits que ya los tenían guardados. */
+const LEGACY_ELEMENTS = [
   { id: "onda", label: "Onda" },
   { id: "destello", label: "Destello" },
   { id: "linea", label: "Línea" },
@@ -52,9 +75,13 @@ export const ELEMENTS = [
   { id: "subrayado", label: "Subrayado" },
   { id: "estrella", label: "Estrella" },
 ] as const;
+export const ELEMENTS = [...SET_A, ...SET_B, ...LEGACY_ELEMENTS] as const;
 export type ElementId = (typeof ELEMENTS)[number]["id"];
 export const ELEMENT_IDS = ELEMENTS.map((e) => e.id) as [ElementId, ...ElementId[]];
+export const OFFERED_IDS = [...SET_A, ...SET_B].map((e) => e.id) as string[];
 export const MAX_ELEMENTS = 2;
+/** Un elemento elegido; `color` nulo = el que sugiere su paleta (kits guardados antes de poder elegirlo). */
+export type ElementPick = { id: ElementId; color: string | null };
 
 /* ───────────── Kit final ───────────── */
 

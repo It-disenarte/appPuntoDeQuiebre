@@ -19,7 +19,7 @@ const INTRO: Record<number, string> = {
   2: "Ahora afinamos la que elegiste: cuatro variantes que cambian solo el fondo o el acento.",
   3: "Tu frase escrita con cuatro pares de letras: una para titular y otra para leer.",
   4: "Así se vería tu título sobre un reel, con tus colores. Puedes elegir 1 o 2 estilos.",
-  5: "Detalles simples para tus piezas, pintados con tu acento. Elige hasta 2, o ninguno.",
+  5: "Detalles para tus piezas. Te sugerimos el color según tu paleta, pero puedes elegir el que quieras. Elige hasta 2, o ninguno.",
 };
 
 export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ronda/[n]">) {

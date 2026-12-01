@@ -6,9 +6,13 @@ import { ElementGlyph, ReelCover, Swatches, type Look } from "@/components/kit/K
 import { chooseElementsAction, chooseManualAction, chooseOptionsAction, refreshAction, startRoundAction, type KitActionState } from "@/lib/kit/actions";
 import { submitKeepingState } from "@/lib/form-submit";
 import { fontStack } from "@/lib/kit/fonts";
-import { ELEMENTS, MAX_ELEMENTS, type FontOption, type PaletteOption, type TitleOption } from "@/lib/kit/schemas";
+import { contrastRatio } from "@/lib/kit/contrast";
+import { elementColor, MIN_ELEMENT_CONTRAST, suggestedColors } from "@/lib/kit/element-colors";
+import { ELEMENT_SETS, ELEMENTS, MAX_ELEMENTS, OFFERED_IDS, type ElementId, type ElementPick, type FontOption, type PaletteOption, type TitleOption } from "@/lib/kit/schemas";
 import { titleLookOf } from "@/lib/kit/look";
 import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { Icon } from "@/components/ui/Icon";
+import { CustomColor } from "../../colores/CustomColor";
 
 type Opt = PaletteOption | FontOption | TitleOption;
 type ManualData = { presets: { id: string; nombre: string }[]; styles: { id: string; nombre: string }[]; titleFonts: string[]; textFonts: string[] };
@@ -189,36 +193,98 @@ export function RoundForm({ n, tandas, look, hook, refreshes, maxRefresh, manual
   );
 }
 
-/** Ronda 5: elementos simples de una biblioteca fija, pintados con tu acento (sin IA). */
-export function ElementsForm({ look, initial }: { look: Look; initial: string[] }) {
+/**
+ * Ronda 5: dos tandas de 8 elementos (dibujos propios, sin IA). Cada elegido lleva el color que sugiere su paleta,
+ * o el que la persona prefiera (tablero, código, cuentagotas).
+ */
+export function ElementsForm({ look, initial }: { look: Look; initial: ElementPick[] }) {
   const [state, action, pending] = useActionState<KitActionState, FormData>(chooseElementsAction, undefined);
-  const [picked, setPicked] = useState<string[]>(initial);
-  const toggle = (id: string) => setPicked((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length < MAX_ELEMENTS ? [...cur, id] : cur));
-  const accent = look.colores.acento;
+  const fondo = look.colores.fondo;
+  const suggested = suggestedColors(look.colores);
+  const [tanda, setTanda] = useState(0);
+  const [picked, setPicked] = useState<{ id: ElementId; color: string }[]>(() => initial.filter((e) => OFFERED_IDS.includes(e.id)).map((e) => ({ id: e.id, color: elementColor(e.color, look.colores) })));
+  const [picking, setPicking] = useState<string | null>(null);
+  const labelOf = (id: string) => ELEMENTS.find((e) => e.id === id)?.label ?? id;
+  const find = (id: string) => picked.find((p) => p.id === id);
+  const toggle = (id: ElementId) =>
+    setPicked((cur) => (cur.some((p) => p.id === id) ? cur.filter((p) => p.id !== id) : cur.length < MAX_ELEMENTS ? [...cur, { id, color: suggested[0]!.hex }] : cur));
+  const paint = (id: string, color: string) => setPicked((cur) => cur.map((p) => (p.id === id ? { ...p, color } : p)));
+  const set = ELEMENT_SETS[tanda]!;
+
   return (
     <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-4">
       <FormError message={state?.error} />
+
+      <div className="flex items-center justify-between gap-3">
+        <p className="rotulo text-muted">Tanda {tanda + 1} de {ELEMENT_SETS.length}</p>
+        <Button type="button" variant="outline" size="sm" onClick={() => setTanda((tanda + 1) % ELEMENT_SETS.length)}>
+          <Icon name="refresh" size={16} /> {tanda === 0 ? "Ver otros 8" : "Volver a los primeros 8"}
+        </Button>
+      </div>
+
       <div className="grid grid-cols-4 gap-3">
-        {ELEMENTS.map((e) => {
-          const on = picked.includes(e.id);
+        {set.map((e) => {
+          const mine = find(e.id);
           return (
-            <label key={e.id} className={cn(card, "items-center", !on && picked.length >= MAX_ELEMENTS && "opacity-50")}>
-              <input type="checkbox" name="elemento" value={e.id} checked={on} onChange={() => toggle(e.id)} className="sr-only" />
-              <span className="grid size-14 place-items-center rounded-lg" style={{ background: look.colores.fondo }}>
-                <ElementGlyph id={e.id} color={accent} size={36} />
+            <label key={e.id} className={cn(card, "items-center", !mine && picked.length >= MAX_ELEMENTS && "opacity-50")}>
+              <input type="checkbox" checked={Boolean(mine)} onChange={() => toggle(e.id)} className="sr-only" />
+              <span className="grid size-14 place-items-center rounded-lg border border-line" style={{ background: fondo }}>
+                <ElementGlyph id={e.id} color={mine?.color ?? suggested[0]!.hex} size={36} />
               </span>
               <span className="text-center text-xs font-semibold">{e.label}</span>
             </label>
           );
         })}
       </div>
+
       <p className="text-xs text-muted">
         {picked.length} de {MAX_ELEMENTS} elegidos. Son opcionales.
       </p>
+
+      {picked.map((p) => {
+        const inPalette = suggested.some((c) => c.hex === p.color);
+        const faint = contrastRatio(p.color, fondo) < MIN_ELEMENT_CONTRAST;
+        return (
+          <fieldset key={p.id} className="flex flex-col gap-3 rounded-lg border border-line bg-hover p-4">
+            <input type="hidden" name="elemento" value={p.id} />
+            <input type="hidden" name={`color_${p.id}`} value={p.color} />
+            <legend className="sr-only">Color de {labelOf(p.id)}</legend>
+            <div className="flex items-center gap-3">
+              <span className="grid size-14 shrink-0 place-items-center rounded-lg border border-line" style={{ background: fondo }}>
+                <ElementGlyph id={p.id} color={p.color} size={36} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold">Color de «{labelOf(p.id)}»</p>
+                <p className="text-xs text-muted">Te sugerimos los de tu paleta. También puedes elegir otro.</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label={`Colores sugeridos para ${labelOf(p.id)}`}>
+              {suggested.map((c, i) => (
+                <button key={c.hex} type="button" aria-pressed={p.color === c.hex} onClick={() => (paint(p.id, c.hex), setPicking(null))} className="opcion tap gap-2">
+                  <span aria-hidden className="size-5 rounded-full border border-line-input" style={{ background: c.hex }} />
+                  {c.label}
+                  {i === 0 && <span className="text-xs font-medium opacity-80">· recomendado</span>}
+                </button>
+              ))}
+              {!inPalette && (
+                <button type="button" aria-pressed="true" className="opcion tap gap-2">
+                  <span aria-hidden className="size-5 rounded-full border border-line-input" style={{ background: p.color }} />
+                  Tu color
+                </button>
+              )}
+              <button type="button" aria-expanded={picking === p.id} onClick={() => setPicking(picking === p.id ? null : p.id)} className="opcion tap gap-2">
+                <Icon name="pipette" size={16} /> Otro color
+              </button>
+            </div>
+            {faint && <p className="text-xs font-semibold text-stage-conv-fg">Este color casi no se ve sobre tu fondo. Mejor elige uno más fuerte.</p>}
+            {picking === p.id && <CustomColor full={false} onAdd={(hex) => (paint(p.id, hex), setPicking(null))} />}
+          </fieldset>
+        );
+      })}
+
       <Button type="submit" size="lg" disabled={pending} className="self-start">
         {pending ? "Guardando…" : picked.length ? "Continuar" : "Continuar sin elementos"}
       </Button>
     </form>
   );
 }
-

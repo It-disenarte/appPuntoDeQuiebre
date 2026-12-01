@@ -3,6 +3,7 @@
 import { inkOn, mix } from "./contrast";
 import { FONT_PAIRS } from "./fonts";
 import type { FinalKit, FontOption, PaletteOption, PieceId, TitleOption } from "./schemas";
+import { elementColor } from "./element-colors";
 import { ELEMENT_IDS } from "./schemas";
 import { designOption, DESIGNS, designTanda } from "./designs";
 import { palettesFromColors, paletteVariants, type ColorPrefs } from "./preferences";
@@ -111,7 +112,7 @@ export function mockKitFinal(i: KitInput, previous: FinalKit | null): FinalKit {
   const pal = (pick(2) ?? pick(1)) as PaletteOption | undefined;
   const fonts = pick(3) as FontOption | undefined;
   const titles = i.elecciones_previas.filter((e) => e.ronda === 4).map((e) => e.opcion as TitleOption);
-  const els = i.elecciones_previas.filter((e) => e.ronda === 5).map((e) => e.opcion as { id: string });
+  const els = i.elecciones_previas.filter((e) => e.ronda === 5).map((e) => e.opcion as { id: string; color?: string | null });
   const c = pal?.colores ?? { principal: PRESETS[0]!.principal, acento: PRESETS[0]!.acento, fondo: PRESETS[0]!.fondo, texto: PRESETS[0]!.texto };
 
   const kit: FinalKit =
@@ -131,7 +132,7 @@ export function mockKitFinal(i: KitInput, previous: FinalKit | null): FinalKit {
         color_detalle: c.acento,
       })),
       subtitulos: { color_texto: "#FFFFFF", color_resaltado: c.acento, posicion: "inferior", palabras_por_linea: 3 },
-      elementos: els.filter((e) => (ELEMENT_IDS as string[]).includes(e.id)).slice(0, 2).map((e) => ({ id: e.id as (typeof ELEMENT_IDS)[number], color: c.acento })),
+      elementos: els.filter((e) => (ELEMENT_IDS as string[]).includes(e.id)).slice(0, 2).map((e) => ({ id: e.id as (typeof ELEMENT_IDS)[number], color: elementColor(e.color, c) })),
       carrusel: { estilos_portada: ["foto_con_bloque", "solida"], fondo_portada: c.fondo, color_titulo_portada: c.texto, color_bloque_foto: c.fondo, fondo_interiores: c.fondo },
       preferencias_visuales: [],
       mensaje_al_creador: "Tu kit ya se parece a ti. A partir de hoy todo lo que hagas en la app va a verse así de consistente.",
