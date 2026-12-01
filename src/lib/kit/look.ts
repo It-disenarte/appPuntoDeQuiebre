@@ -22,7 +22,7 @@ export function lookFromChoices(c: { palette?: PaletteOption; fonts?: FontOption
     titulos: c.fonts?.titulos ?? BASE_LOOK.titulos,
     texto: c.fonts?.texto ?? BASE_LOOK.texto,
     title: c.title ? titleLookOf(c.title) : DEFAULT_TITLE,
-    elementos: (c.elementos ?? []).map((e) => ({ id: e.id, color: elementColor(e.color, colores) })),
+    elementos: (c.elementos ?? []).map((e) => ({ id: e.id, color: elementColor(e.color, colores), forma: e.forma })),
   };
 }
 
@@ -34,6 +34,6 @@ export function lookFromFinal(kit: FinalKit, uso: "ganchos" | "reflexiones" = "g
     titulos: kit.tipografias.titulos.familia,
     texto: kit.tipografias.texto.familia,
     title: titleLookOf(t),
-    elementos: kit.elementos.map((e) => ({ id: e.id, color: e.color })),
+    elementos: kit.elementos.map((e) => ({ id: e.id, color: e.color, forma: e.forma })),
   };
 }

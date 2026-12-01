@@ -9,7 +9,7 @@
 
 Que el creador elija, jugando, lo **mínimo** que la app necesita para que sus reels (Remotion) y carruseles se vean consistentes: 4 colores, 2 tipografías, estilo de títulos y estilo de subtítulos.
 
-**No entrega:** logo, monograma, elementos gráficos diseñados a la medida, usos incorrectos ni área de seguridad. Eso es un servicio aparte. Sí incluye hasta 2 elementos simples de una biblioteca fija.
+**No entrega:** logo, monograma, elementos gráficos diseñados a la medida, usos incorrectos ni área de seguridad. Eso es un servicio aparte. Sí incluye hasta 2 elementos gráficos simples, dibujados para su marca (ronda 5).
 
 ## 2. Cómo funciona (4 rondas + final)
 
@@ -19,7 +19,7 @@ Que el creador elija, jugando, lo **mínimo** que la app necesita para que sus r
 | 2 | 4 variantes de la ganadora (cambia el acento o el fondo) | 1 de 4 |
 | 3 | Su gancho escrito con 4 pares de tipografías | 1 de 4 |
 | 4 | El mismo título con 4 estilos sobre video | 1 o 2 de 4 |
-| 5 | Biblioteca de elementos simples pintados con su acento | Hasta 2 |
+| 5 | 8 elementos gráficos dibujados para su marca (y otros 8 si los pide) | Hasta 2, con el color que elija |
 | Final | Reels y portadas de carrusel con sus propias fotos | 👍 o 👎 por pieza |
 
 La skill se llama una vez por ronda (`modo: "ronda"`) y una vez al final (`modo: "final"`).
@@ -41,6 +41,7 @@ La skill se llama una vez por ronda (`modo: "ronda"`) y una vez al final (`modo:
     { "id": "t1", "respuesta": "si | no | ajustar", "nota": "string | null" }
   ],
   "tono_elegido": ["string"],
+  "marca": { "frase_de_marca": "string", "nicho": "string", "tono": ["string"], "palabras_si": ["string"], "pilares": ["string"], "publico": "string" },
   "colores_preferidos": { "origen": "manual | favoritos", "colores": ["#RRGGBB"], "tonos": ["vivos | pastel | calidos | frios | oscuros | neutros | tierra | empolvados | elegantes | intensos | neon | retro | metalicos | blanco_negro"], "nota": "string" },
   "gancho_muestra": "string (una frase suya, sacada de la auditoría o de la voz)",
   "elecciones_previas": [
@@ -100,6 +101,24 @@ Cuatro opciones (A a D).
 ```
 Cuatro opciones (A a D).
 
+### Modo ronda (ronda 5: elementos gráficos)
+```json
+{
+  "skill_version": "kit-visual-v1",
+  "ronda": 5,
+  "opciones": [
+    {
+      "id": "A",
+      "nombre": "string (1 o 2 palabras)",
+      "porque": "string (máx. 12 palabras: qué de su marca representa)",
+      "relleno": false,
+      "trazos": ["M6 30 L20 8 L34 30"]
+    }
+  ]
+}
+```
+Ocho opciones (A a H). Cada `trazos` es una lista de 1 a 4 trazos SVG (el atributo `d`) en una cuadrícula de 40 × 40. La app los valida con código y los pinta con el color que elija el creador.
+
 ### Modo final (el kit)
 ```json
 {
@@ -123,7 +142,7 @@ Cuatro opciones (A a D).
   ],
   "subtitulos": { "color_texto": "#RRGGBB", "color_resaltado": "#RRGGBB", "posicion": "centro | inferior", "palabras_por_linea": 3 },
   "elementos": [
-    { "id": "onda | destello | linea | circulo | etiqueta_serie | flecha | subrayado | estrella", "color": "#RRGGBB" }
+    { "id": "string (el del elemento elegido en la ronda 5)", "color": "#RRGGBB" }
   ],
   "carrusel": {
     "estilos_portada": ["solida | foto_con_bloque | foto_completa"],
@@ -152,19 +171,22 @@ Cuatro opciones (A a D).
 9. El kit es **estable**: no se vuelve a proponer cambiarlo salvo que el creador lo pida.
 10. **Refresh:** las opciones nuevas no repiten ninguna rechazada y siguen la nota. Si la nota es vaga ("no sé, no me gusta"), cambia la dirección completa (otra temperatura, otro contraste o un estilo tipográfico distinto). Nunca regreses `refresh` con más de 2; eso lo controla la app. El refresh **no borra** las opciones anteriores: la app muestra "Ver opciones anteriores" y el creador puede elegir de cualquier tanda.
 11. **Elección doble:** solo en la ronda 4 el creador puede elegir hasta 2 estilos de título. Si elige 2, asigna a cada uno un `uso` distinto según sus voces o categorías (por ejemplo, uno para ganchos y valor, otro para reflexiones y portadas). Paletas y tipografías siempre son de una sola elección.
-12. **Elementos:** máximo 2 de la biblioteca, siempre en el color de acento (o principal si el acento no contrasta). `etiqueta_serie` no cuenta en el límite; se usa sola cuando la pieza es parte de una serie.
+12. **Elementos:** máximo 2, los que eligió en la ronda 5, cada uno en el color que eligió. En el modo final la app conserva esa elección tal cual: no cambies los elementos ni sus colores.
 13. **Carrusel con foto:** la portada `foto_con_bloque` pone el título sobre un bloque sólido de color, nunca directo sobre la foto, para que siempre se lea. En la revelación final se usan fotos reales del creador tomadas de la auditoría.
 14. **Fotos para la revelación:** siempre las sube el creador, tenga o no contenido, con esta instrucción: "Sube 3 o 4 fotos que subirías normalmente a tu Instagram, salgas o no en ellas". Así elige con qué se identifica.
 15. **Calificación de la revelación:** cada pieza se califica con 👍 o 👎. Con 👎 la app muestra chips (colores, letra, foto, texto, acomodo, elementos) y nota opcional. La skill ajusta **solo ese tipo de pieza**, nunca rehace el kit completo, y registra la preferencia en `preferencias_visuales` para que la usen carruseles (8), edición (13) y textos (6).
 16. **Hasta 4 aciertos:** la revelación se repite, ajustando solo las piezas con 👎, hasta que las 4 tengan 👍. Máximo 3 ajustes por pieza; si una sigue sin gustar, ese tipo de pieza se marca como "no usar" en `preferencias_visuales` y se reemplaza por otro estilo de portada o de título.
 17. **Sus colores mandan (`colores_preferidos`, puede venir `null`).** Tiene prioridad sobre el tono y sobre lo detectado. Con `origen: "manual"` son los colores oficiales de su marca: las opciones usan esos HEX tal cual como principal y acento, y solo se proponen fondos y textos legibles a partir de ellos. Con `origen: "favoritos"` las dos opciones de la ronda 1 parten de esos colores y tonos (puedes ajustar el valor exacto) y respetan la nota. En la ronda 2 y en los refresh no te salgas de ellos salvo que la nota lo pida.
-18. **La ronda 4 la pone la app:** los estilos de título salen de una biblioteca fija (como los elementos), así que no se te pide `numero_ronda: 4`. En el modo final recibes el estilo elegido en `elecciones_previas`; respeta sus campos. Si dio sus colores, ninguna paleta lleva un tono que no sea de los suyos (valen claros, oscuros y neutros).
+18. **La ronda 4 la pone la app:** los estilos de título salen de una biblioteca fija, así que no se te pide `numero_ronda: 4`. En el modo final recibes el estilo elegido en `elecciones_previas`; respeta sus campos. Si dio sus colores, ninguna paleta lleva un tono que no sea de los suyos (valen claros, oscuros y neutros).
+
+19. **Elementos a la medida de la marca (ronda 5).** Dibuja 8 por tanda, pensados para esta persona: usa `marca` (nicho, pilares, tono, palabras que sí usa, público) y `tono_elegido`. Reparte: al menos 3 abstractos o geométricos y al menos 3 símbolos ligados a su nicho, sus pilares o su personalidad (por ejemplo hojas o semillas para bienestar, engranes para tecnología, un lápiz para quien enseña); el resto, libres. Cada uno es **una sola idea**, simple y reconocible a 24 px: nada de escenas, rostros, personas, texto, logotipos ni marcas registradas. Dibujo: 1 a 4 trazos SVG en cuadrícula de 40 × 40, solo con los comandos M, L, H, V, C, S, Q, T, A y Z, números entre 2 y 38, sin transformaciones ni otros atributos. `relleno: false` = línea redondeada de grosor 3 (puede quedar abierta); `relleno: true` = forma sólida. El color no se te pide: lo elige la persona. Nombre cálido de 1 o 2 palabras y un `porque` ligado a su marca. En una tanda nueva (`refresh`) no repitas ni imites ninguno de `opciones_rechazadas` (los de la tanda anterior) y respeta la nota si la hay. Dibuja con cuidado: cada trazo se prueba con código y se descarta el que no es válido.
 
 ## 6. Notas técnicas para Moy
 
 - Cada ronda se muestra **aplicada** (portada de reel con `gancho_muestra`), no como muestras sueltas de color.
 - Las fuentes se cargan de Google Fonts tanto en la app como en Remotion.
-- Si el creador abandona a medias, se usa la opción A de cada ronda faltante.
+- Si el creador abandona a medias, se usa la opción A de cada ronda faltante (en la ronda 5, ningún elemento).
+- Ronda 5: hay un máximo de 2 tandas de 8. La app descarta los trazos inválidos y, si faltan, completa con su biblioteca; sin IA salen solo los de la biblioteca.
 
 ---
 

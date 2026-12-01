@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { contrastRatio, HEX, MIN_CONTRAST, normHex } from "./contrast";
 import { DESIGN_IDS } from "./designs";
+import { validPath } from "./element-shapes";
 import { textFont, titleFont } from "./fonts";
 
 const hex = z.string().regex(HEX, "Color inválido").transform(normHex);
@@ -80,8 +81,13 @@ export type ElementId = (typeof ELEMENTS)[number]["id"];
 export const ELEMENT_IDS = ELEMENTS.map((e) => e.id) as [ElementId, ...ElementId[]];
 export const OFFERED_IDS = [...SET_A, ...SET_B].map((e) => e.id) as string[];
 export const MAX_ELEMENTS = 2;
-/** Un elemento elegido; `color` nulo = el que sugiere su paleta (kits guardados antes de poder elegirlo). */
-export type ElementPick = { id: ElementId; color: string | null };
+/** Dibujo de un elemento propuesto por la IA: trazos SVG en una cuadrícula de 40 × 40 (se validan con código). */
+export const elementFormaSchema = z.object({ relleno: z.boolean().default(false), trazos: z.array(z.string().refine(validPath, "Trazo no válido")).min(1).max(4) });
+export type ElementForma = z.infer<typeof elementFormaSchema>;
+export const elementOptionSchema = z.object({ id: str, nombre: str.default(""), porque: str.default(""), forma: elementFormaSchema.optional() }).passthrough();
+export const elementRoundSchema = z.object({ skill_version: str.optional(), ronda: z.number().optional(), opciones: z.array(z.unknown()).min(1).max(16) }).passthrough();
+/** Un elemento elegido; `color` nulo = el que sugiere su paleta (kits guardados antes de poder elegirlo). Los de la IA llevan su dibujo. */
+export type ElementPick = { id: string; color: string | null; nombre?: string; forma?: ElementForma };
 
 /* ───────────── Kit final ───────────── */
 
@@ -127,7 +133,7 @@ export const finalKitSchema = z
       .min(1)
       .max(2),
     subtitulos: z.object({ color_texto: hex, color_resaltado: hex, posicion: z.enum(["centro", "inferior"]).default("inferior"), palabras_por_linea: z.number().int().min(1).max(6).default(3) }).passthrough(),
-    elementos: z.array(z.object({ id: z.enum(ELEMENT_IDS), color: hex }).passthrough()).max(3).default([]),
+    elementos: z.array(z.object({ id: str, color: hex, nombre: str.optional(), forma: elementFormaSchema.optional().catch(undefined) }).passthrough()).max(3).default([]),
     carrusel: z
       .object({
         estilos_portada: z.array(z.enum(["solida", "foto_con_bloque", "foto_completa"])).min(1),

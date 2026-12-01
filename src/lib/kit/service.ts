@@ -6,24 +6,24 @@ import { z } from "zod";
 import { getIntake, getManual } from "@/lib/brujula/service";
 import { db } from "@/lib/db";
 import { kitPhotos, kitVisual } from "@/lib/db/schema";
-import { runKitFinal, runKitRound } from "@/lib/skills";
+import { runKitElements, runKitFinal, runKitRound } from "@/lib/skills";
 import { deleteObject, getObject, putObjectStream, storageConfigured } from "@/lib/storage";
 import { HEX, normHex } from "./contrast";
 import { elementColor } from "./element-colors";
+import { MAX_ELEMENT_TANDAS, sanitizeElementOptions, takenIds, validForma, type ElementOption } from "./element-shapes";
 import { manualPalettes, manualTitleStyles, mockKitFinal, mockKitRound, type KitInput } from "./mock";
 import { colorPrefsSchema, followsColors, palettesFromColors, type ColorPrefs } from "./preferences";
 import { designTanda, nextDesign, type DesignId } from "./designs";
 import {
   checkFinalKit,
-  ELEMENT_IDS,
   finalKitSchema,
   keepAllowedFonts,
   keepReadablePalettes,
   MAX_ELEMENTS,
   OFFERED_IDS,
+  elementFormaSchema,
   MAX_PIECE_ADJUSTMENTS,
   PIECE_IDS,
-  type ElementId,
   type FinalKit,
   type FontOption,
   type PaletteOption,
@@ -47,8 +47,10 @@ const stateSchema = z.object({
   r2: roundSchema.optional(),
   r3: roundSchema.optional(),
   r4: roundSchema.optional(),
+  /** Ronda 5: las tandas de elementos (la elección va en `elementos`). */
+  r5: roundSchema.optional(),
   // Antes se guardaba solo el id; ahora también el color elegido.
-  elementos: z.array(z.preprocess((v) => (typeof v === "string" ? { id: v, color: null } : v), z.object({ id: z.enum(ELEMENT_IDS), color: z.string().regex(HEX).transform(normHex).nullable().default(null) }))).optional(),
+  elementos: z.array(z.preprocess((v) => (typeof v === "string" ? { id: v, color: null } : v), z.object({ id: z.string(), color: z.string().regex(HEX).transform(normHex).nullable().default(null), nombre: z.string().optional(), forma: elementFormaSchema.optional().catch(undefined) }))).optional(),
   final: z.unknown().optional(),
   votes: z.record(z.string(), voteSchema).optional(),
 });
@@ -114,12 +116,12 @@ export async function getHook(userId: string): Promise<string> {
 
 
 async function buildInput(userId: string, name: string, k: KitData, round: number, refresh: { numero: number; nota: string | null; rechazadas: unknown[] }, modo: "ronda" | "final", votes: KitInput["calificaciones_revelacion"] = []): Promise<KitInput> {
-  const [intake, hook] = await Promise.all([getIntake(userId), getHook(userId)]);
+  const [intake, hook, manual] = await Promise.all([getIntake(userId), getHook(userId), getManual(userId)]);
   const previas: KitInput["elecciones_previas"] = [];
   for (const n of [1, 2, 3, 4] as const) {
     for (const opt of k.state[rkey(n)]?.chosen ?? []) previas.push({ ronda: n, eligio: String((opt as { id?: string }).id ?? ""), opcion: opt });
   }
-  for (const e of k.state.elementos ?? []) previas.push({ ronda: 5, eligio: e.id, opcion: { id: e.id, color: e.color } });
+  for (const e of k.state.elementos ?? []) previas.push({ ronda: 5, eligio: e.id, opcion: e });
   return {
     modo,
     numero_ronda: round,
@@ -132,6 +134,16 @@ async function buildInput(userId: string, name: string, k: KitData, round: numbe
     elecciones_previas: previas,
     calificaciones_revelacion: votes,
     refresh: { numero: refresh.numero, nota: refresh.nota, opciones_rechazadas: refresh.rechazadas },
+    marca: manual
+      ? {
+          frase_de_marca: manual.content.frase_de_marca,
+          nicho: manual.content.nicho.principal,
+          tono: manual.content.tono.adjetivos,
+          palabras_si: manual.content.palabras_si,
+          pilares: manual.content.pilares.map((p) => p.nombre),
+          publico: manual.content.publico.descripcion,
+        }
+      : null,
     tipografias_disponibles: { titulos_por_estilo: FONT_STYLES, texto: TEXT_FONTS },
   };
 }
@@ -277,7 +289,7 @@ export async function chooseManual(userId: string, n: 1 | 2 | 3 | 4, pick: { pre
 
 /** Los elementos del kit final son los que eligió la persona, con su color (la IA no los cambia). */
 function withElements(kit: FinalKit, picks: KitState["elementos"]): FinalKit {
-  return { ...kit, elementos: (picks ?? []).map((p) => ({ id: p.id, color: elementColor(p.color, kit.colores) })) };
+  return { ...kit, elementos: (picks ?? []).map((p) => ({ id: p.id, color: elementColor(p.color, kit.colores), ...(p.nombre ? { nombre: p.nombre } : {}), ...(p.forma ? { forma: p.forma } : {}) })) };
 }
 
 export const MANUAL_FONT_LISTS = { titulos: ALL_FONTS, texto: [...TEXT_FONTS] as string[] };
@@ -286,15 +298,54 @@ export const MANUAL_FONT_LISTS = { titulos: ALL_FONTS, texto: [...TEXT_FONTS] as
 
 export async function chooseElements(userId: string, picks: { id: string; color: string | null }[]): Promise<{ ok: true } | { ok: false; error: string }> {
   const ids = picks.map((p) => p.id);
-  if (new Set(ids).size !== ids.length || ids.some((i) => !OFFERED_IDS.includes(i))) return { ok: false, error: "Elemento no válido." };
+  if (new Set(ids).size !== ids.length) return { ok: false, error: "Elemento no válido." };
   if (picks.length > MAX_ELEMENTS) return { ok: false, error: `Elige máximo ${MAX_ELEMENTS}.` };
   if (picks.some((p) => p.color !== null && !HEX.test(p.color))) return { ok: false, error: "Color no válido." };
-  const valid = picks.map((p) => ({ id: p.id as ElementId, color: p.color === null ? null : normHex(p.color) }));
   const k = await getKit(userId);
+  // Cada elemento tiene que ser de los que se le mostraron (su dibujo sale de lo guardado, no de lo que mande el navegador).
+  const shown = (k.state.r5?.tandas.flat() ?? []) as ElementOption[];
+  const valid: NonNullable<KitState["elementos"]> = [];
+  for (const p of picks) {
+    const opt = shown.find((o) => o.id === p.id);
+    if (!opt && !OFFERED_IDS.includes(p.id)) return { ok: false, error: "Ese elemento ya no está en tus opciones." };
+    const forma = opt?.forma && validForma(opt.forma) ? opt.forma : undefined;
+    valid.push({ id: p.id, color: p.color === null ? null : normHex(p.color), ...(opt?.nombre ? { nombre: opt.nombre } : {}), ...(forma ? { forma } : {}) });
+  }
   const next: KitState = { ...k.state, elementos: valid };
   delete next.final;
   delete next.votes;
   const ok = await saveState(userId, k.updatedAt, next, k.mock, false);
+  return ok ? { ok: true } : { ok: false, error: CONFLICT };
+}
+
+/** Una tanda de 8 elementos para esta marca (la IA los dibuja; el código los valida y completa con la biblioteca si faltan). */
+async function elementTanda(userId: string, name: string, k: KitData, previous: ElementOption[][], note: string | null): Promise<{ options: ElementOption[]; mock: boolean }> {
+  const input = await buildInput(userId, name, k, 5, { numero: previous.length, nota: note, rechazadas: previous.flat() }, "ronda");
+  const res = await runKitElements(userId, input);
+  const options = sanitizeElementOptions(res.output.options, { taken: takenIds(previous), allowBuiltin: res.mock, tanda: previous.length });
+  return { options, mock: res.mock };
+}
+
+/** Devuelve la ronda de elementos; la genera con la skill la primera vez (nunca al abrir la página). */
+export async function ensureElements(userId: string, name: string): Promise<{ round: Round; error?: string }> {
+  const k = await getKit(userId);
+  const existing = k.state.r5;
+  if (existing && existing.tandas.length > 0) return { round: existing };
+  const t = await elementTanda(userId, name, k, [], null);
+  const round: Round = { tandas: [t.options], chosen: null, refreshes: 0 };
+  const ok = await saveState(userId, k.updatedAt, { ...k.state, r5: round }, k.mock || t.mock);
+  if (!ok) return { round: (await getKit(userId)).state.r5 ?? round, error: CONFLICT };
+  return { round };
+}
+
+/** "Ver otros 8": la segunda y última tanda, distinta a la primera y también a la medida de la marca. */
+export async function refreshElements(userId: string, name: string, note: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const k = await getKit(userId);
+  const round = k.state.r5;
+  if (!round) return { ok: false, error: "Esta ronda todavía no empieza." };
+  if (round.tandas.length >= MAX_ELEMENT_TANDAS) return { ok: false, error: "Ya viste las dos tandas." };
+  const t = await elementTanda(userId, name, k, round.tandas as ElementOption[][], note.slice(0, 300) || null);
+  const ok = await saveState(userId, k.updatedAt, { ...k.state, r5: { ...round, tandas: [...round.tandas, t.options], refreshes: round.refreshes + 1 } }, k.mock || t.mock);
   return ok ? { ok: true } : { ok: false, error: CONFLICT };
 }
 

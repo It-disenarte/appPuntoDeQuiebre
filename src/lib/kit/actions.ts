@@ -10,7 +10,7 @@ import { getClientIp } from "@/lib/request";
 import { PIECE_IDS, VOTE_REASONS, type PieceId } from "./schemas";
 import { colorPrefsSchema, favoritesPrefs } from "./preferences";
 import { stageUrl } from "./stage";
-import { chooseElements, chooseManual, chooseOptions, deletePhoto, ensureRound, fillDefaults, getKit, kitStage, refreshRound, resetKit, saveColorPrefs, startReveal, submitVotes, type VoteInput } from "./service";
+import { chooseElements, chooseManual, chooseOptions, deletePhoto, ensureElements, ensureRound, fillDefaults, refreshElements, getKit, kitStage, refreshRound, resetKit, saveColorPrefs, startReveal, submitVotes, type VoteInput } from "./service";
 
 export type KitActionState = { error?: string } | undefined;
 
@@ -18,14 +18,15 @@ const str = (fd: FormData, k: string) => {
   const v = fd.get(k);
   return typeof v === "string" ? v : "";
 };
-const round = (fd: FormData) => z.coerce.number().int().min(1).max(4).parse(fd.get("ronda")) as 1 | 2 | 3 | 4;
+const round = (fd: FormData) => z.coerce.number().int().min(1).max(5).parse(fd.get("ronda")) as 1 | 2 | 3 | 4 | 5;
 
 /** Va a lo que sigue; si es una ronda con IA todavía sin generar, la genera aquí (nunca al abrir la página). */
 async function goNext(userId: string, name: string): Promise<never> {
   const stage = kitStage(await getKit(userId));
-  if (typeof stage === "number" && stage <= 4) {
+  if (typeof stage === "number" && stage <= 5) {
     try {
-      await ensureRound(userId, name, stage as 1 | 2 | 3 | 4);
+      if (stage === 5) await ensureElements(userId, name);
+      else await ensureRound(userId, name, stage as 1 | 2 | 3 | 4);
     } catch {
       // La página de la ronda ofrece "Empezar" otra vez.
     }
@@ -39,7 +40,7 @@ export async function startRoundAction(_prev: KitActionState, fd: FormData): Pro
   const n = round(fd);
   if (!(await rateLimit(`kit-ia:user:${user.id}`, 40, HOUR))) return { error: "Demasiados intentos seguidos. Intenta en un rato." };
   try {
-    const r = await ensureRound(user.id, user.name, n);
+    const r = n === 5 ? await ensureElements(user.id, user.name) : await ensureRound(user.id, user.name, n);
     if (r.error) return { error: r.error };
   } catch {
     return { error: "No pudimos generar las opciones con la IA. Intenta de nuevo en un momento." };
@@ -69,7 +70,7 @@ export async function saveColorPrefsAction(_prev: KitActionState, fd: FormData):
 
 export async function chooseOptionsAction(_prev: KitActionState, fd: FormData): Promise<KitActionState> {
   const { user } = await requireCreatorAccess();
-  const n = round(fd);
+  const n = round(fd) as 1 | 2 | 3 | 4;
   const r = await chooseOptions(user.id, n, fd.getAll("opcion").filter((v): v is string => typeof v === "string"));
   if (!r.ok) return { error: r.error };
   return goNext(user.id, user.name);
@@ -80,7 +81,7 @@ export async function refreshAction(_prev: KitActionState, fd: FormData): Promis
   const n = round(fd);
   if (!(await rateLimit(`kit-ia:user:${user.id}`, 40, HOUR))) return { error: "Demasiados cambios seguidos. Intenta en un rato." };
   try {
-    const r = await refreshRound(user.id, user.name, n, str(fd, "nota").trim());
+    const r = n === 5 ? await refreshElements(user.id, user.name, str(fd, "nota").trim()) : await refreshRound(user.id, user.name, n, str(fd, "nota").trim());
     if (!r.ok) return { error: r.error };
   } catch {
     return { error: "No pudimos generar nuevas opciones. Intenta de nuevo en un momento." };
@@ -91,7 +92,7 @@ export async function refreshAction(_prev: KitActionState, fd: FormData): Promis
 
 export async function chooseManualAction(_prev: KitActionState, fd: FormData): Promise<KitActionState> {
   const { user } = await requireCreatorAccess();
-  const n = round(fd);
+  const n = round(fd) as 1 | 2 | 3 | 4;
   const r = await chooseManual(user.id, n, { preset: str(fd, "preset"), titulos: str(fd, "titulos"), texto: str(fd, "texto"), style: str(fd, "style") });
   if (!r.ok) return { error: r.error };
   return goNext(user.id, user.name);

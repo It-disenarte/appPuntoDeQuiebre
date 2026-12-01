@@ -199,7 +199,7 @@ export async function assKitOf(userId: string): Promise<{ kit: AssStyleKit; perL
     },
     perLine: final.subtitulos.palabras_por_linea,
     highlight: "",
-    raw: { colores: final.colores, tipografias: final.tipografias, titulos_video: final.titulos_video, subtitulos: final.subtitulos, elementos: final.elementos.map((e) => e.id), preferencias_visuales: final.preferencias_visuales },
+    raw: { colores: final.colores, tipografias: final.tipografias, titulos_video: final.titulos_video, subtitulos: final.subtitulos, elementos: final.elementos.map((e) => e.nombre ?? e.id), preferencias_visuales: final.preferencias_visuales },
   };
 }
 

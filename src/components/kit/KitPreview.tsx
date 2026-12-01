@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { contrastRatio, inkOn } from "@/lib/kit/contrast";
 import type { DesignId } from "@/lib/kit/designs";
 import { fontStack } from "@/lib/kit/fonts";
-import type { Colores, ElementId } from "@/lib/kit/schemas";
+import type { Colores, ElementForma } from "@/lib/kit/schemas";
 
 export type TitleLook = {
   mayusculas: boolean;
@@ -17,16 +17,26 @@ export type Look = {
   titulos: string;
   texto: string;
   title: TitleLook;
-  elementos: { id: ElementId; color: string }[];
+  elementos: { id: string; color: string; forma?: ElementForma }[];
 };
 
 export const DEFAULT_TITLE: TitleLook = { mayusculas: false, caja: "ninguna", alineacion: "centro", resaltado: "marcador" };
 
 /* ───────────── Elementos gráficos (biblioteca fija) ───────────── */
 
-export function ElementGlyph({ id, color, size = 40 }: { id: ElementId; color: string; size?: number }) {
+export function ElementGlyph({ id, color, size = 40, forma }: { id: string; color: string; size?: number; forma?: ElementForma }) {
   const line = { width: size, height: size, viewBox: "0 0 40 40", fill: "none", stroke: color, strokeWidth: 3, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
   const solid = { ...line, fill: color, stroke: "none" };
+  // Dibujado por la IA para esta marca: trazos ya validados.
+  if (forma) {
+    return (
+      <svg {...(forma.relleno ? solid : line)}>
+        {forma.trazos.map((d, i) => (
+          <path key={i} d={d} />
+        ))}
+      </svg>
+    );
+  }
   switch (id) {
     /* ── Tanda 1 ── */
     case "rayos":
@@ -357,7 +367,7 @@ export function ReelCover({ look, text, photo, label }: { look: Look; text: stri
         </div>
         <div style={{ position: "absolute", right: "8%", top: "8%", display: "flex", gap: 6 }}>
           {look.elementos.map((e) => (
-            <ElementGlyph key={e.id} id={e.id} color={e.color} size={26} />
+            <ElementGlyph key={e.id} id={e.id} color={e.color} forma={e.forma} size={26} />
           ))}
         </div>
         <div style={{ position: "absolute", left: "8%", right: "8%", bottom: "9%", fontFamily: fontStack(look.texto), fontWeight: 700, fontSize: 11, color: overPhoto ? "#FFFFFF" : inkOn(c.principal), textAlign: look.title.alineacion === "centro" ? "center" : "left" }}>
@@ -395,7 +405,7 @@ export function CarouselCover({ look, text, photo, style, label }: { look: Look;
         )}
         <div style={{ position: "absolute", right: "7%", top: "6%", display: "flex", gap: 6 }}>
           {look.elementos.map((e) => (
-            <ElementGlyph key={e.id} id={e.id} color={e.color} size={24} />
+            <ElementGlyph key={e.id} id={e.id} color={e.color} forma={e.forma} size={24} />
           ))}
         </div>
         <div style={{ position: "absolute", left: "8%", top: "6%", width: 28, height: 6, borderRadius: 3, background: c.acento }} />

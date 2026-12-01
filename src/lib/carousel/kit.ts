@@ -17,7 +17,7 @@ export function canvasKitOf(kit: FinalKit | null): CanvasKit {
     fondoPortada: c.fondo_portada,
     tituloPortada: c.color_titulo_portada,
     bloqueFoto: c.color_bloque_foto,
-    elementos: kit.elementos.map((e) => ({ id: e.id, color: e.color })),
+    elementos: kit.elementos.map((e) => ({ id: e.id, color: e.color, forma: e.forma })),
   };
 }
 

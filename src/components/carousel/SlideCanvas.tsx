@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { ElementGlyph } from "@/components/kit/KitPreview";
 import { inkOn, mix } from "@/lib/kit/contrast";
 import { fontStack } from "@/lib/kit/fonts";
-import type { ElementId } from "@/lib/kit/schemas";
+import type { ElementForma } from "@/lib/kit/schemas";
 import type { Slide } from "@/lib/carousel/schemas";
 
 /** Lienzo de un slide a 1080 × 1350 (4:5). Se usa igual en la vista previa (escalado) y al exportar a PNG. */
@@ -20,7 +20,7 @@ export type CanvasKit = {
   fondoPortada: string;
   tituloPortada: string;
   bloqueFoto: string;
-  elementos: { id: ElementId; color: string }[];
+  elementos: { id: string; color: string; forma?: ElementForma }[];
 };
 export type CanvasBg = { tipo: "solido" | "gradiente"; colores: string[] };
 export const DEFAULT_KIT: CanvasKit = { principal: "#191BDF", acento: "#FE6807", fondo: "#FFFFFF", texto: "#09080D", titulos: "Poppins", fuenteTexto: "Nunito", fondoPortada: "#191BDF", tituloPortada: "#FFFFFF", bloqueFoto: "#FFFFFF", elementos: [] };
@@ -79,7 +79,7 @@ export function SlideCanvas({ slide, kit, bg, imageUrl, focal, total, handle }: 
   const deco = kit.elementos[0];
   const decoNode = deco ? (
     <div data-capa="extra" style={{ position: "absolute", right: 70, top: 70, opacity: 0.9 }}>
-      <ElementGlyph id={deco.id} color={deco.color} size={90} />
+      <ElementGlyph id={deco.id} color={deco.color} forma={deco.forma} size={90} />
     </div>
   ) : null;
 

@@ -11,9 +11,9 @@ import { env } from "@/lib/env";
 import { geminiGenerate } from "@/lib/ai/gemini";
 import { getModels } from "@/lib/admin/models";
 import { mockApplyAdjustment, mockBrujulaV2, mockPerfilVozV1, type BrujulaInput, type PerfilVozInput } from "./mock";
-import { mockKitFinal, mockKitRound, type KitInput } from "@/lib/kit/mock";
+import { mockKitElements, mockKitFinal, mockKitRound, type KitInput } from "@/lib/kit/mock";
 import { mockHistorias, mockParrilla, mockTextos, type HistoriasInput, type ParrillaInput, type TextosInput } from "@/lib/plan/mock";
-import { finalKitSchema, fontRoundSchema, paletteRoundSchema, titleRoundSchema, type FinalKit, type FontOption, type PaletteOption, type TitleOption } from "@/lib/kit/schemas";
+import { elementRoundSchema, finalKitSchema, fontRoundSchema, paletteRoundSchema, titleRoundSchema, type FinalKit, type FontOption, type PaletteOption, type TitleOption } from "@/lib/kit/schemas";
 import { transcribeWithGemini } from "./transcribe";
 import { aprendizajeV1Output, brujulaV2Output, historiasV2Output, parrillaV1Output, perfilVozV1Output, textosV2Output, type BrujulaV2, type HistoriasV2, type AprendizajeV1, type ParrillaV1, type PerfilVozV1, type TextosV2 } from "./schemas";
 
@@ -232,6 +232,12 @@ export async function runKitRound(userId: string, input: KitInput): Promise<Skil
     opciones: mockKitRound(input),
   }));
   return { ...r, output: { options: r.output.opciones as PaletteOption[] } };
+}
+
+/** Ronda 5: elementos gráficos dibujados para esta marca (sin filtrar; quien llama valida los trazos con código). */
+export async function runKitElements(userId: string, input: KitInput): Promise<SkillResult<{ options: unknown[] }>> {
+  const r = await run<{ opciones: unknown[] }>(userId, "kitVisual", input, elementRoundSchema as unknown as ZodType<{ opciones: unknown[] }>, () => ({ skill_version: "kit-visual-v1", ronda: 5, opciones: mockKitElements(input) }));
+  return { ...r, output: { options: r.output.opciones } };
 }
 
 /** El kit completo (modo "final"). `previous` es el kit anterior: al recalificar solo se ajustan las piezas con 👎. */

@@ -10,6 +10,7 @@ import { manualPalettes, manualTitleStyles } from "@/lib/kit/mock";
 import { stageUrl } from "@/lib/kit/stage";
 import type { FontOption, PaletteOption, TitleOption } from "@/lib/kit/schemas";
 import { MANUAL_FONT_LISTS, getHook, getKit, isOldTitleRound, kitStage, MAX_REFRESH, ROUND_TITLES } from "@/lib/kit/service";
+import type { ElementOption } from "@/lib/kit/element-shapes";
 import { ElementsForm, RoundForm, StartRound } from "./RoundForm";
 
 export const metadata: Metadata = { title: "Kit visual" };
@@ -19,7 +20,7 @@ const INTRO: Record<number, string> = {
   2: "Ahora afinamos la que elegiste: cuatro variantes que cambian solo el fondo o el acento.",
   3: "Tu frase escrita con cuatro pares de letras: una para titular y otra para leer.",
   4: "Así se vería tu título sobre un reel, con tus colores. Puedes elegir 1 o 2 estilos.",
-  5: "Detalles para tus piezas. Te sugerimos el color según tu paleta, pero puedes elegir el que quieras. Elige hasta 2, o ninguno.",
+  5: "Detalles dibujados para tu marca, según tu personalidad. Te sugerimos el color según tu paleta, pero puedes elegir el que quieras. Elige hasta 2, o ninguno.",
 };
 
 export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ronda/[n]">) {
@@ -61,7 +62,7 @@ export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ron
 
       <Card className="flex flex-col gap-4">
         {n === 5 ? (
-          <ElementsForm look={look} initial={kit.state.elementos ?? []} />
+          (kit.state.r5?.tandas.length ?? 0) > 0 ? <ElementsForm look={look} initial={kit.state.elementos ?? []} tandas={kit.state.r5!.tandas as ElementOption[][]} /> : <StartRound n={5} />
         ) : !round || round.tandas.length === 0 ? (
           <StartRound n={n} />
         ) : (

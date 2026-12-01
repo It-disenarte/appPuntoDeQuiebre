@@ -4,7 +4,7 @@ import { inkOn, mix } from "./contrast";
 import { FONT_PAIRS } from "./fonts";
 import type { FinalKit, FontOption, PaletteOption, PieceId, TitleOption } from "./schemas";
 import { elementColor } from "./element-colors";
-import { ELEMENT_IDS } from "./schemas";
+import { builtinTanda, type ElementOption } from "./element-shapes";
 import { designOption, DESIGNS, designTanda } from "./designs";
 import { palettesFromColors, paletteVariants, type ColorPrefs } from "./preferences";
 
@@ -22,6 +22,8 @@ export type KitInput = {
   calificaciones_revelacion: { pieza: PieceId; voto: "si" | "no"; motivos: string[]; nota: string | null }[];
   refresh: { numero: number; nota: string | null; opciones_rechazadas: unknown[] };
   /** Las únicas tipografías que la app sabe usar: de títulos por estilo y de texto. */
+  /** Quién es la marca: para que los elementos gráficos salgan a su medida. */
+  marca?: { frase_de_marca?: string; nicho?: string; tono?: string[]; palabras_si?: string[]; pilares?: string[]; publico?: string } | null;
   tipografias_disponibles?: { titulos_por_estilo: Record<string, readonly string[]>; texto: readonly string[] };
 };
 
@@ -106,13 +108,16 @@ export function mockKitRound(i: KitInput): PaletteOption[] | FontOption[] | Titl
   }
 }
 
+/** Ronda 5 de prueba (sin IA): la tanda de la biblioteca de la app que toca. */
+export const mockKitElements = (i: KitInput): ElementOption[] => builtinTanda(i.refresh.numero);
+
 /** Kit final a partir de lo elegido; las piezas con 👎 se ajustan una por una (regla 15 de la skill). */
 export function mockKitFinal(i: KitInput, previous: FinalKit | null): FinalKit {
   const pick = (r: number) => i.elecciones_previas.find((e) => e.ronda === r)?.opcion;
   const pal = (pick(2) ?? pick(1)) as PaletteOption | undefined;
   const fonts = pick(3) as FontOption | undefined;
   const titles = i.elecciones_previas.filter((e) => e.ronda === 4).map((e) => e.opcion as TitleOption);
-  const els = i.elecciones_previas.filter((e) => e.ronda === 5).map((e) => e.opcion as { id: string; color?: string | null });
+  const els = i.elecciones_previas.filter((e) => e.ronda === 5).map((e) => e.opcion as { id: string; color?: string | null; nombre?: string; forma?: ElementOption["forma"] });
   const c = pal?.colores ?? { principal: PRESETS[0]!.principal, acento: PRESETS[0]!.acento, fondo: PRESETS[0]!.fondo, texto: PRESETS[0]!.texto };
 
   const kit: FinalKit =
@@ -132,7 +137,7 @@ export function mockKitFinal(i: KitInput, previous: FinalKit | null): FinalKit {
         color_detalle: c.acento,
       })),
       subtitulos: { color_texto: "#FFFFFF", color_resaltado: c.acento, posicion: "inferior", palabras_por_linea: 3 },
-      elementos: els.filter((e) => (ELEMENT_IDS as string[]).includes(e.id)).slice(0, 2).map((e) => ({ id: e.id as (typeof ELEMENT_IDS)[number], color: elementColor(e.color, c) })),
+      elementos: els.slice(0, 2).map((e) => ({ id: e.id, color: elementColor(e.color, c), ...(e.nombre ? { nombre: e.nombre } : {}), ...(e.forma ? { forma: e.forma } : {}) })),
       carrusel: { estilos_portada: ["foto_con_bloque", "solida"], fondo_portada: c.fondo, color_titulo_portada: c.texto, color_bloque_foto: c.fondo, fondo_interiores: c.fondo },
       preferencias_visuales: [],
       mensaje_al_creador: "Tu kit ya se parece a ti. A partir de hoy todo lo que hagas en la app va a verse así de consistente.",
