@@ -64,7 +64,7 @@ export function HighlightCovers({ items, ring }: { items: Highlight[]; ring: str
               <Cover h={h} ring={ring} />
             </Scaled>
             <p className="text-xs font-semibold">{h.nombre}</p>
-            <button type="button" onClick={() => render(i)} disabled={busy} className="text-xs font-semibold text-azul underline underline-offset-4">
+            <button type="button" onClick={() => render(i)} disabled={busy} className="text-xs font-semibold text-accent-text underline underline-offset-4">
               Descargar
             </button>
           </div>
@@ -73,8 +73,8 @@ export function HighlightCovers({ items, ring }: { items: Highlight[]; ring: str
       <Button type="button" variant="outline" size="sm" onClick={() => render()} disabled={busy} className="self-start">
         {busy ? "Creando…" : "Descargar todas (ZIP)"}
       </Button>
-      {error && <p className="text-sm text-alerta">{error}</p>}
-      <details className="text-xs text-ink-600">
+      {error && <p className="text-sm text-danger">{error}</p>}
+      <details className="text-xs text-muted">
         <summary className="cursor-pointer font-semibold">Cómo ponerlas en Instagram</summary>
         <p className="mt-1">Abre la destacada → toca “Editar destacada” → “Editar portada” → elige la imagen de tu galería. El círculo central es lo que se ve; el aro ya va dibujado.</p>
       </details>

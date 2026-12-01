@@ -29,7 +29,7 @@ export default async function SuscripcionPage({ searchParams }: PageProps<"/susc
       <div className="mx-auto flex max-w-xl flex-col gap-6">
         <PageHeader eyebrow="Tu suscripción" title={`Plan ${PLANS[sub.plan].name}`} action={<Chip tone={ACCESS_TONE[access.state]}>{ACCESS_LABEL[access.state]}</Chip>} />
         <Card>
-          <p className={access.state === "suspended" || access.state === "grace" ? "font-semibold text-alerta" : "text-ink-700"}>
+          <p className={access.state === "suspended" || access.state === "grace" ? "font-semibold text-danger" : "text-fg-2"}>
             {subscriptionSummary(access.state, sub, access.graceEndsAt)}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
@@ -41,7 +41,7 @@ export default async function SuscripcionPage({ searchParams }: PageProps<"/susc
             </form>
           </div>
         </Card>
-        {access.state === "pending" && <p className="text-sm text-ink-500">Si ya pagaste, espera unos segundos y recarga esta página.</p>}
+        {access.state === "pending" && <p className="text-sm text-muted">Si ya pagaste, espera unos segundos y recarga esta página.</p>}
       </div>
     );
   }
@@ -58,12 +58,12 @@ export default async function SuscripcionPage({ searchParams }: PageProps<"/susc
       {!billingConfigured() ? (
         <Card>
           <p className="font-semibold">Los pagos todavía no están disponibles.</p>
-          <p className="mt-1 text-sm text-ink-500">Estamos terminando de configurarlos. Vuelve a intentarlo más tarde.</p>
+          <p className="mt-1 text-sm text-muted">Estamos terminando de configurarlos. Vuelve a intentarlo más tarde.</p>
         </Card>
       ) : (
         <PlanPicker priceLabels={priceLabels} offers={offers} initialCode={normalizeCode(params.codigo) ?? undefined} />
       )}
-      <p className="text-center text-xs text-ink-500">El pago se hace en la página segura de Stripe. Nunca vemos ni guardamos los datos de tu tarjeta.</p>
+      <p className="text-center text-xs text-muted">El pago se hace en la página segura de Stripe. Nunca vemos ni guardamos los datos de tu tarjeta.</p>
     </div>
   );
 }

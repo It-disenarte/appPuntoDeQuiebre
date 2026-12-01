@@ -14,7 +14,7 @@ export function AuditButton({ again }: { again?: boolean }) {
         {pending && <LoadingOverlay title="Revisando tu cuenta… (hasta un minuto)" />}{pending ? "Revisando tu cuenta… (hasta un minuto)" : again ? "Volver a revisar mi cuenta" : "Revisar mi cuenta"}
       </Button>
       {state?.error && (
-        <p role="alert" className="text-sm text-alerta">
+        <p role="alert" className="text-sm text-danger">
           {state.error}
         </p>
       )}

@@ -70,7 +70,7 @@ export async function RecipeSection({ userId, pieceId, showUploader }: { userId:
 
       {recipe?.status === "lista" && result && (
         <div className="flex flex-col gap-3">
-          {recipe.mock && <p className="rounded-lg bg-naranja-100 p-3 text-xs text-ink-900">Es una receta de ejemplo hecha con reglas (sin IA): con la IA activa elige las mejores tomas y su orden.</p>}
+          {recipe.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Es una receta de ejemplo hecha con reglas (sin IA): con la IA activa elige las mejores tomas y su orden.</p>}
           <p className="text-sm font-semibold">{result.idea}</p>
           <p className="text-xs text-ink-300">Duración sugerida: unos {result.duracion_sugerida_s} s</p>
           <ol className="flex flex-col gap-2">
@@ -112,7 +112,7 @@ export async function RecipeSection({ userId, pieceId, showUploader }: { userId:
           {result.subtitulos && <p className="text-sm">💬 {result.subtitulos}</p>}
           {result.sugerencia_audio && <p className="text-xs text-ink-300">🎵 {result.sugerencia_audio} (la app no pone música.)</p>}
           <div className="flex flex-wrap items-center gap-3">
-            <Link href={`/semana/${pieceId}`} className="tap inline-flex items-center rounded-full bg-blanco px-5 text-sm font-semibold text-negro">
+            <Link href={`/semana/${pieceId}`} className="tap inline-flex items-center rounded-full bg-card px-5 text-sm font-semibold text-ink">
               Ya lo edité, a mis textos
             </Link>
           </div>

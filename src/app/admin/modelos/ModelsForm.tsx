@@ -15,11 +15,11 @@ function ModelField({ kind, label, hint, value, options, costs = false, optional
   const [val, setVal] = useState(value);
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={kind} className="text-sm font-semibold text-ink-800">
+      <label htmlFor={kind} className="text-sm font-semibold text-ink">
         {label}
       </label>
       <div className="flex gap-2">
-        <select id={kind} name={kind} value={val} onChange={(e) => setVal(e.target.value)} className="h-12 min-w-0 flex-1 rounded-xl border border-ink-300 bg-blanco px-3 text-base text-ink-900 outline-none focus:border-azul focus:ring-4 focus:ring-azul/15">
+        <select id={kind} name={kind} value={val} onChange={(e) => setVal(e.target.value)} className="h-12 min-w-0 flex-1 rounded-xl border border-line-input bg-card px-3 text-base text-ink outline-none focus:border-accent focus:ring-4 focus:ring-accent/15">
           {optional && <option value="">Igual que Básico</option>}
           {[...new Set([val, value, ...options])].filter(Boolean).map((o) => (
             <option key={o} value={o}>
@@ -42,14 +42,14 @@ function ModelField({ kind, label, hint, value, options, costs = false, optional
           {testing ? "Probando…" : "Probar"}
         </Button>
       </div>
-      <p className="text-xs text-ink-500">{hint}</p>
+      <p className="text-xs text-muted">{hint}</p>
       {test?.message && (
-        <p role="status" className="text-xs font-semibold text-exito">
+        <p role="status" className="text-xs font-semibold text-stage-won-fg">
           {test.message}
         </p>
       )}
       {test?.error && (
-        <p role="alert" className="text-xs font-semibold text-alerta">
+        <p role="alert" className="text-xs font-semibold text-danger">
           {test.error}
         </p>
       )}
@@ -62,10 +62,10 @@ export function ModelsForm({ v, skills, suggestions }: { v: Models; skills: read
   const [routing, setRouting] = useState(v.routing);
   return (
     <form action={action} className="flex flex-col gap-6">
-      <section className="flex flex-col gap-4 rounded-card bg-blanco p-5 shadow-card">
+      <section className="flex flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
         <div>
-          <h2 className="text-sm font-extrabold">Modelos</h2>
-          <p className="mt-1 text-xs text-ink-500">Elige el modelo de la lista (sale directo de cada proveedor, así solo ves los que sí puedes usar). “Probar” hace una llamada mínima para confirmar que existe y responde. Los cambios se aplican en unos segundos, también en el worker.</p>
+          <h2 className="text-sm font-semibold">Modelos</h2>
+          <p className="mt-1 text-xs text-muted">Elige el modelo de la lista (sale directo de cada proveedor, así solo ves los que sí puedes usar). “Probar” hace una llamada mínima para confirmar que existe y responde. Los cambios se aplican en unos segundos, también en el worker.</p>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           <ModelField kind="claude" label="Claude (escritura y edición con imágenes)" hint="Brújula, guiones, edición con imágenes, métricas y analizador. Es el más caro por uso." value={v.claude} options={suggestions.claude} />
@@ -76,25 +76,25 @@ export function ModelsForm({ v, skills, suggestions }: { v: Models; skills: read
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 rounded-card bg-blanco p-5 shadow-card">
+      <section className="flex flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
         <div>
-          <h2 className="text-sm font-extrabold">Qué IA se usa primero en cada tarea</h2>
-          <p className="mt-1 text-xs text-ink-500">La otra queda de respaldo: si la primera falla (sin créditos, límite de uso o respuesta inválida), la tarea se reintenta con la segunda. Gemini suele costar mucho menos; Claude escribe con más “voz”.</p>
+          <h2 className="text-sm font-semibold">Qué IA se usa primero en cada tarea</h2>
+          <p className="mt-1 text-xs text-muted">La otra queda de respaldo: si la primera falla (sin créditos, límite de uso o respuesta inválida), la tarea se reintenta con la segunda. Gemini suele costar mucho menos; Claude escribe con más “voz”.</p>
         </div>
         <ul className="grid gap-x-6 gap-y-3 md:grid-cols-2">
           {skills.map((s) => (
             <li key={s.key} className="flex items-center justify-between gap-3">
-              <label htmlFor={`route_${s.key}`} className="text-sm text-ink-800">
+              <label htmlFor={`route_${s.key}`} className="text-sm text-ink">
                 {s.label}
               </label>
-              <select id={`route_${s.key}`} name={`route_${s.key}`} value={routing[s.key] ?? "claude"} onChange={(e) => setRouting((r) => ({ ...r, [s.key]: e.target.value as "claude" | "gemini" }))} className="h-11 rounded-xl border border-ink-300 bg-blanco px-3 text-sm text-ink-900">
+              <select id={`route_${s.key}`} name={`route_${s.key}`} value={routing[s.key] ?? "claude"} onChange={(e) => setRouting((r) => ({ ...r, [s.key]: e.target.value as "claude" | "gemini" }))} className="h-11 rounded-xl border border-line-input bg-card px-3 text-sm text-ink">
                 <option value="claude">Claude primero</option>
                 <option value="gemini">Gemini primero</option>
               </select>
             </li>
           ))}
         </ul>
-        <p className="text-xs text-ink-500">Tareas con IA fija (no se cambian aquí): transcribir audio, leer capturas, analizar videos y El Lente usan siempre Gemini; la edición con imágenes, las métricas y las ideas del analizador usan Claude (las ideas del analizador pasan a Gemini si Claude falla).</p>
+        <p className="text-xs text-muted">Tareas con IA fija (no se cambian aquí): transcribir audio, leer capturas, analizar videos y El Lente usan siempre Gemini; la edición con imágenes, las métricas y las ideas del analizador usan Claude (las ideas del analizador pasan a Gemini si Claude falla).</p>
       </section>
 
       <FormError message={state?.error} />

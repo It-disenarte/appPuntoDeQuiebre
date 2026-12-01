@@ -38,18 +38,18 @@ export default async function AnalizadorPage() {
       {running && <Poller />}
       <PageHeader eyebrow="Inspiración" title="Analizador de competencia" />
       <Card className="flex flex-col gap-2">
-        <p className="text-sm text-ink-700">Elige las cuentas que admiras. Buscamos sus reels más vistos del último mes, los desarmamos (gancho, retención y recompensa) y te proponemos <strong>ideas nuevas con tu voz</strong>. No copiamos nada: tomamos la estructura.</p>
-        <p className="text-xs text-ink-500">Puedes correrlo una vez cada {intervalDays} días.</p>
+        <p className="text-sm text-fg-2">Elige las cuentas que admiras. Buscamos sus reels más vistos del último mes, los desarmamos (gancho, retención y recompensa) y te proponemos <strong>ideas nuevas con tu voz</strong>. No copiamos nada: tomamos la estructura.</p>
+        <p className="text-xs text-muted">Puedes correrlo una vez cada {intervalDays} días.</p>
       </Card>
 
       <Card data-tour="competidores" className="flex flex-col gap-3">
-        <p className="font-extrabold">Cuentas que estudiamos ({comps.length})</p>
-        <ul className="flex flex-col divide-y divide-ink-100">
+        <p className="font-semibold">Cuentas que estudiamos ({comps.length})</p>
+        <ul className="flex flex-col divide-y divide-line-subtle">
           {comps.map((c) => (
             <li key={c.id} className="flex items-center justify-between gap-3 py-2">
               <div>
                 <p className="font-semibold">@{c.username}</p>
-                <p className="text-xs text-ink-500">
+                <p className="text-xs text-muted">
                   {c.source === "referente" ? "De tus referentes" : "Agregada por ti"}
                   {c.avgViews30d != null ? ` · promedio ${formatCount(c.avgViews30d)} vistas por reel` : ""}
                 </p>
@@ -62,22 +62,22 @@ export default async function AnalizadorPage() {
               </form>
             </li>
           ))}
-          {comps.length === 0 && <li className="py-2 text-sm text-ink-600">Todavía no hay cuentas. Agrega la primera.</li>}
+          {comps.length === 0 && <li className="py-2 text-sm text-muted">Todavía no hay cuentas. Agrega la primera.</li>}
         </ul>
         <AddCompetitorForm />
       </Card>
 
       {(savedIdeas.length > 0 || asVideo.length > 0) && (
         <Card className="flex flex-col gap-3">
-          <p className="font-extrabold">Mi banco de ideas ({savedIdeas.length})</p>
-          {savedIdeas.length > 0 && <p className="text-xs text-ink-500">Cuando armes tu próxima semana tomo hasta 3 de estas ideas (las más antiguas) como base de tus guiones. O conviértelas en video ahora mismo.</p>}
-          <ul className="flex flex-col divide-y divide-ink-100">
+          <p className="font-semibold">Mi banco de ideas ({savedIdeas.length})</p>
+          {savedIdeas.length > 0 && <p className="text-xs text-muted">Cuando armes tu próxima semana tomo hasta 3 de estas ideas (las más antiguas) como base de tus guiones. O conviértelas en video ahora mismo.</p>}
+          <ul className="flex flex-col divide-y divide-line-subtle">
             {savedIdeas.map((i) => (
               <li key={i.id} className="flex flex-col gap-2 py-3">
                 <div>
                   <p className="font-semibold">{i.title}</p>
-                  {i.hook && <p className="text-sm text-ink-700">“{i.hook}”</p>}
-                  {i.creator && <p className="text-xs text-ink-500">Inspirada en @{i.creator}</p>}
+                  {i.hook && <p className="text-sm text-fg-2">“{i.hook}”</p>}
+                  {i.creator && <p className="text-xs text-muted">Inspirada en @{i.creator}</p>}
                 </div>
                 <div className="flex flex-wrap items-start gap-2">
                   <BankVideoButton ideaId={i.id} />
@@ -92,12 +92,12 @@ export default async function AnalizadorPage() {
             ))}
           </ul>
           {asVideo.length > 0 && (
-            <div className="text-xs text-ink-600">
+            <div className="text-xs text-muted">
               <p className="font-semibold">Ya son video en tu semana:</p>
               <ul className="list-disc pl-5">
                 {asVideo.map((i) => (
                   <li key={i.id}>
-                    <Link href={`/semana/${i.pieceId}`} className="font-semibold text-azul underline underline-offset-4">
+                    <Link href={`/semana/${i.pieceId}`} className="font-semibold text-accent-text underline underline-offset-4">
                       {i.title}
                     </Link>
                   </li>
@@ -110,11 +110,11 @@ export default async function AnalizadorPage() {
 
       {running && progress ? (
         <Card className="flex flex-col gap-2" aria-live="polite">
-          <p className="font-extrabold">{progress.phase === "analizando" ? "Analizando los videos…" : "Buscando los reels más vistos…"}</p>
-          <div className="h-2 overflow-hidden rounded-full bg-ink-100" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full bg-azul transition-all" style={{ width: `${pct}%` }} />
+          <p className="font-semibold">{progress.phase === "analizando" ? "Analizando los videos…" : "Buscando los reels más vistos…"}</p>
+          <div className="h-2 overflow-hidden rounded-full bg-hover" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full bg-accent transition-all" style={{ width: `${pct}%` }} />
           </div>
-          <p className="text-xs text-ink-600">
+          <p className="text-xs text-muted">
             Cuentas {progress.accountsDone}/{progress.accountsTotal}
             {progress.videosTotal > 0 ? ` · videos ${progress.videosDone}/${progress.videosTotal}` : ""}. Puedes salir: te avisamos al terminar.
           </p>
@@ -122,7 +122,7 @@ export default async function AnalizadorPage() {
       ) : (
         <Card data-tour="correr" className="flex flex-col gap-3">
           {run?.status === "error" && (
-            <div role="alert" className="flex flex-col gap-1 text-sm text-alerta">
+            <div role="alert" className="flex flex-col gap-1 text-sm text-danger">
               <p>El último intento falló: {showFor(admin, run.error, "algo salió mal")} No cuenta para tu límite semanal.</p>
               {parseProgress(run.progress).errors.length > 1 && (
                 <ul className="list-disc pl-5 text-xs">
@@ -136,7 +136,7 @@ export default async function AnalizadorPage() {
             </div>
           )}
           {wait ? (
-            <p className="text-sm text-ink-700">
+            <p className="text-sm text-fg-2">
               Ya hiciste tu análisis de esta semana{lastDone ? " (sus resultados están aquí abajo)" : ""}. Podrás correr otro el <strong>{dateEs(wait)}</strong>.
             </p>
           ) : (
@@ -148,10 +148,10 @@ export default async function AnalizadorPage() {
       {lastDone && (
         <section data-tour="resultados" className="flex flex-col gap-3" aria-label="Resultados">
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-extrabold">Lo que encontramos</h2>
+            <h2 className="text-lg font-semibold">Lo que encontramos</h2>
             {lastDone.mock && <Chip>Ejemplo</Chip>}
           </div>
-          {lastDone.mock && <p className="rounded-lg bg-naranja-100 p-3 text-xs text-ink-900">Son videos de ejemplo: el análisis real todavía no está activado en esta cuenta.</p>}
+          {lastDone.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Son videos de ejemplo: el análisis real todavía no está activado en esta cuenta.</p>}
           {videos.map((v) => {
             const a = parseAnalysis(v.analysis);
             const c = parseConcepts(v.concepts);
@@ -163,12 +163,12 @@ export default async function AnalizadorPage() {
                     <img src={`/api/analizador/miniatura/${v.id}`} alt="" width={72} height={96} className="h-24 w-[72px] shrink-0 rounded-lg object-cover" />
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="font-extrabold">@{v.creator}</p>
-                    <p className="text-xs text-ink-600">
+                    <p className="font-semibold">@{v.creator}</p>
+                    <p className="text-xs text-muted">
                       {formatCount(v.views)} vistas · {formatCount(v.likes)} me gusta · {formatCount(v.comments)} comentarios
                     </p>
                     {!lastDone.mock && (
-                      <a href={v.link} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-azul underline underline-offset-4">
+                      <a href={v.link} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-accent-text underline underline-offset-4">
                         Ver el reel original
                       </a>
                     )}
@@ -176,14 +176,14 @@ export default async function AnalizadorPage() {
                   <form action={toggleStarAction}>
                     <input type="hidden" name="id" value={v.id} />
                     <Button type="submit" variant="ghost" size="sm" aria-label={v.starred ? "Quitar de favoritos" : "Guardar en favoritos"} aria-pressed={v.starred}>
-                      <Star className={v.starred ? "size-5 fill-naranja text-naranja" : "size-5"} aria-hidden />
+                      <Star className={v.starred ? "size-5 fill-accent text-accent-text" : "size-5"} aria-hidden />
                     </Button>
                   </form>
                 </div>
                 {a && (
                   <details>
-                    <summary className="cursor-pointer text-sm font-semibold text-azul">Por qué funcionó</summary>
-                    <div className="mt-2 flex flex-col gap-2 text-sm text-ink-800">
+                    <summary className="cursor-pointer text-sm font-semibold text-accent-text">Por qué funcionó</summary>
+                    <div className="mt-2 flex flex-col gap-2 text-sm text-ink">
                       <p>{a.concepto}</p>
                       <p>
                         <strong>Gancho:</strong> {a.gancho.audio || a.gancho.texto || a.gancho.visual} — {a.gancho.por_que_funciona}
@@ -203,13 +203,13 @@ export default async function AnalizadorPage() {
                 )}
                 {c && (
                   <div className="flex flex-col gap-2">
-                    <p className="text-sm font-extrabold">Ideas nuevas para ti</p>
+                    <p className="text-sm font-semibold">Ideas nuevas para ti</p>
                     {c.conceptos.map((x, i) => (
-                      <div key={i} className="rounded-lg bg-ink-50 p-3 text-sm">
+                      <div key={i} className="rounded-lg bg-hover p-3 text-sm">
                         <p className="font-semibold">{x.titulo}</p>
-                        <p className="text-ink-700">“{x.gancho}”</p>
-                        <p className="mt-1 text-ink-700">{x.idea}</p>
-                        {x.guion_corto && <p className="mt-1 text-xs text-ink-600">{x.guion_corto}</p>}
+                        <p className="text-fg-2">“{x.gancho}”</p>
+                        <p className="mt-1 text-fg-2">{x.idea}</p>
+                        {x.guion_corto && <p className="mt-1 text-xs text-muted">{x.guion_corto}</p>}
                         <IdeaActions idea={{ titulo: x.titulo, gancho: x.gancho, idea: x.idea, guion: x.guion_corto ?? null, creador: v.creator }} saved={savedTitles.has(x.titulo.trim().slice(0, 140))} />
                       </div>
                     ))}
@@ -219,7 +219,7 @@ export default async function AnalizadorPage() {
             );
           })}
           {progress && progress.errors.length > 0 && (
-            <details className="text-xs text-ink-600">
+            <details className="text-xs text-muted">
               <summary className="cursor-pointer">Avisos de la búsqueda ({progress.errors.length})</summary>
               <ul className="mt-1 list-disc pl-5">
                 {progress.errors.map((e, i) => (

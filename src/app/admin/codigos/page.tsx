@@ -23,7 +23,7 @@ export default async function CodigosPage() {
       <Card className="p-0">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[52rem] text-left text-sm">
-            <thead className="text-xs text-ink-500">
+            <thead className="text-xs text-muted">
               <tr>
                 <th className="px-5 py-3 font-semibold">Código</th>
                 <th className="px-5 py-3 font-semibold">Beneficio</th>
@@ -33,18 +33,18 @@ export default async function CodigosPage() {
                 <th className="px-5 py-3 font-semibold" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink-200">
+            <tbody className="divide-y divide-line">
               {codes.map((c) => {
                 const expired = c.endsAt !== null && c.endsAt < now;
                 return (
                   <tr key={c.id}>
                     <td className="px-5 py-3">
                       <p className="font-mono font-semibold">{c.code}</p>
-                      {c.campaign && <p className="text-xs text-ink-500">{c.campaign}</p>}
+                      {c.campaign && <p className="text-xs text-muted">{c.campaign}</p>}
                     </td>
                     <td className="px-5 py-3">
                       {c.kind === "trial" ? `${c.trialDays} días gratis` : `${c.percentOff} % de descuento${c.durationMonths ? ` por ${c.durationMonths} meses` : " (1er cobro)"}`}
-                      <p className="text-xs text-ink-500">{c.plan ? `Plan ${PLANS[c.plan].name}` : "Cualquier plan"}</p>
+                      <p className="text-xs text-muted">{c.plan ? `Plan ${PLANS[c.plan].name}` : "Cualquier plan"}</p>
                     </td>
                     <td className="px-5 py-3">
                       {c.uses}
@@ -52,9 +52,9 @@ export default async function CodigosPage() {
                     </td>
                     <td className="px-5 py-3">
                       {c.converted} de {c.completed}
-                      {c.completed > 0 && <span className="text-ink-500"> ({Math.round((c.converted / c.completed) * 100)} %)</span>}
+                      {c.completed > 0 && <span className="text-muted"> ({Math.round((c.converted / c.completed) * 100)} %)</span>}
                     </td>
-                    <td className="px-5 py-3 text-xs text-ink-600">
+                    <td className="px-5 py-3 text-xs text-muted">
                       {c.startsAt ? `Desde ${formatDate(c.startsAt)}` : "Desde hoy"}
                       <br />
                       {c.endsAt ? `Hasta ${formatDate(c.endsAt)}` : "Sin fecha de fin"}
@@ -77,7 +77,7 @@ export default async function CodigosPage() {
               })}
               {codes.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-5 py-8 text-center text-ink-500">
+                  <td colSpan={6} className="px-5 py-8 text-center text-muted">
                     Aún no hay códigos.
                   </td>
                 </tr>

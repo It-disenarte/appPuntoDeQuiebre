@@ -14,8 +14,8 @@ function Chips({ legend, hint, name, options, initial, max }: { legend: string; 
   const toggle = (v: string) => setSelected((cur) => (cur.includes(v) ? cur.filter((x) => x !== v) : cur.length < limit ? [...cur, v] : cur));
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="text-sm font-semibold text-ink-800">{legend}</legend>
-      {hint && <p className="text-xs text-ink-500">{hint}</p>}
+      <legend className="text-sm font-semibold text-ink">{legend}</legend>
+      {hint && <p className="text-xs text-muted">{hint}</p>}
       <div className="flex flex-wrap gap-2">
         {options.map((o) => {
           const on = selected.includes(o.value);
@@ -24,7 +24,7 @@ function Chips({ legend, hint, name, options, initial, max }: { legend: string; 
               key={o.value}
               className={cn(
                 "tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none",
-                on ? "border-azul bg-azul text-blanco" : "border-ink-300 bg-blanco text-ink-800 hover:bg-ink-100",
+                on ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover",
                 !on && selected.length >= limit && "opacity-50",
               )}
             >
@@ -47,14 +47,14 @@ export function QuickForm({ initial }: { initial: Quick | null }) {
   };
   const refs = arr("referentes");
   return (
-    <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-6 rounded-card bg-blanco p-5 shadow-card lg:p-7">
+    <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-6 rounded-lg bg-card p-5 shadow-card lg:p-7">
       <FormError message={state?.error} />
       <Chips legend="¿En qué redes publicas?" name="redes" options={NETWORKS} initial={arr("redes")} />
       <Chips legend="¿Qué formatos te gustan?" hint="Elige todos los que quieras; el primero será tu formato principal." name="formatos" options={FORMATS} initial={arr("formatos")} />
       <Chips legend="¿Cómo quieres sonar?" hint="Elige hasta 3." name="tono" options={TONES} initial={arr("tono")} max={3} />
       <fieldset className="flex flex-col gap-3">
-        <legend className="text-sm font-semibold text-ink-800">Cuentas que te inspiran</legend>
-        <p className="text-xs text-ink-500">
+        <legend className="text-sm font-semibold text-ink">Cuentas que te inspiran</legend>
+        <p className="text-xs text-muted">
           Pega el enlace de su perfil (en Instagram: abre su perfil, toca ⋯ → Copiar enlace del perfil); copiarlo es más seguro que escribir el usuario. Mínimo {MIN_REFERENTS}, hasta {MAX_REFERENTS}. Solo nos sirven de orientación: nunca copiamos su contenido.
         </p>
         {Array.from({ length: MAX_REFERENTS }, (_, i) => (

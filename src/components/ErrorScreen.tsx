@@ -13,10 +13,10 @@ export function ErrorScreen({ error, retry, compact = false }: { error: Error & 
     console.error(error);
   }, [error]);
   return (
-    <div role="alert" className={compact ? "flex flex-col items-center gap-4 px-6 py-16 text-center" : "flex min-h-dvh flex-col items-center justify-center gap-5 bg-ink-100 px-8 text-center"}>
+    <div role="alert" className={compact ? "flex flex-col items-center gap-4 px-6 py-16 text-center" : "flex min-h-dvh flex-col items-center justify-center gap-5 bg-hover px-8 text-center"}>
       <Isotipo surface="blanco" className="h-20" />
-      <h1 className="font-display text-3xl">Estamos teniendo algunos problemas</h1>
-      <p className="max-w-md text-ink-600">Algo no salió como esperábamos, pero tu información está a salvo. Intenta de nuevo en un momento; si sigue pasando, avísanos.</p>
+      <h1 className="titular text-xl">Estamos teniendo algunos problemas</h1>
+      <p className="max-w-md text-muted">Algo no salió como esperábamos, pero tu información está a salvo. Intenta de nuevo en un momento; si sigue pasando, avísanos.</p>
       <div className="flex flex-wrap justify-center gap-3">
         <Button type="button" onClick={() => retry()}>
           Intentar de nuevo
@@ -25,7 +25,7 @@ export function ErrorScreen({ error, retry, compact = false }: { error: Error & 
           Ir a Hoy
         </ButtonLink>
       </div>
-      {error.digest && <p className="text-xs text-ink-400">Código para soporte: {error.digest}</p>}
+      {error.digest && <p className="text-xs text-fg-faint">Código para soporte: {error.digest}</p>}
     </div>
   );
 }

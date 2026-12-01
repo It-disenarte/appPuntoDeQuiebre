@@ -51,6 +51,26 @@ export function Logo({
   );
 }
 
+/** El logotipo para fondos del tema: oscuro sobre claro y claro sobre oscuro, según la preferencia. */
+export function ThemedLogo({ className }: { className?: string }) {
+  return (
+    <>
+      <Logo surface="blanco" className={`${className ?? ""} [[data-theme=dark]_&]:hidden`} />
+      <Logo surface="negro" className={`${className ?? ""} hidden [[data-theme=dark]_&]:block`} />
+    </>
+  );
+}
+
+/** El isotipo, igual que el logotipo, cambia con el tema. */
+export function ThemedIsotipo({ className }: { className?: string }) {
+  return (
+    <>
+      <Isotipo surface="blanco" className={`${className ?? ""} [[data-theme=dark]_&]:hidden`} />
+      <Isotipo surface="negro" className={`${className ?? ""} hidden [[data-theme=dark]_&]:block`} />
+    </>
+  );
+}
+
 /** Solo la palabra QUIEBRE, para espacios anchos y bajos. */
 export function LogoWord({ surface = "azul", className, title = "Punto de Quiebre" }: BaseProps & { surface?: Surface }) {
   const c = LOGO_COLORS[surface];

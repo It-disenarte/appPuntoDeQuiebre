@@ -16,8 +16,8 @@ export const metadata: Metadata = { title: "Pieza" };
 
 const Part = ({ title, children }: { title: string; children: ReactNode }) => (
   <div>
-    <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{title}</p>
-    <div className="mt-1 text-sm text-ink-900">{children}</div>
+    <p className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</p>
+    <div className="mt-1 text-sm text-ink">{children}</div>
   </div>
 );
 
@@ -64,13 +64,13 @@ export default async function PiezaPage({ params }: PageProps<"/semana/[id]">) {
         <Chip tone={piece.type === "prueba" ? "naranja" : "neutral"}>{piece.type === "prueba" ? "Prueba" : "Probado"}</Chip>
         <Chip>{piece.pillar}</Chip>
       </div>
-      {piece.idea && <p className="text-ink-700">{piece.idea}</p>}
-      {piece.testCard && <p className="rounded-xl bg-naranja-100 p-4 text-sm text-ink-900">{piece.testCard}</p>}
+      {piece.idea && <p className="text-fg-2">{piece.idea}</p>}
+      {piece.testCard && <p className="rounded-xl bg-stage-conv-bg p-4 text-sm text-ink">{piece.testCard}</p>}
 
       <Card className="flex flex-col gap-4">
-        <h2 className="font-extrabold">Guion</h2>
+        <h2 className="font-semibold">Guion</h2>
         {!script ? (
-          <p className="text-sm text-ink-500">El guion de esta pieza no está disponible.</p>
+          <p className="text-sm text-muted">El guion de esta pieza no está disponible.</p>
         ) : piece.kind === "video" ? (
           <>
             <Part title="Gancho (primeros 3 segundos)">{(script as VideoGuion).gancho}</Part>
@@ -82,7 +82,7 @@ export default async function PiezaPage({ params }: PageProps<"/semana/[id]">) {
               </ol>
             </Part>
             <Part title="Cierre">{(script as VideoGuion).cierre}</Part>
-            <p className="text-xs text-ink-500">
+            <p className="text-xs text-muted">
               Unos {(script as VideoGuion).duracion_segundos} segundos. {(script as VideoGuion).nota_grabacion}
             </p>
             {piece.type === "prueba" && variant.success && (variant.data.gancho_b || variant.data.angulo_b) && (
@@ -125,7 +125,7 @@ export default async function PiezaPage({ params }: PageProps<"/semana/[id]">) {
       </Card>
 
       <section className="flex flex-col gap-3" aria-labelledby="textos">
-        <h2 id="textos" className="text-lg font-extrabold">
+        <h2 id="textos" className="text-lg font-semibold">
           Textos de publicación
         </h2>
         {view ? (
@@ -135,13 +135,13 @@ export default async function PiezaPage({ params }: PageProps<"/semana/[id]">) {
           </>
         ) : (
           <Card className="flex flex-col gap-3">
-            <p className="text-sm text-ink-700">Escribimos un texto distinto para cada una de tus redes, con tu voz y con 3 ganchos para que elijas.</p>
+            <p className="text-sm text-fg-2">Escribimos un texto distinto para cada una de tus redes, con tu voz y con 3 ganchos para que elijas.</p>
             <GenerateTexts id={piece.id} />
           </Card>
         )}
       </section>
 
-      <Link href="/semana" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
+      <Link href="/semana" className="self-start text-sm font-semibold text-accent-text underline underline-offset-4">
         Volver a mi semana
       </Link>
     </div>

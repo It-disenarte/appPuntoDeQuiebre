@@ -13,7 +13,7 @@ export function InvoiceForm({ payments, defaultEmail }: { payments: Record<strin
   const f = state?.fields;
   if (state?.ok) return <FormSuccess message="Listo. Recibimos tu solicitud; te enviaremos la factura por correo." />;
   return (
-    <form action={action} className="flex flex-col gap-4 rounded-card bg-blanco p-5 shadow-card">
+    <form action={action} className="flex flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
       <FormError message={state?.error} />
       <SelectField label="Pago a facturar" name="paymentId" options={payments} required defaultValue={f?.paymentId} placeholder="Elige un pago" />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

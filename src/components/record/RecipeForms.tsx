@@ -105,7 +105,7 @@ export function ClipUploader({ pieceId, count, max, voiceOver = false }: { piece
 
   return (
     <div className="flex flex-col gap-2">
-      <label className="tap inline-flex cursor-pointer items-center self-start rounded-full bg-blanco px-5 text-sm font-semibold text-negro">
+      <label className="tap inline-flex cursor-pointer items-center self-start rounded-full bg-card px-5 text-sm font-semibold text-ink">
         <input ref={input} type="file" accept="video/mp4,video/quicktime,video/webm,video/*" multiple className="sr-only" onChange={(e) => upload(e.target.files)} disabled={busy || count >= max} />
         {busy ? "Subiendo…" : count === 0 ? "Subir mis tomas" : "Subir más tomas"}
       </label>

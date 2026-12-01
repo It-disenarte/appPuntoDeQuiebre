@@ -20,13 +20,13 @@ function LiveCard({ l, guide }: { l: Live; guide: GuideRow }) {
       <div className="flex flex-wrap items-center gap-2">
         <Chip tone={l.tipo === "ancla" ? "azul" : "neutral"}>{l.tipo === "ancla" ? "Con guía" : "Libre"}</Chip>
         <span className="text-sm font-semibold">{dayLabel(l.dia)}</span>
-        {l.plataforma && <span className="text-xs text-ink-500">{platformLabel(l.plataforma)}</span>}
+        {l.plataforma && <span className="text-xs text-muted">{platformLabel(l.plataforma)}</span>}
         {done && <Chip tone="exito">Hecho ✓</Chip>}
       </div>
-      <h3 className="text-lg font-extrabold">{l.titulo}</h3>
+      <h3 className="text-lg font-semibold">{l.titulo}</h3>
       {l.tipo === "ancla" ? (
         <div className="flex flex-col gap-3 text-sm">
-          {l.pilar && <p className="text-xs text-ink-500">Pilar: {l.pilar}</p>}
+          {l.pilar && <p className="text-xs text-muted">Pilar: {l.pilar}</p>}
           <p>
             <strong>Apertura:</strong> {l.apertura}
           </p>
@@ -62,17 +62,17 @@ function LiveCard({ l, guide }: { l: Live; guide: GuideRow }) {
             <strong>Cierre:</strong> {l.cierre}
           </p>
           {l.momento_clip && (
-            <div className="rounded-xl bg-azul-50 p-3">
+            <div className="rounded-xl bg-nav-active-bg p-3">
               <p className="font-semibold">🎬 Momento para clip</p>
               <p>{l.momento_clip.pregunta}</p>
-              <p className="text-xs text-ink-600">Antes de responder di “{l.momento_clip.frase_marca}”. {l.momento_clip.como_decirlo}</p>
-              {l.clip_para_reel && <p className="mt-1 text-xs text-ink-600">{l.clip_para_reel}</p>}
-              <p className="mt-1 text-xs text-ink-500">Graba tu directo y sube el clip tú cuando quieras. En el plan Pro podrás pasárnoslo para editarlo.</p>
+              <p className="text-xs text-muted">Antes de responder di “{l.momento_clip.frase_marca}”. {l.momento_clip.como_decirlo}</p>
+              {l.clip_para_reel && <p className="mt-1 text-xs text-muted">{l.clip_para_reel}</p>}
+              <p className="mt-1 text-xs text-muted">Graba tu directo y sube el clip tú cuando quieras. En el plan Pro podrás pasárnoslo para editarlo.</p>
             </div>
           )}
         </div>
       ) : (
-        <p className="text-sm text-ink-600">Este día es tuyo: sin guion, a tu estilo.</p>
+        <p className="text-sm text-muted">Este día es tuyo: sin guion, a tu estilo.</p>
       )}
       <form action={markDoneAction}>
         <input type="hidden" name="guia" value={guide.id} />
@@ -120,9 +120,9 @@ export default async function DirectosPage() {
 
           {rec && (
             <Card className="flex flex-col gap-2">
-              <h2 className="font-extrabold">Nuestra recomendación</h2>
+              <h2 className="font-semibold">Nuestra recomendación</h2>
               <p className="text-sm">{rec.texto}</p>
-              <ul className="list-disc pl-5 text-sm text-ink-700">
+              <ul className="list-disc pl-5 text-sm text-fg-2">
                 <li>
                   <strong>App:</strong> {platformLabel(rec.plataforma_sugerida)} — {rec.por_que_esa_app}
                 </li>
@@ -140,14 +140,14 @@ export default async function DirectosPage() {
             <>
               {guide && guideRow ? (
                 <>
-                  {guideRow.mock && <p className="rounded-lg bg-naranja-100 p-3 text-xs text-ink-900">Es una guía de ejemplo: con la IA activa usa tu marca y tu voz.</p>}
-                  <h2 data-tour="guia" className="text-lg font-extrabold">Directos de la semana del {Number(week.slice(8, 10))}</h2>
+                  {guideRow.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Es una guía de ejemplo: con la IA activa usa tu marca y tu voz.</p>}
+                  <h2 data-tour="guia" className="text-lg font-semibold">Directos de la semana del {Number(week.slice(8, 10))}</h2>
                   {guide.lives.map((l) => (
                     <LiveCard key={l.dia} l={l} guide={guideRow} />
                   ))}
                   {guide.comodines.length > 0 && (
                     <Card>
-                      <p className="font-extrabold">Comodines si te quedas sin tema</p>
+                      <p className="font-semibold">Comodines si te quedas sin tema</p>
                       <ul className="mt-1 list-disc pl-5 text-sm">
                         {guide.comodines.map((c, i) => (
                           <li key={i}>{c}</li>
@@ -159,7 +159,7 @@ export default async function DirectosPage() {
                 </>
               ) : (
                 <Card data-tour="guia" className="flex flex-col gap-3">
-                  <p className="text-sm text-ink-700">Armamos la guía de tus directos para la semana del {Number(week.slice(8, 10))}: máximo 3 con guion y los demás libres.</p>
+                  <p className="text-sm text-fg-2">Armamos la guía de tus directos para la semana del {Number(week.slice(8, 10))}: máximo 3 con guion y los demás libres.</p>
                   <GenerateWeekForm week={week} label="Armar la guía de esta semana" />
                 </Card>
               )}
@@ -170,7 +170,7 @@ export default async function DirectosPage() {
             <>
               {showMonthlyNotice(profile) ? (
                 <Card className="flex flex-col gap-2">
-                  <p className="font-extrabold">¿Te animas a un directo este mes?</p>
+                  <p className="font-semibold">¿Te animas a un directo este mes?</p>
                   <p className="text-sm">Los directos son la forma más rápida de que tu comunidad te conozca de verdad. Te damos el tema y las preguntas.</p>
                   <div className="flex flex-wrap gap-2">
                     <SupportForm />

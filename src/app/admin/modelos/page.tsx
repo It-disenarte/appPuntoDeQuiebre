@@ -21,7 +21,7 @@ export default async function ModelosPage() {
   return (
     <div className="flex flex-col gap-5">
       <PageHeader eyebrow="Configuración" title="Modelos de IA" />
-      <p className="text-sm text-ink-600">
+      <p className="text-sm text-muted">
         Aquí eliges qué modelo hace cada cosa. Llaves conectadas:{" "}
         <strong>Claude {e.ANTHROPIC_API_KEY ? "sí" : "no"}</strong> · <strong>Gemini {e.GEMINI_API_KEY ? "sí" : "no"}</strong>.
       </p>

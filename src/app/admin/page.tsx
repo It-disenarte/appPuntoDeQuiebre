@@ -72,7 +72,7 @@ export default async function AdminHome() {
     <div className="flex flex-col gap-6">
       <PageHeader eyebrow="Panel de administrador" title="Resumen" />
       {errors.open > 0 && (
-        <a href="/admin/errores" role="alert" className={`rounded-card p-4 text-sm font-semibold ${errors.repeating > 0 ? "bg-alerta-100 text-alerta" : "bg-naranja-100 text-ink-900"}`}>
+        <a href="/admin/errores" role="alert" className={`rounded-lg p-4 text-sm font-semibold ${errors.repeating > 0 ? "bg-tint-red-bg text-danger" : "bg-stage-conv-bg text-ink"}`}>
           {errors.repeating > 0 ? `⚠ ${errors.repeating} ${errors.repeating === 1 ? "error se repite" : "errores se repiten"} ahora mismo. ` : ""}
           Hay {errors.open} {errors.open === 1 ? "error sin atender" : "errores sin atender"} en las últimas 24 horas. Ver detalle →
         </a>
@@ -80,20 +80,20 @@ export default async function AdminHome() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         {tiles.map((t) => (
           <Card key={t.label}>
-            <p className="text-xs text-ink-500">{t.label}</p>
+            <p className="text-xs text-muted">{t.label}</p>
             <p className="font-display mt-2 text-4xl">{t.value}</p>
           </Card>
         ))}
       </div>
 
       <Card className="p-0">
-        <h2 className="px-5 pt-5 text-sm font-extrabold">Actividad de seguridad reciente</h2>
+        <h2 className="px-5 pt-5 text-sm font-semibold">Actividad de seguridad reciente</h2>
         {events.length === 0 ? (
-          <p className="px-5 py-6 text-sm text-ink-500">Sin eventos todavía.</p>
+          <p className="px-5 py-6 text-sm text-muted">Sin eventos todavía.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="mt-3 w-full min-w-[32rem] text-left text-sm">
-              <thead className="text-xs text-ink-500">
+              <thead className="text-xs text-muted">
                 <tr>
                   <th className="px-5 py-2 font-semibold">Evento</th>
                   <th className="px-5 py-2 font-semibold">Usuario</th>
@@ -101,13 +101,13 @@ export default async function AdminHome() {
                   <th className="px-5 py-2 font-semibold">Fecha</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ink-200">
+              <tbody className="divide-y divide-line">
                 {events.map((e) => (
                   <tr key={e.id}>
                     <td className="px-5 py-3">{ACTION_LABEL[e.action] ?? e.action}</td>
-                    <td className="px-5 py-3 text-ink-600">{e.email ?? "—"}</td>
-                    <td className="px-5 py-3 text-ink-600">{e.ip ?? "—"}</td>
-                    <td className="px-5 py-3 whitespace-nowrap text-ink-600">{dateFmt.format(e.createdAt)}</td>
+                    <td className="px-5 py-3 text-muted">{e.email ?? "—"}</td>
+                    <td className="px-5 py-3 text-muted">{e.ip ?? "—"}</td>
+                    <td className="px-5 py-3 whitespace-nowrap text-muted">{dateFmt.format(e.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>

@@ -15,7 +15,7 @@ export function Ring({ value, label, color = "#191BDF", size = 96 }: { value: nu
           {Math.round(v)}%
         </text>
       </svg>
-      <figcaption className="text-center text-xs font-semibold text-ink-700">{label}</figcaption>
+      <figcaption className="text-center text-xs font-semibold text-fg-2">{label}</figcaption>
     </figure>
   );
 }
@@ -27,8 +27,8 @@ export function Bars({ items, title }: { items: { label: string; value: number; 
     <div role="img" aria-label={title} className="flex flex-col gap-2">
       {items.map((i) => (
         <div key={i.label} className="flex items-center gap-3 text-sm">
-          <span className="w-28 shrink-0 text-ink-700">{i.label}</span>
-          <span className="h-3 flex-1 overflow-hidden rounded-full bg-ink-200">
+          <span className="w-28 shrink-0 text-fg-2">{i.label}</span>
+          <span className="h-3 flex-1 overflow-hidden rounded-full bg-track">
             <span className="block h-full rounded-full" style={{ width: `${Math.max(3, (i.value / max) * 100)}%`, background: i.color ?? "#191BDF" }} />
           </span>
           <span className="w-10 text-right font-semibold">{Math.round(i.value)}%</span>
@@ -58,10 +58,10 @@ export function Spark({ points, label }: { points: { label: string; value: numbe
 }
 
 const TONE_STYLE = {
-  sube: { cls: "bg-exito-100 text-exito", Icon: ArrowUpRight, word: "subió" },
-  baja: { cls: "bg-alerta-100 text-alerta", Icon: ArrowDownRight, word: "bajó" },
-  igual: { cls: "bg-ink-100 text-ink-700", Icon: Minus, word: "igual" },
-  nuevo: { cls: "bg-azul-50 text-azul", Icon: Sparkles, word: "primer dato" },
+  sube: { cls: "bg-stage-won-bg text-stage-won-fg", Icon: ArrowUpRight, word: "subió" },
+  baja: { cls: "bg-tint-red-bg text-danger", Icon: ArrowDownRight, word: "bajó" },
+  igual: { cls: "bg-hover text-fg-2", Icon: Minus, word: "igual" },
+  nuevo: { cls: "bg-nav-active-bg text-accent-text", Icon: Sparkles, word: "primer dato" },
 } as const;
 
 export function DeltaChip({ change, tone }: { change: number | null; tone: keyof typeof TONE_STYLE }) {
@@ -76,11 +76,11 @@ export function DeltaChip({ change, tone }: { change: number | null; tone: keyof
 
 export function IndicatorCard({ etiqueta, valor, change, tone, explicacion }: { etiqueta: string; valor: string; change: number | null; tone: keyof typeof TONE_STYLE; explicacion?: string }) {
   return (
-    <div className="flex flex-col gap-1.5 rounded-card bg-blanco p-4 shadow-card">
-      <p className="text-xs text-ink-500">{etiqueta}</p>
-      <p className="font-display text-3xl">{valor}</p>
+    <div className="flex flex-col gap-1.5 rounded-lg bg-card p-4 shadow-card">
+      <p className="text-xs text-muted">{etiqueta}</p>
+      <p className="titular text-xl">{valor}</p>
       <DeltaChip change={change} tone={tone} />
-      {explicacion && <p className="text-xs text-ink-600">{explicacion}</p>}
+      {explicacion && <p className="text-xs text-muted">{explicacion}</p>}
     </div>
   );
 }

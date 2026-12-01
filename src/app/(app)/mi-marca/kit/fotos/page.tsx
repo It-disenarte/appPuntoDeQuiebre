@@ -23,10 +23,10 @@ export default async function FotosPage() {
       <PageHeader eyebrow="Último paso" title="Tus fotos" />
       <Card className="flex flex-col gap-4">
         <p className="font-semibold">Sube 3 o 4 fotos que subirías normalmente a tu Instagram, salgas o no en ellas.</p>
-        <p className="text-sm text-ink-600">Así eliges con qué te identificas. Solo tú las ves, y las usamos para mostrar cómo quedan tus portadas.</p>
+        <p className="text-sm text-muted">Así eliges con qué te identificas. Solo tú las ves, y las usamos para mostrar cómo quedan tus portadas.</p>
         <PhotoUploader photos={kit.photos.map((p) => ({ id: p.id }))} />
       </Card>
-      <Link href="/mi-marca/kit" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
+      <Link href="/mi-marca/kit" className="self-start text-sm font-semibold text-accent-text underline underline-offset-4">
         Ver todas las rondas
       </Link>
     </div>

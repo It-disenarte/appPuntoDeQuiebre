@@ -5,7 +5,7 @@ import { clampSpeed, estimateSeconds, SPEED_LABEL, SPEEDS } from "@/lib/recordin
 
 const CW = 360;
 const CH = 640;
-const FONT = '800 50px "Archivo", system-ui, sans-serif';
+const FONT = '700 50px -apple-system, "Inter", system-ui, sans-serif';
 const LINE_H = 62;
 
 /** Parte el texto en líneas que caben en el ancho del lienzo (respeta los saltos de párrafo). */
@@ -280,7 +280,7 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
               Cerrar el teleprompter flotante
             </button>
           ) : (
-            <button type="button" onClick={() => void openPip()} className="tap h-14 w-full rounded-full bg-naranja px-6 text-base font-extrabold text-negro shadow-card">
+            <button type="button" onClick={() => void openPip()} className="tap h-14 w-full rounded-full bg-accent px-6 text-base font-semibold text-accent-fg shadow-card">
               {openLabel}
             </button>
           )
@@ -297,7 +297,7 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
           </div>
         </details>
         {note && (
-          <p role="status" className="text-xs font-semibold text-naranja">
+          <p role="status" className="text-xs font-semibold text-accent-text">
             {note}
           </p>
         )}
@@ -307,8 +307,8 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative overflow-hidden rounded-card bg-negro">
-        <div ref={boxRef} className="h-[44dvh] overflow-y-auto p-4 text-2xl leading-snug font-extrabold whitespace-pre-line" tabIndex={0} aria-label="Teleprompter">
+      <div className="relative overflow-hidden rounded-lg bg-negro">
+        <div ref={boxRef} className="h-[44dvh] overflow-y-auto p-4 text-2xl leading-snug font-semibold whitespace-pre-line" tabIndex={0} aria-label="Teleprompter">
           {text || "Esta pieza no tiene guion."}
         </div>
         {running && count > 0 && <div className="absolute inset-0 grid place-items-center bg-negro/60 text-8xl font-black">{count}</div>}
@@ -318,7 +318,7 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
           Velocidad
         </label>
         <input id="rd-vel" type="range" min={1} max={5} value={speed} onChange={(e) => setSpeed(clampSpeed(Number(e.target.value)))} className="flex-1 accent-blanco" />
-        <span className="w-24 text-right font-extrabold">{SPEED_LABEL[speed - 1]}</span>
+        <span className="w-24 text-right font-semibold">{SPEED_LABEL[speed - 1]}</span>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button type="button" onClick={() => (restart(), closePip(), onClose())} className="tap rounded-full border border-ink-600 px-4 text-sm font-semibold">
@@ -328,13 +328,13 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
           <button type="button" onClick={restart} className="tap rounded-full border border-ink-600 px-4 text-sm font-semibold">
             Reiniciar
           </button>
-          <button type="button" onClick={() => (running ? setRun(false) : begin())} className="tap rounded-full bg-blanco px-5 text-sm font-semibold text-negro">
+          <button type="button" onClick={() => (running ? setRun(false) : begin())} className="tap rounded-full bg-card px-5 text-sm font-semibold text-ink">
             {running ? "Pausar" : started ? "Continuar" : "Empezar"}
           </button>
         </div>
       </div>
       {supportsPip && !pip && (
-        <button type="button" onClick={() => void openPip()} className="tap self-start rounded-full bg-naranja px-5 text-sm font-semibold text-negro">
+        <button type="button" onClick={() => void openPip()} className="tap self-start rounded-full bg-accent px-5 text-sm font-semibold text-accent-fg">
           Abrir en ventana flotante
         </button>
       )}
@@ -344,7 +344,7 @@ export function ScriptReader({ text, onClose, floatingOnly = false, openLabel = 
         </button>
       )}
       {note && (
-        <p role="status" className="text-xs font-semibold text-naranja">
+        <p role="status" className="text-xs font-semibold text-accent-text">
           {note}
         </p>
       )}

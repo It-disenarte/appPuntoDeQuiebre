@@ -165,18 +165,18 @@ export function ExportButtons({ items, name, carouselId, animation }: { items: I
         </Button>
       </div>
       {error && (
-        <p role="alert" className="text-sm text-alerta">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
       {animation && carouselId && (
-        <div className="mt-2 flex flex-col gap-3 rounded-xl border border-ink-200 p-4">
+        <div className="mt-2 flex flex-col gap-3 rounded-xl border border-line p-4">
           <div>
-            <p className="font-extrabold">Carrusel animado</p>
-            <p className="text-xs text-ink-600">Una IA mira cada slide y decide qué animar y cómo (cómo entran las letras, el ícono o la imagen, qué hace el fondo). Cada slide queda como un video corto (4:5) para subirlos a Instagram en orden, como un carrusel con videos.</p>
+            <p className="font-semibold">Carrusel animado</p>
+            <p className="text-xs text-muted">Una IA mira cada slide y decide qué animar y cómo (cómo entran las letras, el ícono o la imagen, qué hace el fondo). Cada slide queda como un video corto (4:5) para subirlos a Instagram en orden, como un carrusel con videos.</p>
           </div>
           {!animation.allowed ? (
-            <p role="status" className="rounded-lg bg-naranja-100 p-3 text-sm text-ink-900">
+            <p role="status" className="rounded-lg bg-stage-conv-bg p-3 text-sm text-ink">
               El carrusel animado es del <strong>plan Pro</strong>. Puedes subir de plan desde{" "}
               <Link href="/suscripcion" className="font-semibold underline underline-offset-4">
                 Suscripción
@@ -192,44 +192,44 @@ export function ExportButtons({ items, name, carouselId, animation }: { items: I
             <>
               {animation.status === "lista" && animation.clips.length > 0 && (
                 <div className="flex flex-col gap-3">
-                  {animation.hiloComun && <p className="text-sm text-ink-700">{animation.ai ? "Así decidí animarlo: " : "Animación básica: "}{animation.hiloComun}</p>}
+                  {animation.hiloComun && <p className="text-sm text-fg-2">{animation.ai ? "Así decidí animarlo: " : "Animación básica: "}{animation.hiloComun}</p>}
                   <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {animation.clips.map((c) => (
                       <li key={c.n} className="flex flex-col gap-1.5">
                         <video controls playsInline muted loop preload="metadata" className="aspect-[4/5] w-full rounded-lg bg-negro" src={`/api/carruseles/${carouselId}/animado?n=${c.n}#t=2`}>
                           Tu navegador no puede reproducir este video.
                         </video>
-                        {c.porque && <p className="text-xs text-ink-600">{c.porque}</p>}
-                        <a href={`/api/carruseles/${carouselId}/animado?n=${c.n}&descargar=1`} className="text-xs font-semibold text-azul underline underline-offset-4">
+                        {c.porque && <p className="text-xs text-muted">{c.porque}</p>}
+                        <a href={`/api/carruseles/${carouselId}/animado?n=${c.n}&descargar=1`} className="text-xs font-semibold text-accent-text underline underline-offset-4">
                           Descargar el slide {c.n} · {c.seconds} s
                         </a>
                       </li>
                     ))}
                   </ul>
                   <div className="flex flex-wrap items-center gap-2">
-                    <a href={`/api/carruseles/${carouselId}/animado?descargar=1`} className="tap inline-flex items-center rounded-full bg-azul px-5 text-sm font-semibold text-blanco">
+                    <a href={`/api/carruseles/${carouselId}/animado?descargar=1`} className="tap inline-flex items-center rounded-full bg-accent px-5 text-sm font-semibold text-blanco">
                       Descargar todos (ZIP)
                     </a>
-                    <span className="text-xs text-ink-500">Se conservan 30 días: descárgalos antes.</span>
+                    <span className="text-xs text-muted">Se conservan 30 días: descárgalos antes.</span>
                   </div>
                 </div>
               )}
               {animation.status === "error" && (
-                <p role="alert" className="rounded-xl bg-alerta-100 p-3 text-sm font-semibold text-alerta">
+                <p role="alert" className="rounded-xl bg-tint-red-bg p-3 text-sm font-semibold text-danger">
                   No pudimos animar tu carrusel: {animation.error || "algo falló."} Inténtalo de nuevo.
                 </p>
               )}
               <Button type="button" variant={animation.status === "lista" ? "outline" : "primary"} onClick={makeVideo} disabled={busy} className="self-start">
                 {busy ? (progress || "Preparando…") : animation.status === "lista" ? "Volver a animar" : "Animar mi carrusel"}
               </Button>
-              <p className="text-xs text-ink-500">
+              <p className="text-xs text-muted">
                 {animation.left > 0 ? `Te quedan ${animation.left} de ${animation.limit} carruseles animados este mes.` : `Ya usaste tus ${animation.limit} carruseles animados de este mes. Volver a animar uno que ya tiene animación no gasta otro.`} Antes de animarlo, revisa que tus imágenes ya estén puestas.
               </p>
             </>
           )}
         </div>
       )}
-      <p className="text-xs text-ink-500">Los PNG salen en 1080 × 1350 (4:5), listos para subir a Instagram en orden. “Lo quiero en Canva” baja un archivo PowerPoint con el texto editable: en Canva elige Crear un diseño → Importar archivo. Es una aproximación: revisa tipografías y detalles.</p>
+      <p className="text-xs text-muted">Los PNG salen en 1080 × 1350 (4:5), listos para subir a Instagram en orden. “Lo quiero en Canva” baja un archivo PowerPoint con el texto editable: en Canva elige Crear un diseño → Importar archivo. Es una aproximación: revisa tipografías y detalles.</p>
       <style>{LAYER_CSS}</style>
       {/* Lienzos a tamaño real, fuera de la pantalla, solo para exportar. */}
       <div ref={stage} aria-hidden style={{ position: "fixed", left: -20000, top: 0, pointerEvents: "none" }}>

@@ -10,8 +10,8 @@ export const metadata: Metadata = { title: "Mi perfil de voz" };
 
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
   <div>
-    <dt className="text-xs text-ink-500">{label}</dt>
-    <dd className="text-sm text-ink-900">{children}</dd>
+    <dt className="text-xs text-muted">{label}</dt>
+    <dd className="text-sm text-ink">{children}</dd>
   </div>
 );
 const Pills = ({ items }: { items: string[] }) => (
@@ -35,12 +35,12 @@ export default async function VozPage({ searchParams }: PageProps<"/mi-marca/voz
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <Steps overview={overview} current="voz" />
       <PageHeader eyebrow="Mi marca" title="Tu perfil de voz" />
-      <p className="text-ink-700">Describe cómo hablas, para que todo lo que escribe la app suene a ti y no a una máquina. Se arma con tu historia.</p>
+      <p className="text-fg-2">Describe cómo hablas, para que todo lo que escribe la app suene a ti y no a una máquina. Se arma con tu historia.</p>
 
       {!profile ? (
         <Card>
-          <p className="font-extrabold">Todavía no tienes perfil de voz</p>
-          <p className="mt-1 text-sm text-ink-600">Se genera junto con tu brújula, cuando terminas tu historia y tus elecciones rápidas.</p>
+          <p className="font-semibold">Todavía no tienes perfil de voz</p>
+          <p className="mt-1 text-sm text-muted">Se genera junto con tu brújula, cuando terminas tu historia y tus elecciones rápidas.</p>
           <ButtonLink href={overview.next?.href ?? "/mi-marca/historia"} className="mt-4" size="sm">
             {overview.next?.text ?? "Ir a mi historia"}
           </ButtonLink>
@@ -54,7 +54,7 @@ export default async function VozPage({ searchParams }: PageProps<"/mi-marca/voz
             Editar mi voz
           </ButtonLink>
           {profile.mock && (
-            <p className="rounded-xl bg-naranja-100 p-4 text-sm text-ink-900">
+            <p className="rounded-xl bg-stage-conv-bg p-4 text-sm text-ink">
               <strong>Versión de prueba.</strong> Se calculó con reglas sobre tus respuestas (y, si grabaste, con un texto de ejemplo en lugar de la transcripción real). El perfil real lo hace la IA.
             </p>
           )}
@@ -103,20 +103,20 @@ export default async function VozPage({ searchParams }: PageProps<"/mi-marca/voz
           </Card>
 
           <Card className="flex flex-col gap-2">
-            <h2 className="text-sm font-extrabold">Así sonaría en tu voz</h2>
-            <p className="text-sm text-ink-500">Genérico: {profile.content.ejemplo.generico}</p>
-            <p className="rounded-xl bg-azul-50 p-4 text-sm text-ink-900">En tu voz: {profile.content.ejemplo.en_su_voz}</p>
+            <h2 className="text-sm font-semibold">Así sonaría en tu voz</h2>
+            <p className="text-sm text-muted">Genérico: {profile.content.ejemplo.generico}</p>
+            <p className="rounded-xl bg-nav-active-bg p-4 text-sm text-ink">En tu voz: {profile.content.ejemplo.en_su_voz}</p>
           </Card>
 
           <Card>
-            <h2 className="text-sm font-extrabold">Reglas para tus guiones</h2>
-            <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">{profile.content.reglas_para_guiones.map((x, i) => <li key={`${x}-${i}`}>{x}</li>)}</ul>
-            <p className="mt-3 text-xs text-ink-500">La prueba de voz (3 guiones cortos para calificar) llega con la generación de guiones.</p>
+            <h2 className="text-sm font-semibold">Reglas para tus guiones</h2>
+            <ul className="mt-2 list-disc pl-5 text-sm text-fg-2">{profile.content.reglas_para_guiones.map((x, i) => <li key={`${x}-${i}`}>{x}</li>)}</ul>
+            <p className="mt-3 text-xs text-muted">La prueba de voz (3 guiones cortos para calificar) llega con la generación de guiones.</p>
           </Card>
 
           {overview.manualApproved && overview.next && (
-            <div className="flex flex-col gap-2 rounded-card border-2 border-azul bg-azul-50 p-4">
-              <p className="text-sm font-extrabold">¿Suena a ti? Sigue tu alta</p>
+            <div className="flex flex-col gap-2 rounded-lg border-2 border-accent bg-nav-active-bg p-4">
+              <p className="text-sm font-semibold">¿Suena a ti? Sigue tu alta</p>
               <ButtonLink href={overview.next.href} size="lg" className="self-start">
                 {overview.next.text} →
               </ButtonLink>

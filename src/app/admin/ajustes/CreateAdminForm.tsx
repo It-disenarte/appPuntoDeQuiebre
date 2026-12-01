@@ -8,7 +8,7 @@ import { TempPasswordNotice } from "../clientes/[id]/ClientActions";
 export function CreateAdminForm() {
   const [state, action, pending] = useActionState<AdminState, FormData>(createAdminAction, undefined);
   return (
-    <form action={action} className="flex flex-col gap-3 border-t border-ink-200 pt-4">
+    <form action={action} className="flex flex-col gap-3 border-t border-line pt-4">
       <p className="text-sm font-semibold">Agregar administrador</p>
       <FormError message={state?.error} />
       {state?.tempPassword && <TempPasswordNotice password={state.tempPassword} />}

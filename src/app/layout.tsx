@@ -1,16 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo } from "next/font/google";
+import localFont from "next/font/local";
+import { headers } from "next/headers";
 import { connection } from "next/server";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { KeyboardAssist } from "@/components/ui/KeyboardAssist";
+import { THEME_BOOT } from "@/lib/theme";
 import "./globals.css";
 
-const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin", "latin-ext"], display: "swap" });
-const archivo = Archivo({
-  variable: "--font-archivo",
-  weight: ["400", "600", "800"],
-  subsets: ["latin", "latin-ext"],
+// Inter autoalojada (en equipos Apple se usa la letra del sistema).
+const inter = localFont({
+  variable: "--font-inter",
   display: "swap",
+  src: [
+    { path: "../../public/fonts/inter/inter-latin-400-normal.woff2", weight: "400" },
+    { path: "../../public/fonts/inter/inter-latin-500-normal.woff2", weight: "500" },
+    { path: "../../public/fonts/inter/inter-latin-600-normal.woff2", weight: "600" },
+    { path: "../../public/fonts/inter/inter-latin-700-normal.woff2", weight: "700" },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -26,15 +32,21 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#191BDF",
+  themeColor: "#F2F3F7",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Todas las páginas se renderizan por petición: es necesario para aplicar el nonce de la CSP
   // (src/proxy.ts) a los scripts de Next. La app es autenticada y dinámica de todos modos.
   await connection();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="es-MX" className={`${anton.variable} ${archivo.variable} h-full antialiased`}>
+    // suppressHydrationWarning: el guion del tema puede poner data-theme antes de que React tome la página.
+    <html lang="es-MX" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Aplica el tema guardado antes de pintar, para que no parpadee en claro. */}
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body className="min-h-full">
         {children}
         <ServiceWorkerRegister />

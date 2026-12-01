@@ -19,7 +19,7 @@ export function ScaledSlide(props: Props) {
     return () => ro.disconnect();
   }, []);
   return (
-    <div ref={box} className="relative w-full overflow-hidden rounded-lg bg-ink-100 shadow-card" style={{ aspectRatio: `${W} / ${H}` }}>
+    <div ref={box} className="relative w-full overflow-hidden rounded-lg bg-hover shadow-card" style={{ aspectRatio: `${W} / ${H}` }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: `scale(${scale})`, transformOrigin: "top left" }}>
         <SlideCanvas {...props} />
       </div>

@@ -40,7 +40,7 @@ export function ShotUploader({ period, count }: { period: string; count: number 
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-3 gap-3 md:grid-cols-4">
         {Array.from({ length: count }, (_, i) => (
-          <div key={i} className="relative overflow-hidden rounded-xl bg-ink-100" style={{ aspectRatio: "9 / 16" }}>
+          <div key={i} className="relative overflow-hidden rounded-xl bg-hover" style={{ aspectRatio: "9 / 16" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/api/metricas/captura/${i}?periodo=${period}&t=${count}`} alt={`Captura ${i + 1}`} className="size-full object-cover" />
             <form action={removeShotAction} className="absolute right-1 top-1">
@@ -53,7 +53,7 @@ export function ShotUploader({ period, count }: { period: string; count: number 
           </div>
         ))}
         {count < MAX && (
-          <label className="tap grid cursor-pointer place-items-center rounded-xl border-2 border-dashed border-ink-300 text-center text-sm font-semibold text-ink-600 hover:bg-ink-100" style={{ aspectRatio: "9 / 16" }}>
+          <label className="tap grid cursor-pointer place-items-center rounded-xl border-2 border-dashed border-line-input text-center text-sm font-semibold text-muted hover:bg-hover" style={{ aspectRatio: "9 / 16" }}>
             <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={(e) => upload(e.target.files)} disabled={busy} />
             <span className="flex flex-col items-center gap-1 px-2">
               <ImagePlus className="size-6" aria-hidden />
@@ -63,11 +63,11 @@ export function ShotUploader({ period, count }: { period: string; count: number 
         )}
       </div>
       {error && (
-        <p role="alert" className="rounded-xl bg-alerta-100 px-4 py-3 text-sm font-semibold text-alerta">
+        <p role="alert" className="rounded-xl bg-tint-red-bg px-4 py-3 text-sm font-semibold text-danger">
           {error}
         </p>
       )}
-      <p className="text-xs text-ink-500">
+      <p className="text-xs text-muted">
         {count} de {MAX} capturas (mínimo 1). JPG, PNG o WebP de hasta 8 MB. <strong>Las borramos en cuanto las leemos</strong>: solo guardamos los números.
       </p>
       <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-2">

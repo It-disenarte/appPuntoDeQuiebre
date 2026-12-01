@@ -47,12 +47,12 @@ export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ron
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <Steps overview={overview} current="kit" />
       <PageHeader eyebrow={`Ronda ${n} de 5`} title={ROUND_TITLES[n]!} />
-      <p className="text-ink-700">{INTRO[n]}</p>
-      {kit.mock && <p className="rounded-xl bg-naranja-100 p-3 text-xs text-ink-900">Versión de prueba: opciones generadas con reglas, no con IA.</p>}
+      <p className="text-fg-2">{INTRO[n]}</p>
+      {kit.mock && <p className="rounded-xl bg-stage-conv-bg p-3 text-xs text-ink">Versión de prueba: opciones generadas con reglas, no con IA.</p>}
 
       {n <= 2 && (
-        <div className="flex flex-col gap-4 rounded-card border-2 border-azul bg-azul-50 p-5">
-          <p className="text-xl font-extrabold leading-snug text-negro">¿Ya tienes definidos los colores de tu marca personal?</p>
+        <div className="flex flex-col gap-4 rounded-lg border-2 border-accent bg-nav-active-bg p-5">
+          <p className="text-xl font-semibold leading-snug text-ink">¿Ya tienes definidos los colores de tu marca personal?</p>
           <ButtonLink href="/mi-marca/kit/colores" size="lg" className="h-16! w-full text-xl!">
             Da clic aquí →
           </ButtonLink>
@@ -76,7 +76,7 @@ export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ron
           />
         )}
       </Card>
-      <Link href="/mi-marca/kit" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
+      <Link href="/mi-marca/kit" className="self-start text-sm font-semibold text-accent-text underline underline-offset-4">
         Ver todas las rondas
       </Link>
     </div>

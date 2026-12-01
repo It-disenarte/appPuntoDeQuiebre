@@ -20,9 +20,9 @@ export async function FullVideoSection({ userId, pieceId }: { userId: string; pi
     </form>
   );
   return (
-    <section id="video" className="flex scroll-mt-4 flex-col gap-3 rounded-card bg-ink-800 p-4" aria-label="Video completo">
+    <section id="video" className="flex scroll-mt-4 flex-col gap-3 rounded-lg bg-ink-800 p-4" aria-label="Video completo">
       {working && <Poller />}
-      <h2 className="font-extrabold">Tu video completo</h2>
+      <h2 className="font-semibold">Tu video completo</h2>
       {!exp && (
         <>
           <p className="text-sm text-ink-300">Unimos tu gancho, cuerpo y cierre en un solo video vertical (1080 × 1920) listo para subir.</p>
@@ -44,7 +44,7 @@ export async function FullVideoSection({ userId, pieceId }: { userId: string; pi
       )}
       {exp?.status === "lista" && (
         <>
-          {outdated && <p className="rounded-lg bg-naranja-100 p-3 text-xs text-ink-900">Regrabaste una parte después de armar este video. Vuélvelo a armar para que incluya tu toma nueva.</p>}
+          {outdated && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Regrabaste una parte después de armar este video. Vuélvelo a armar para que incluya tu toma nueva.</p>}
           <video src={`/api/grabaciones/video/${pieceId}`} controls playsInline preload="metadata" className="mx-auto aspect-9/16 max-h-[60dvh] w-auto max-w-full rounded-lg bg-negro" />
           <p className="text-xs text-ink-300">
             {exp.seconds ?? 0} s · {megabytes(exp.bytes ?? 0)} MB
@@ -57,7 +57,7 @@ export async function FullVideoSection({ userId, pieceId }: { userId: string; pi
             aquí abajo (plan Pro).
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <a href={`/api/grabaciones/video/${pieceId}?descargar=1`} className="tap inline-flex items-center rounded-full bg-blanco px-5 text-sm font-semibold text-negro">
+            <a href={`/api/grabaciones/video/${pieceId}?descargar=1`} className="tap inline-flex items-center rounded-full bg-card px-5 text-sm font-semibold text-ink">
               Descargar video
             </a>
             {outdated && join("Volver a armarlo", "ghost")}

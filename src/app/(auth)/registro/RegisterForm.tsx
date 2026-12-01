@@ -37,12 +37,12 @@ export function RegisterForm({ initialCode }: { initialCode?: string }) {
           minLength={PASSWORD_MIN}
           hint={`Mínimo ${PASSWORD_MIN} caracteres, con letras y un número.`}
         />
-        <button type="button" onClick={() => setShow((v) => !v)} className="tap self-start text-sm font-semibold text-azul underline underline-offset-4">
+        <button type="button" onClick={() => setShow((v) => !v)} className="tap self-start text-sm font-semibold text-accent-text underline underline-offset-4">
           {show ? "Ocultar contraseña" : "Mostrar contraseña"}
         </button>
       </div>
-      <details open={Boolean(code)} className="rounded-xl bg-ink-100 px-4 py-3">
-        <summary className="cursor-pointer text-sm font-semibold text-ink-800">¿Tienes un código?</summary>
+      <details open={Boolean(code)} className="rounded-xl bg-hover px-4 py-3">
+        <summary className="cursor-pointer text-sm font-semibold text-ink">¿Tienes un código?</summary>
         <div className="mt-3">
           <Field label="Código del webinar" name="code" autoCapitalize="characters" spellCheck={false} maxLength={40} defaultValue={code} hint="Con tu código tienes 30 días gratis del plan Básico." />
         </div>
@@ -53,11 +53,11 @@ export function RegisterForm({ initialCode }: { initialCode?: string }) {
         label={
           <>
             Soy mayor de 18 años y acepto los{" "}
-            <Link href="/terminos" target="_blank" className="font-semibold text-azul underline">
+            <Link href="/terminos" target="_blank" className="font-semibold text-accent-text underline">
               términos
             </Link>{" "}
             y la{" "}
-            <Link href="/privacidad" target="_blank" className="font-semibold text-azul underline">
+            <Link href="/privacidad" target="_blank" className="font-semibold text-accent-text underline">
               privacidad
             </Link>
             .

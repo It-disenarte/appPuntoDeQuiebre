@@ -24,7 +24,7 @@ export default async function SuscripcionesPage() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {tiles.map((t) => (
           <Card key={t} className="p-4">
-            <p className="text-xs text-ink-500">{t === "none" ? "Terminadas" : ACCESS_LABEL[t]}</p>
+            <p className="text-xs text-muted">{t === "none" ? "Terminadas" : ACCESS_LABEL[t]}</p>
             <p className="font-display mt-2 text-3xl">{counts[t] ?? 0}</p>
           </Card>
         ))}
@@ -32,7 +32,7 @@ export default async function SuscripcionesPage() {
       <Card className="p-0">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[44rem] text-left text-sm">
-            <thead className="text-xs text-ink-500">
+            <thead className="text-xs text-muted">
               <tr>
                 <th className="px-5 py-3 font-semibold">Cliente</th>
                 <th className="px-5 py-3 font-semibold">Plan</th>
@@ -40,23 +40,23 @@ export default async function SuscripcionesPage() {
                 <th className="px-5 py-3 font-semibold">Próxima fecha</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink-200">
+            <tbody className="divide-y divide-line">
               {rows.map((r) => {
                 const next = r.access === "trialing" ? r.trialEnd : r.currentPeriodEnd;
                 return (
                   <tr key={r.userId}>
                     <td className="px-5 py-3">
-                      <Link href={`/admin/clientes/${r.userId}`} className="font-semibold text-azul hover:underline">
+                      <Link href={`/admin/clientes/${r.userId}`} className="font-semibold text-accent-text hover:underline">
                         {r.name}
                       </Link>
-                      <p className="text-xs text-ink-500">{r.email}</p>
+                      <p className="text-xs text-muted">{r.email}</p>
                     </td>
                     <td className="px-5 py-3">{PLANS[r.plan].name}</td>
                     <td className="px-5 py-3">
                       <Chip tone={ACCESS_TONE[r.access]}>{ACCESS_LABEL[r.access]}</Chip>
-                      {r.cancelAtPeriodEnd && <p className="mt-1 text-xs text-ink-500">Cancela al final del periodo</p>}
+                      {r.cancelAtPeriodEnd && <p className="mt-1 text-xs text-muted">Cancela al final del periodo</p>}
                     </td>
-                    <td className="px-5 py-3 whitespace-nowrap text-ink-600">
+                    <td className="px-5 py-3 whitespace-nowrap text-muted">
                       {next ? `${r.access === "trialing" ? "Primer cobro" : r.cancelAtPeriodEnd ? "Termina" : "Renueva"} ${formatDate(next)}` : "—"}
                     </td>
                   </tr>
@@ -64,7 +64,7 @@ export default async function SuscripcionesPage() {
               })}
               {rows.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-5 py-8 text-center text-ink-500">
+                  <td colSpan={4} className="px-5 py-8 text-center text-muted">
                     Aún no hay suscripciones.
                   </td>
                 </tr>

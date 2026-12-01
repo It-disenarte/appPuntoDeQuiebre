@@ -69,17 +69,17 @@ export default async function HoyPage() {
         eyebrow={`Hola, ${firstName}`}
         title="Tu día"
         action={
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-naranja px-3.5 py-2 text-sm font-extrabold text-negro">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-2 text-sm font-semibold text-accent-fg">
             <Flame className="size-4" aria-hidden /> {streak} {streak === 1 ? "día" : "días"}
           </span>
         }
       />
-      <p className="-mt-2 text-sm text-ink-600 italic">{phrase}</p>
+      <p className="-mt-2 text-sm text-muted italic">{phrase}</p>
       {metricsPending && !nextStep && (
-        <Card data-tour="metricas-pendientes" className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-naranja">
+        <Card data-tour="metricas-pendientes" className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-accent">
           <div>
-            <p className="font-extrabold">Pásame tus métricas de {monthName(metricPeriod)}</p>
-            <p className="text-sm text-ink-600">Unas capturas de las estadísticas de tu Instagram y te explico cómo te fue. Te digo dónde encontrarlas.</p>
+            <p className="font-semibold">Pásame tus métricas de {monthName(metricPeriod)}</p>
+            <p className="text-sm text-muted">Unas capturas de las estadísticas de tu Instagram y te explico cómo te fue. Te digo dónde encontrarlas.</p>
           </div>
           <ButtonLink href={`/progreso/metricas?mes=${metricPeriod}`} size="sm">
             Subir mis capturas
@@ -87,10 +87,10 @@ export default async function HoyPage() {
         </Card>
       )}
       {nextStep && (
-        <Card data-tour="siguiente-paso" className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-azul">
+        <Card data-tour="siguiente-paso" className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-accent">
           <div>
-            <p className="font-extrabold">Lo primero: arma tu marca</p>
-            <p className="text-sm text-ink-600">
+            <p className="font-semibold">Lo primero: arma tu marca</p>
+            <p className="text-sm text-muted">
               {overview.stepsDone} de {overview.stepsTotal} pasos listos. Con ella tus guiones sonarán a ti.
             </p>
           </div>
@@ -106,9 +106,9 @@ export default async function HoyPage() {
             <ol className="grid grid-cols-7 text-center" aria-label="Racha de esta semana">
               {week.map((w, i) => (
                 <li key={i} className="flex flex-col items-center gap-2">
-                  <span className={cn("text-xs", w.state === "today" ? "font-extrabold text-ink-900" : "text-ink-500")}>{w.d}</span>
+                  <span className={cn("text-xs", w.state === "today" ? "font-semibold text-ink" : "text-muted")}>{w.d}</span>
                   <span
-                    className={cn("size-8 rounded-full", w.state === "done" && "bg-naranja", w.state === "today" && "border-[2.5px] border-azul", (w.state === "future" || w.state === "missed") && "bg-ink-200")}
+                    className={cn("size-8 rounded-full", w.state === "done" && "bg-accent", w.state === "today" && "border-[2.5px] border-accent", (w.state === "future" || w.state === "missed") && "bg-track")}
                     aria-label={w.state === "done" ? "cumplido" : w.state === "today" ? "hoy" : w.state === "missed" ? "sin actividad" : "pendiente"}
                   />
                 </li>
@@ -118,7 +118,7 @@ export default async function HoyPage() {
 
           {todays.length > 0 ? (
             todays.map((p) => (
-              <section key={p.id} data-tour="tarea" className="relative overflow-hidden rounded-card bg-azul p-6 text-blanco">
+              <section key={p.id} data-tour="tarea" className="relative overflow-hidden rounded-lg bg-accent p-6 text-blanco">
                 <p className="rotulo text-azul-100">Tarea de hoy</p>
                 <h2 className="font-display mt-3 text-3xl lg:text-4xl">
                   {p.kind === "video" ? "Publica tu video" : "Publica tu carrusel"}: {p.topic}
@@ -135,7 +135,7 @@ export default async function HoyPage() {
             ))
           ) : (
             <Card data-tour="tarea">
-              <p className="text-xs text-ink-500">Tarea de hoy</p>
+              <p className="text-xs text-muted">Tarea de hoy</p>
               {data ? (
                 <p className="mt-2 font-semibold">{upcoming ? `Hoy no publicas. Lo siguiente: ${upcoming.topic}.` : "Hoy no tienes nada que publicar."}</p>
               ) : (
@@ -156,11 +156,11 @@ export default async function HoyPage() {
             </div>
           ) : (
             <Card data-tour="historia" className="flex items-center gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-naranja-100 text-ink-900">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-stage-conv-bg text-ink">
                 <Camera className="size-5" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-ink-500">Historia del día</p>
+                <p className="text-xs text-muted">Historia del día</p>
                 <p className="font-semibold">Tus ideas llegan con tu parrilla semanal.</p>
               </div>
             </Card>
@@ -169,18 +169,18 @@ export default async function HoyPage() {
 
         <div className="flex flex-col gap-4">
           <Card data-tour="sesion">
-            <p className="text-xs text-ink-500">Tu próxima sesión de grabación</p>
+            <p className="text-xs text-muted">Tu próxima sesión de grabación</p>
             {nextBlock ? (
               <>
-                <p className="mt-2 text-lg font-extrabold">
+                <p className="mt-2 text-lg font-semibold">
                   {nextBlock.delta === 0 ? "Hoy" : dayLabel(nextBlock.b.dia)} · {blockRange(nextBlock.b)}
                 </p>
-                <p className="mt-1 text-sm text-ink-500">{readyScripts} {readyScripts === 1 ? "guion listo" : "guiones listos"}</p>
+                <p className="mt-1 text-sm text-muted">{readyScripts} {readyScripts === 1 ? "guion listo" : "guiones listos"}</p>
               </>
             ) : (
               <>
-                <p className="mt-2 text-sm text-ink-600">Define tu horario para que te avisemos cuándo grabar.</p>
-                <Link href="/mi-marca/horario" className="mt-2 inline-block text-sm font-semibold text-azul underline underline-offset-4">
+                <p className="mt-2 text-sm text-muted">Define tu horario para que te avisemos cuándo grabar.</p>
+                <Link href="/mi-marca/horario" className="mt-2 inline-block text-sm font-semibold text-accent-text underline underline-offset-4">
                   Definir mi horario
                 </Link>
               </>
@@ -189,7 +189,7 @@ export default async function HoyPage() {
               Ir al estudio
             </ButtonLink>
           </Card>
-          <p className="px-2 text-center text-sm text-ink-500 italic">“Cada video te acerca a quien necesita escucharte.”</p>
+          <p className="px-2 text-center text-sm text-muted italic">“Cada video te acerca a quien necesita escucharte.”</p>
         </div>
       </div>
     </div>

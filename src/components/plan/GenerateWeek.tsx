@@ -29,12 +29,12 @@ export function GenerateWeek({ week, topics, label }: { week: string; topics: st
       <FormError message={state?.error} />
       <input type="hidden" name="week" value={week} />
       <fieldset className="flex flex-col gap-2">
-        <legend className="text-sm font-semibold text-ink-800">¿De qué quieres que hablen tus historias esta semana? (de 1 a 3, opcional)</legend>
+        <legend className="text-sm font-semibold text-ink">¿De qué quieres que hablen tus historias esta semana? (de 1 a 3, opcional)</legend>
         <div className="flex flex-wrap gap-2">
           {all.map((t) => {
             const on = picked.includes(t);
             return (
-              <label key={t} className={cn("tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none", on ? "border-azul bg-azul text-blanco" : "border-ink-300 bg-blanco text-ink-800 hover:bg-ink-100", !on && picked.length >= 3 && "opacity-50")}>
+              <label key={t} className={cn("tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none", on ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover", !on && picked.length >= 3 && "opacity-50")}>
                 <input type="checkbox" name="temas" value={t} checked={on} onChange={() => toggle(t)} className="sr-only" />
                 {t}
               </label>
@@ -61,11 +61,11 @@ export function GenerateWeek({ week, topics, label }: { week: string; topics: st
           </Button>
         </div>
       </fieldset>
-      <details className="rounded-xl bg-ink-100 p-3">
+      <details className="rounded-xl bg-hover p-3">
         <summary className="cursor-pointer text-sm font-semibold">¿Algún tipo de historia que no quieras ver? (se apaga 4 semanas)</summary>
         <div className="mt-3 flex flex-wrap gap-2">
           {STORY_LIBRARY.map((t) => (
-            <label key={t.tipo} className="tap inline-flex cursor-pointer items-center rounded-full border border-ink-300 bg-blanco px-3 text-xs font-semibold has-[:checked]:border-alerta has-[:checked]:bg-alerta-100 has-[:checked]:text-alerta">
+            <label key={t.tipo} className="tap inline-flex cursor-pointer items-center rounded-full border border-line-input bg-card px-3 text-xs font-semibold has-[:checked]:border-danger has-[:checked]:bg-tint-red-bg has-[:checked]:text-danger">
               <input type="checkbox" name="apagar" value={t.tipo} className="sr-only" />
               {t.tipo}
             </label>
@@ -75,7 +75,7 @@ export function GenerateWeek({ week, topics, label }: { week: string; topics: st
       <Button type="submit" size="lg" disabled={pending} className="self-start">
         {pending && <LoadingOverlay title="Armando tu semana…" />}{pending ? "Armando tu semana…" : label}
       </Button>
-      <p className="text-xs text-ink-500">Tarda unos segundos: escribimos el guion de cada pieza con tu voz.</p>
+      <p className="text-xs text-muted">Tarda unos segundos: escribimos el guion de cada pieza con tu voz.</p>
     </form>
   );
 }

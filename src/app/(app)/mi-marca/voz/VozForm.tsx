@@ -27,10 +27,10 @@ export function VozForm({ profile }: { profile: PerfilVozV1 }) {
     <form action={action} className="flex flex-col gap-4">
       <Card className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="formalidad" className="text-sm font-semibold text-ink-800">
+          <label htmlFor="formalidad" className="text-sm font-semibold text-ink">
             Formalidad
           </label>
-          <select id="formalidad" name="formalidad" defaultValue={val("formalidad", String(profile.formalidad))} className="h-12 rounded-xl border border-ink-300 bg-blanco px-3 text-base">
+          <select id="formalidad" name="formalidad" defaultValue={val("formalidad", String(profile.formalidad))} className="h-12 rounded-xl border border-line-input bg-card px-3 text-base">
             {FORMALITY.map((f, i) => (
               <option key={f} value={i + 1}>
                 {f} ({i + 1} de 5)
@@ -42,7 +42,7 @@ export function VozForm({ profile }: { profile: PerfilVozV1 }) {
       </Card>
 
       <Card className="flex flex-col gap-4">
-        <p className="text-sm text-ink-600">En las listas, escribe una cosa por renglón. Para quitar algo, borra su renglón.</p>
+        <p className="text-sm text-muted">En las listas, escribe una cosa por renglón. Para quitar algo, borra su renglón.</p>
         {VOICE_LIST_FIELDS.map(([k, label]) => area(k, label, profile[k].join("\n")))}
         {area("muletillas", "Muletillas (palabra: cuándo la usas)", muletillasToText(profile.muletillas))}
       </Card>

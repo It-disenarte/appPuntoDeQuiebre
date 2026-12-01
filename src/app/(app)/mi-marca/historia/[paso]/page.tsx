@@ -27,14 +27,14 @@ export default async function PasoPage({ params }: PageProps<"/mi-marca/historia
       <PageHeader eyebrow={`Pregunta ${step.n} de ${STORY_STEPS.length}`} title={step.title} />
       <Card data-tour="pregunta" className="flex flex-col gap-5">
         <p className="text-lg font-semibold">{step.question}</p>
-        <p className="text-sm text-ink-500">No tienes que contar nada que no quieras.</p>
+        <p className="text-sm text-muted">No tienes que contar nada que no quieras.</p>
         {step.kind === "venta" ? (
           <SellForm initialMode={story.sell?.mode ?? ""} initialText={story.sell?.text ?? ""} />
         ) : (
           <StepCapture step={{ id: step.id, minSeconds: step.minSeconds, minWords: step.minWords, followUp: step.followUp }} initialText={initialText} initialChoice={story.storyChoice ?? ""} />
         )}
       </Card>
-      <Link href="/mi-marca/historia" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
+      <Link href="/mi-marca/historia" className="self-start text-sm font-semibold text-accent-text underline underline-offset-4">
         Ver todas las preguntas
       </Link>
     </div>

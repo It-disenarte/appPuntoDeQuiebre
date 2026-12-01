@@ -23,8 +23,8 @@ function Progress({ value, max, label }: { value: number; max: number; label: st
   const pct = Math.min(100, Math.round((value / max) * 100));
   return (
     <div className="w-full">
-      <div className="h-2 overflow-hidden rounded-full bg-ink-200" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={Math.min(value, max)}>
-        <div className={cn("h-full rounded-full transition-all", value >= max ? "bg-exito" : "bg-azul")} style={{ width: `${pct}%` }} />
+      <div className="h-2 overflow-hidden rounded-full bg-track" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={Math.min(value, max)}>
+        <div className={cn("h-full rounded-full transition-all", value >= max ? "bg-stage-won" : "bg-accent")} style={{ width: `${pct}%` }} />
       </div>
     </div>
   );
@@ -132,7 +132,7 @@ function Recorder({ step, choice }: { step: Step; choice: string }) {
   const needsChoice = step.id === "historia" && !choice;
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-card bg-negro p-6 text-blanco">
+    <div className="flex flex-col items-center gap-4 rounded-lg bg-negro p-6 text-blanco">
       <p className="font-display text-6xl tabular-nums">{fmt(seconds)}</p>
       <Progress value={seconds} max={step.minSeconds} label="Tiempo hablado" />
       <p className="text-sm text-ink-300">
@@ -141,9 +141,9 @@ function Recorder({ step, choice }: { step: Step; choice: string }) {
         {phase === "recorded" && "Escúchalo y envíalo, o grábalo de nuevo."}
         {phase === "uploading" && "Procesando tu respuesta…"}
       </p>
-      {warned && phase === "recorded" && <p className="rounded-xl bg-azul-50 px-4 py-3 text-sm text-ink-900">{step.followUp} Puedes grabar de nuevo, o enviarla así.</p>}
+      {warned && phase === "recorded" && <p className="rounded-xl bg-nav-active-bg px-4 py-3 text-sm text-ink">{step.followUp} Puedes grabar de nuevo, o enviarla así.</p>}
       {error && (
-        <p role="alert" className="rounded-xl bg-alerta-100 px-4 py-2 text-sm font-semibold text-alerta">
+        <p role="alert" className="rounded-xl bg-tint-red-bg px-4 py-2 text-sm font-semibold text-danger">
           {error}
         </p>
       )}
@@ -186,7 +186,7 @@ function TextAnswer({ step, choice, initial }: { step: Step; choice: string; ini
       <input type="hidden" name="choice" value={choice} />
       <input type="hidden" name="insisted" value={state?.followUp ? "1" : "0"} />
       <FormError message={state?.error} />
-      <label htmlFor="text" className="text-sm font-semibold text-ink-800">
+      <label htmlFor="text" className="text-sm font-semibold text-ink">
         Escribe como si estuvieras hablando
       </label>
       <textarea
@@ -195,10 +195,10 @@ function TextAnswer({ step, choice, initial }: { step: Step; choice: string; ini
         value={text}
         onChange={(e) => setText(e.target.value)}
         maxLength={6000}
-        className="min-h-56 rounded-xl border border-ink-300 bg-blanco px-4 py-3 text-base text-ink-900 outline-none transition focus:border-azul focus:ring-4 focus:ring-azul/15"
+        className="min-h-56 rounded-xl border border-line-input bg-card px-4 py-3 text-base text-ink outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15"
       />
       <Progress value={words} max={step.minWords} label="Palabras escritas" />
-      <p className="text-xs text-ink-500">
+      <p className="text-xs text-muted">
         {words} de {step.minWords} palabras{words >= step.minWords ? " · ¡listo!" : " · sigue, cuéntanos más"}
       </p>
       <Button type="submit" size="lg" disabled={pending || (step.id === "historia" && !choice)} className="self-start">
@@ -216,14 +216,14 @@ export function StepCapture({ step, initialText, initialChoice }: { step: Step; 
     <div className="flex flex-col gap-4">
       {step.id === "historia" && (
         <fieldset className="flex flex-col gap-2">
-          <legend className="text-sm font-semibold text-ink-800">¿Cuál vas a contar?</legend>
+          <legend className="text-sm font-semibold text-ink">¿Cuál vas a contar?</legend>
           <div className="flex flex-wrap gap-2">
             {STORY_CHOICES.map((c) => (
               <label
                 key={c.value}
                 className={cn(
                   "tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none",
-                  choice === c.value ? "border-azul bg-azul text-blanco" : "border-ink-300 bg-blanco text-ink-800 hover:bg-ink-100",
+                  choice === c.value ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover",
                 )}
               >
                 <input type="radio" name="choicePick" value={c.value} checked={choice === c.value} onChange={() => setChoice(c.value)} className="sr-only" />
@@ -234,7 +234,7 @@ export function StepCapture({ step, initialText, initialChoice }: { step: Step; 
         </fieldset>
       )}
 
-      <div role="tablist" aria-label="Cómo responder" className="flex gap-1 self-start rounded-full bg-ink-200 p-1">
+      <div role="tablist" aria-label="Cómo responder" className="flex gap-1 self-start rounded-full bg-track p-1">
         {(["voz", "texto"] as const).map((m) => (
           <button
             key={m}
@@ -242,7 +242,7 @@ export function StepCapture({ step, initialText, initialChoice }: { step: Step; 
             type="button"
             aria-selected={mode === m}
             onClick={() => setMode(m)}
-            className={cn("tap rounded-full px-4 text-sm font-semibold", mode === m ? "bg-blanco text-ink-900 shadow-card" : "text-ink-600")}
+            className={cn("tap rounded-full px-4 text-sm font-semibold", mode === m ? "bg-card text-ink shadow-card" : "text-muted")}
           >
             {m === "voz" ? "Hablar" : "Escribir"}
           </button>
@@ -253,7 +253,7 @@ export function StepCapture({ step, initialText, initialChoice }: { step: Step; 
 
       <form action={skipStepAction} className="self-start">
         <input type="hidden" name="step" value={step.id} />
-        <button type="submit" className="tap text-sm font-semibold text-ink-600 underline underline-offset-4">
+        <button type="submit" className="tap text-sm font-semibold text-muted underline underline-offset-4">
           Saltar esta pregunta
         </button>
       </form>

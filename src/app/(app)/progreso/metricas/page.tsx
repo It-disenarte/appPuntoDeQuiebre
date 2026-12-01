@@ -33,7 +33,7 @@ export default async function MetricasPage({ searchParams }: PageProps<"/progres
       <PageHeader eyebrow="Progreso" title="Mis métricas" />
       <nav aria-label="Mes" className="flex flex-wrap gap-2">
         {options.map((o) => (
-          <Link key={o.period} href={`/progreso/metricas?mes=${o.period}`} aria-current={o.period === period ? "page" : undefined} className={cn("tap inline-flex items-center rounded-full border px-4 text-sm font-semibold", o.period === period ? "border-azul bg-azul text-blanco" : "border-ink-300 bg-blanco hover:bg-ink-100")}>
+          <Link key={o.period} href={`/progreso/metricas?mes=${o.period}`} aria-current={o.period === period ? "page" : undefined} className={cn("tap inline-flex items-center rounded-full border px-4 text-sm font-semibold", o.period === period ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-hover")}>
             {o.label}
           </Link>
         ))}
@@ -42,10 +42,10 @@ export default async function MetricasPage({ searchParams }: PageProps<"/progres
       {status === "captura" && (
         <>
           <Card className="flex flex-col gap-3">
-            <p className="font-extrabold">Cuéntame cómo te fue en {label}</p>
-            <p className="text-sm text-ink-700">Mientras conectamos Instagram, nos pasas unas <strong>capturas de pantalla de tus estadísticas</strong> una vez al mes. Las leemos, te explicamos tus números en palabras sencillas y los comparamos con tus propios resultados.</p>
+            <p className="font-semibold">Cuéntame cómo te fue en {label}</p>
+            <p className="text-sm text-fg-2">Mientras conectamos Instagram, nos pasas unas <strong>capturas de pantalla de tus estadísticas</strong> una vez al mes. Las leemos, te explicamos tus números en palabras sencillas y los comparamos con tus propios resultados.</p>
             <details>
-              <summary className="cursor-pointer text-sm font-semibold text-azul">¿Dónde las encuentro? (paso a paso)</summary>
+              <summary className="cursor-pointer text-sm font-semibold text-accent-text">¿Dónde las encuentro? (paso a paso)</summary>
               <div className="mt-3">
                 <WhereToFind />
               </div>
@@ -54,25 +54,25 @@ export default async function MetricasPage({ searchParams }: PageProps<"/progres
           <Card>
             <ShotUploader period={period} count={shots} />
           </Card>
-          {report?.status === "captura" && report.error && <p className="text-sm text-alerta">{showFor(admin, report.error)}</p>}
+          {report?.status === "captura" && report.error && <p className="text-sm text-danger">{showFor(admin, report.error)}</p>}
         </>
       )}
 
       {status === "error" && (
         <Card className="flex flex-col gap-3">
-          <p role="alert" className="font-extrabold text-alerta">No pudimos leer tus capturas</p>
-          <p className="text-sm text-ink-700">{showFor(admin, report?.error, "Algo falló.")} Tus capturas siguen guardadas: intenta de nuevo o sube otras.</p>
+          <p role="alert" className="font-semibold text-danger">No pudimos leer tus capturas</p>
+          <p className="text-sm text-fg-2">{showFor(admin, report?.error, "Algo falló.")} Tus capturas siguen guardadas: intenta de nuevo o sube otras.</p>
           <ShotUploader period={period} count={shots} />
         </Card>
       )}
 
       {status === "procesando" && (
         <Card className="flex flex-col gap-2">
-          <p className="font-extrabold">Leyendo tus capturas…</p>
-          <p className="text-sm text-ink-700">Tarda un minuto o menos. Puedes salir de esta pantalla: te avisamos cuando esté listo.</p>
+          <p className="font-semibold">Leyendo tus capturas…</p>
+          <p className="text-sm text-fg-2">Tarda un minuto o menos. Puedes salir de esta pantalla: te avisamos cuando esté listo.</p>
           {report && isStuck(report) && (
             <form action={retryReportAction} className="flex flex-col gap-2">
-              <p className="text-sm font-semibold text-alerta">Está tardando más de lo normal.</p>
+              <p className="text-sm font-semibold text-danger">Está tardando más de lo normal.</p>
               <input type="hidden" name="periodo" value={period} />
               <Button type="submit" size="sm" variant="outline" className="self-start">
                 Reintentar
@@ -85,17 +85,17 @@ export default async function MetricasPage({ searchParams }: PageProps<"/progres
       {status === "revision" && extracted && (
         <>
           <Card className="flex flex-col gap-2">
-            <p className="font-extrabold">Revisa que leímos bien tus números</p>
-            <p className="text-sm text-ink-700">Una IA lee las capturas y a veces se equivoca. Corrige lo que esté mal antes de que te lo explique.</p>
-            {report?.mock && <p className="rounded-lg bg-naranja-100 p-3 text-xs text-ink-900">Son cifras de ejemplo: todavía no hay lectura real de capturas.</p>}
+            <p className="font-semibold">Revisa que leímos bien tus números</p>
+            <p className="text-sm text-fg-2">Una IA lee las capturas y a veces se equivoca. Corrige lo que esté mal antes de que te lo explique.</p>
+            {report?.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Son cifras de ejemplo: todavía no hay lectura real de capturas.</p>}
             {extracted.notas_lectura.length > 0 && (
-              <ul className="list-disc pl-5 text-xs text-ink-600">
+              <ul className="list-disc pl-5 text-xs text-muted">
                 {extracted.notas_lectura.map((n, i) => (
                   <li key={i}>{n}</li>
                 ))}
               </ul>
             )}
-            <p className="text-xs text-ink-500">Periodo que vimos: {extracted.periodo.etiqueta || label}</p>
+            <p className="text-xs text-muted">Periodo que vimos: {extracted.periodo.etiqueta || label}</p>
           </Card>
           <ConfirmForm period={period} values={extracted.cuenta as Record<string, number | null | undefined>} />
         </>
@@ -105,7 +105,7 @@ export default async function MetricasPage({ searchParams }: PageProps<"/progres
         <>
           <ReportView explanation={explanation} cuenta={confirmed.cuenta} mock={report!.mock} />
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/progreso" className="text-sm font-semibold text-azul underline underline-offset-4">
+            <Link href="/progreso" className="text-sm font-semibold text-accent-text underline underline-offset-4">
               Ver mi progreso
             </Link>
             <form action={resetReportAction}>

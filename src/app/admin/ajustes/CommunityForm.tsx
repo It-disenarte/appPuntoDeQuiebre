@@ -20,7 +20,7 @@ export function CommunityForm({ v }: { v: Community }) {
       <Button type="submit" disabled={pending} className="self-start">
         {pending ? "Guardando…" : "Guardar enlaces"}
       </Button>
-      <p className="text-xs text-ink-500">Déjalos vacíos si todavía no existen: los creadores no ven la tarjeta de Comunidad hasta que haya al menos uno.</p>
+      <p className="text-xs text-muted">Déjalos vacíos si todavía no existen: los creadores no ven la tarjeta de Comunidad hasta que haya al menos uno.</p>
     </form>
   );
 }

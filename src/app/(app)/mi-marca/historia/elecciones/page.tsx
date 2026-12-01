@@ -16,9 +16,9 @@ export default async function EleccionesPage() {
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <Steps overview={overview} current="historia" />
       <PageHeader eyebrow="Último paso de tu historia" title="Elecciones rápidas" />
-      <p className="text-ink-700">Unos toques y listo: con esto armamos tu brújula.</p>
+      <p className="text-fg-2">Unos toques y listo: con esto armamos tu brújula.</p>
       <QuickForm initial={intake?.quick ?? null} />
-      <Link href="/mi-marca/historia" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
+      <Link href="/mi-marca/historia" className="self-start text-sm font-semibold text-accent-text underline underline-offset-4">
         Volver a mi historia
       </Link>
     </div>

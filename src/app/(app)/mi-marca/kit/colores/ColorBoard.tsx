@@ -40,7 +40,7 @@ export function ColorBoard({ value, onChange }: { value: Hsv; onChange: (next: H
         }}
         onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && move(e)}
         // touch-none: arrastrar dentro del cuadro no desplaza la pantalla.
-        className="relative h-52 w-full cursor-crosshair touch-none select-none rounded-xl outline-none focus-visible:ring-4 focus-visible:ring-azul/40"
+        className="relative h-52 w-full cursor-crosshair touch-none select-none rounded-xl outline-none focus-visible:ring-4 focus-visible:ring-accent/40"
         style={{ background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(${value.h} 100% 50%)` }}
       >
         <span aria-hidden className="pointer-events-none absolute size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-blanco shadow-[0_0_0_1px_#0006]" style={{ left: `${value.s * 100}%`, top: `${(1 - value.v) * 100}%`, background: hex }} />

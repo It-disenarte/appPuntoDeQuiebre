@@ -45,19 +45,19 @@ export function RevealForm({ looks, carousel, photos, hook, pieces, maxAdjust }:
           const settled = st.voto === "si" || st.noUsar;
           const vote = votes[p.id];
           return (
-            <fieldset key={p.id} className={cn("flex flex-col gap-2 rounded-card bg-blanco p-3 shadow-card", settled && "opacity-80")}>
+            <fieldset key={p.id} className={cn("flex flex-col gap-2 rounded-lg bg-card p-3 shadow-card", settled && "opacity-80")}>
               <legend className="sr-only">{p.label}</legend>
               {render(p.id)}
               <p className="text-sm font-semibold">{p.label}</p>
               {st.noUsar ? (
-                <p className="text-xs text-ink-500">Este tipo de pieza no logró gustar y no se usará.</p>
+                <p className="text-xs text-muted">Este tipo de pieza no logró gustar y no se usará.</p>
               ) : st.voto === "si" ? (
-                <p className="text-xs font-semibold text-exito">👍 Te gusta</p>
+                <p className="text-xs font-semibold text-stage-won-fg">👍 Te gusta</p>
               ) : (
                 <>
                   <div className="flex gap-2">
                     {(["si", "no"] as const).map((v) => (
-                      <label key={v} className={cn("tap inline-flex flex-1 cursor-pointer items-center justify-center rounded-full border text-sm font-semibold select-none", vote === v ? "border-azul bg-azul text-blanco" : "border-ink-300 bg-blanco")}>
+                      <label key={v} className={cn("tap inline-flex flex-1 cursor-pointer items-center justify-center rounded-full border text-sm font-semibold select-none", vote === v ? "border-accent bg-accent text-blanco" : "border-line-input bg-card")}>
                         <input type="radio" name={`voto_${p.id}`} value={v} checked={vote === v} onChange={() => setVotes((c) => ({ ...c, [p.id]: v }))} className="sr-only" />
                         {v === "si" ? "👍" : "👎"}
                       </label>
@@ -67,14 +67,14 @@ export function RevealForm({ looks, carousel, photos, hook, pieces, maxAdjust }:
                     <div className="flex flex-col gap-2">
                       <div className="flex flex-wrap gap-1.5">
                         {VOTE_REASONS.map((r) => (
-                          <label key={r.id} className="tap inline-flex cursor-pointer items-center rounded-full border border-ink-300 px-3 text-xs font-semibold has-[:checked]:border-azul has-[:checked]:bg-azul has-[:checked]:text-blanco">
+                          <label key={r.id} className="tap inline-flex cursor-pointer items-center rounded-full border border-line-input px-3 text-xs font-semibold has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-blanco">
                             <input type="checkbox" name={`motivos_${p.id}`} value={r.id} className="sr-only" />
                             {r.label}
                           </label>
                         ))}
                       </div>
-                      <input name={`nota_${p.id}`} maxLength={300} placeholder="¿Qué cambiarías? (opcional)" className="h-11 rounded-xl border border-ink-300 px-3 text-sm outline-none focus:border-azul focus:ring-4 focus:ring-azul/15" />
-                      <p className="text-[11px] text-ink-500">Ajustes usados: {st.ajustes} de {maxAdjust}</p>
+                      <input name={`nota_${p.id}`} maxLength={300} placeholder="¿Qué cambiarías? (opcional)" className="h-11 rounded-xl border border-line-input px-3 text-sm outline-none focus:border-accent focus:ring-4 focus:ring-accent/15" />
+                      <p className="text-[11px] text-muted">Ajustes usados: {st.ajustes} de {maxAdjust}</p>
                     </div>
                   )}
                 </>

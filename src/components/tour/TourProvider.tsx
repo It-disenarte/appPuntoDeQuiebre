@@ -200,20 +200,20 @@ export function TourProvider({ seen }: { seen: string[] }) {
               <div className={shade} style={{ top: box.top + box.height, left: 0, right: 0, bottom: 0 }} />
               <div className={shade} style={{ top: box.top, height: box.height, left: 0, width: Math.max(0, box.left) }} />
               <div className={shade} style={{ top: box.top, height: box.height, left: box.left + box.width, right: 0 }} />
-              <div className="pointer-events-none absolute animate-pulse rounded-xl ring-4 ring-naranja" style={box} />
+              <div className="pointer-events-none absolute animate-pulse rounded-xl ring-4 ring-accent" style={box} />
             </>
           ) : box ? (
-            <div className="pointer-events-none absolute rounded-xl ring-2 ring-naranja transition-all duration-200" style={{ ...box, boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.65)" }} />
+            <div className="pointer-events-none absolute rounded-xl ring-2 ring-accent transition-all duration-200" style={{ ...box, boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.65)" }} />
           ) : (
             <div className="absolute inset-0 bg-negro/65" />
           )}
-          <div ref={cardRef} tabIndex={-1} className="pointer-events-auto absolute w-[min(22rem,calc(100vw-2rem))] rounded-card bg-blanco p-4 text-ink-900 shadow-card outline-none" style={cardStyle}>
-            <p className="text-xs font-semibold text-ink-500">
+          <div ref={cardRef} tabIndex={-1} className="pointer-events-auto absolute w-[min(22rem,calc(100vw-2rem))] rounded-lg bg-card p-4 text-ink shadow-card outline-none" style={cardStyle}>
+            <p className="text-xs font-semibold text-muted">
               {i + 1} de {active.steps.length}
             </p>
             <h2 className="font-display mt-1 text-2xl">{step.title}</h2>
-            <p className="mt-1 text-sm text-ink-700">{step.text}</p>
-            {step.click && <p className="mt-2 text-sm font-bold text-azul">👆 Tócalo para continuar</p>}
+            <p className="mt-1 text-sm text-fg-2">{step.text}</p>
+            {step.click && <p className="mt-2 text-sm font-bold text-accent-text">👆 Tócalo para continuar</p>}
             <div className="mt-4 flex items-center justify-between gap-2">
               <Button type="button" variant="ghost" size="sm" onClick={finish}>
                 Saltar

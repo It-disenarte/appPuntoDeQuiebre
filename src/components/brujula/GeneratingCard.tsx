@@ -9,9 +9,9 @@ export function GeneratingCard({ since, title = "Armando tu brújula…", text =
   return (
     <Card className="flex flex-col items-center gap-4 py-10 text-center" role="status" aria-live="polite">
       <Spinner />
-      <p className="font-display text-3xl">{title}</p>
-      <p className="max-w-sm text-sm text-ink-700">{text}</p>
-      <p className="text-xs text-ink-500">Llevamos {s} s. Puedes salir de la app: seguirá armándose y aquí estará cuando vuelvas.</p>
+      <p className="titular text-xl">{title}</p>
+      <p className="max-w-sm text-sm text-fg-2">{text}</p>
+      <p className="text-xs text-muted">Llevamos {s} s. Puedes salir de la app: seguirá armándose y aquí estará cuando vuelvas.</p>
     </Card>
   );
 }

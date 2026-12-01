@@ -46,16 +46,16 @@ export function IdeaActions({ idea, saved }: { idea: Idea; saved: boolean }) {
         </form>
       </div>
       {video?.ok && (
-        <p role="status" className="text-xs text-ink-700">
-          {video.message} <Link href="/semana" className="font-semibold text-azul underline underline-offset-4">Ver mi semana</Link>
+        <p role="status" className="text-xs text-fg-2">
+          {video.message} <Link href="/semana" className="font-semibold text-accent-text underline underline-offset-4">Ver mi semana</Link>
         </p>
       )}
       {(video?.error || save?.error) && (
-        <p role="alert" className="text-xs text-alerta">
+        <p role="alert" className="text-xs text-danger">
           {video?.error ?? save?.error}
         </p>
       )}
-      {save?.ok && <p className="text-xs text-ink-600">{save.message}</p>}
+      {save?.ok && <p className="text-xs text-muted">{save.message}</p>}
     </div>
   );
 }
@@ -71,7 +71,7 @@ export function BankVideoButton({ ideaId }: { ideaId: string }) {
         {state?.ok ? "Guion en camino ✓" : "Hacer video"}
       </Button>
       {state?.error && (
-        <p role="alert" className="text-xs text-alerta">
+        <p role="alert" className="text-xs text-danger">
           {state.error}
         </p>
       )}

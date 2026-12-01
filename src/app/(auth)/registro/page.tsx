@@ -17,9 +17,9 @@ export default async function RegistroPage({ searchParams }: PageProps<"/registr
   return (
     <AuthFrame title="Crea tu cuenta" subtitle="Solo para mayores de 18 años.">
       <RegisterForm initialCode={code} />
-      <p className="mt-6 text-center text-sm text-ink-600">
+      <p className="mt-6 text-center text-sm text-muted">
         ¿Ya tienes cuenta?{" "}
-        <Link href="/login" className="font-semibold text-azul underline underline-offset-4">
+        <Link href="/login" className="font-semibold text-accent-text underline underline-offset-4">
           Entra
         </Link>
       </p>

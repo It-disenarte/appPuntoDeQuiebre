@@ -55,12 +55,12 @@ export function VideoUploader() {
         type="file"
         accept="video/mp4,video/webm,video/quicktime"
         onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-        className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-azul-50 file:px-4 file:py-2 file:font-semibold file:text-azul"
+        className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-nav-active-bg file:px-4 file:py-2 file:font-semibold file:text-accent-text"
         aria-label="Elegir video"
       />
       {progress !== null && (
-        <div className="h-2 overflow-hidden rounded-full bg-ink-200" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full bg-azul transition-all" style={{ width: `${progress}%` }} />
+        <div className="h-2 overflow-hidden rounded-full bg-track" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+          <div className="h-full bg-accent transition-all" style={{ width: `${progress}%` }} />
         </div>
       )}
       <Button type="button" onClick={upload} disabled={!file || progress !== null} className="self-start">

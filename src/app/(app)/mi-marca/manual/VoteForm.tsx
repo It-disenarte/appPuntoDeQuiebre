@@ -33,12 +33,12 @@ export function VoteForm({ section, adjustmentsLeft }: { section: string; adjust
           👎 No me representa
         </Button>
       </div>
-      {!canAdjust && <p className="text-xs text-ink-500">Ya usaste los 3 ajustes de esta sección. Aprueba esta versión para continuar.</p>}
+      {!canAdjust && <p className="text-xs text-muted">Ya usaste los 3 ajustes de esta sección. Aprueba esta versión para continuar.</p>}
       {open && (
         <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-2">
           <input type="hidden" name="section" value={section} />
           <input type="hidden" name="vote" value={open} />
-          <label htmlFor={`note-${section}`} className="text-sm font-semibold text-ink-800">
+          <label htmlFor={`note-${section}`} className="text-sm font-semibold text-ink">
             {open === "ajustar" ? "¿Qué detalle cambiarías?" : "¿Qué no te representa?"}
           </label>
           <input
@@ -47,9 +47,9 @@ export function VoteForm({ section, adjustmentsLeft }: { section: string; adjust
             defaultValue={note}
             required
             maxLength={open === "ajustar" ? 120 : 300}
-            className={cn("h-12 rounded-xl border border-ink-300 bg-blanco px-4 text-base outline-none focus:border-azul focus:ring-4 focus:ring-azul/15")}
+            className={cn("h-12 rounded-xl border border-line-input bg-card px-4 text-base outline-none focus:border-accent focus:ring-4 focus:ring-accent/15")}
           />
-          <p className="text-xs text-ink-500">{open === "ajustar" ? "Máximo 120 caracteres. Solo cambiamos lo que pidas." : "Reescribimos esta sección con tu nota."} Te quedan {adjustmentsLeft} ajuste(s) en esta sección.</p>
+          <p className="text-xs text-muted">{open === "ajustar" ? "Máximo 120 caracteres. Solo cambiamos lo que pidas." : "Reescribimos esta sección con tu nota."} Te quedan {adjustmentsLeft} ajuste(s) en esta sección.</p>
           <Button type="submit" size="sm" disabled={pending} className="self-start">
             {pending && <LoadingOverlay title="Ajustando…" />}{pending ? "Ajustando…" : "Enviar"}
           </Button>

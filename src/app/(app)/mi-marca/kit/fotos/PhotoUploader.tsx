@@ -45,7 +45,7 @@ export function PhotoUploader({ photos }: { photos: Photo[] }) {
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {photos.map((p) => (
-          <div key={p.id} className="relative overflow-hidden rounded-xl bg-ink-100" style={{ aspectRatio: "4 / 5" }}>
+          <div key={p.id} className="relative overflow-hidden rounded-xl bg-hover" style={{ aspectRatio: "4 / 5" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/api/kit/foto/${p.id}`} alt="Foto subida" className="size-full object-cover" />
             <form action={deletePhotoAction} className="absolute right-1.5 top-1.5">
@@ -57,7 +57,7 @@ export function PhotoUploader({ photos }: { photos: Photo[] }) {
           </div>
         ))}
         {photos.length < MAX && (
-          <label className="tap grid cursor-pointer place-items-center rounded-xl border-2 border-dashed border-ink-300 text-center text-sm font-semibold text-ink-600 hover:bg-ink-100" style={{ aspectRatio: "4 / 5" }}>
+          <label className="tap grid cursor-pointer place-items-center rounded-xl border-2 border-dashed border-line-input text-center text-sm font-semibold text-muted hover:bg-hover" style={{ aspectRatio: "4 / 5" }}>
             <input ref={input} type="file" accept={ACCEPT} multiple className="sr-only" onChange={(e) => upload(e.target.files)} disabled={busy} />
             <span className="flex flex-col items-center gap-1">
               <ImagePlus className="size-6" aria-hidden />
@@ -67,11 +67,11 @@ export function PhotoUploader({ photos }: { photos: Photo[] }) {
         )}
       </div>
       {error && (
-        <p role="alert" className="rounded-xl bg-alerta-100 px-4 py-3 text-sm font-semibold text-alerta">
+        <p role="alert" className="rounded-xl bg-tint-red-bg px-4 py-3 text-sm font-semibold text-danger">
           {error}
         </p>
       )}
-      <p className="text-xs text-ink-500">
+      <p className="text-xs text-muted">
         {photos.length} de {MAX} fotos (mínimo {MIN}). JPG, PNG o WebP de hasta 8 MB. Las reducimos y les quitamos los datos de ubicación.
       </p>
       <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-2">

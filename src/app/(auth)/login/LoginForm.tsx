@@ -15,7 +15,7 @@ export function LoginForm({ next, initialError }: { next?: string; initialError?
       <Button type="submit" size="lg" disabled={pending} className="mt-2 w-full">
         {pending ? "Entrando…" : "Entrar"}
       </Button>
-      <p className="text-center text-sm text-ink-500">¿Olvidaste tu contraseña? Pídele a tu asesor que la restablezca.</p>
+      <p className="text-center text-sm text-muted">¿Olvidaste tu contraseña? Pídele a tu asesor que la restablezca.</p>
     </form>
   );
 }

@@ -11,7 +11,7 @@ import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
 export function ConfirmForm({ period, values }: { period: string; values: Record<string, number | null | undefined> }) {
   const [state, action, pending] = useActionState<MetricsActionState, FormData>(confirmReportAction, undefined);
   return (
-    <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-4 rounded-card bg-blanco p-5 shadow-card">
+    <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
       <FormError message={state?.error} />
       <input type="hidden" name="periodo" value={period} />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

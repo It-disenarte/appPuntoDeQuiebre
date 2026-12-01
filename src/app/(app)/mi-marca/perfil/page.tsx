@@ -60,20 +60,20 @@ export default async function PerfilPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <PageHeader eyebrow="Mi marca" title="Optimiza tu perfil" />
       <BgStatus userId={user.id} scope={"perfil"} />
-      <p className="text-ink-700">Tu perfil debe decir en 3 segundos <strong>quién eres, a quién ayudas y por qué seguirte</strong>. Te damos propuestas para copiar y pegar: nosotros no tocamos tu cuenta.</p>
-      {row?.mock && result && <p className="rounded-lg bg-naranja-100 p-3 text-xs text-ink-900">Son propuestas de ejemplo: con la IA activa se escriben con tu voz y tu marca.</p>}
+      <p className="text-fg-2">Tu perfil debe decir en 3 segundos <strong>quién eres, a quién ayudas y por qué seguirte</strong>. Te damos propuestas para copiar y pegar: nosotros no tocamos tu cuenta.</p>
+      {row?.mock && result && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Son propuestas de ejemplo: con la IA activa se escriben con tu voz y tu marca.</p>}
 
       <Card>
         {result ? (
           <details>
-            <summary className="cursor-pointer font-extrabold">Tu perfil hoy (editar)</summary>
+            <summary className="cursor-pointer font-semibold">Tu perfil hoy (editar)</summary>
             <div className="mt-4">
               <CurrentForm current={current ?? null} hasResult />
             </div>
           </details>
         ) : (
           <div className="flex flex-col gap-3">
-            <h2 className="font-extrabold">Tu perfil hoy</h2>
+            <h2 className="font-semibold">Tu perfil hoy</h2>
             <CurrentForm current={current ?? null} hasResult={false} />
           </div>
         )}
@@ -82,7 +82,7 @@ export default async function PerfilPage() {
       {result && (
         <>
           <Card className="flex flex-col gap-3">
-            <h2 className="font-extrabold">Cómo está tu perfil</h2>
+            <h2 className="font-semibold">Cómo está tu perfil</h2>
             <ul className="flex flex-col gap-2">
               {result.diagnostico.map((d, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm">
@@ -94,7 +94,7 @@ export default async function PerfilPage() {
               ))}
             </ul>
             {result.orden_de_cambios.length > 0 && (
-              <p className="text-xs text-ink-600">
+              <p className="text-xs text-muted">
                 <strong>Orden sugerido:</strong> {result.orden_de_cambios.join(" → ")}
               </p>
             )}
@@ -102,35 +102,35 @@ export default async function PerfilPage() {
 
           <Card className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-extrabold">Nombre</h2>
+              <h2 className="font-semibold">Nombre</h2>
               <Applied part="nombre" done={Boolean(applied.nombre)} />
             </div>
-            <p className="text-xs text-ink-500">El nombre se busca en Instagram: lleva la palabra que la gente teclea para encontrarte{result.nombre.palabra_clave ? ` (“${result.nombre.palabra_clave}”)` : ""}.</p>
+            <p className="text-xs text-muted">El nombre se busca en Instagram: lleva la palabra que la gente teclea para encontrarte{result.nombre.palabra_clave ? ` (“${result.nombre.palabra_clave}”)` : ""}.</p>
             <OptionPicker part="nombre" rounds={[{ options: result.nombre.opciones, note: null }, ...(extra.nombre ?? [])]} chosen={chosen.nombre ?? ""} canRefresh={(refreshes.nombre ?? 0) < MAX_REFRESH} max={NAME_MAX} />
           </Card>
 
           <Card className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-extrabold">Biografía</h2>
+              <h2 className="font-semibold">Biografía</h2>
               <Applied part="biografia" done={Boolean(applied.biografia)} />
             </div>
-            <p className="text-xs text-ink-500">Máximo {BIO_MAX} caracteres: qué haces, para quién y una invitación.</p>
+            <p className="text-xs text-muted">Máximo {BIO_MAX} caracteres: qué haces, para quién y una invitación.</p>
             <OptionPicker part="biografia" rounds={[{ options: result.biografia.opciones.map((b) => b.texto), note: null }, ...(extra.biografia ?? [])]} chosen={chosen.biografia ?? ""} canRefresh={(refreshes.biografia ?? 0) < MAX_REFRESH} max={BIO_MAX} />
           </Card>
 
           <Card className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-extrabold">Enlace</h2>
+              <h2 className="font-semibold">Enlace</h2>
               <Applied part="enlace" done={Boolean(applied.enlace)} />
             </div>
             <p className="text-sm">{result.enlace.recomendacion}</p>
-            <p className="text-xs text-ink-500">{result.enlace.por_que}</p>
+            <p className="text-xs text-muted">{result.enlace.por_que}</p>
             <Votes part="enlace" vote={votes.enlace?.voto} />
           </Card>
 
           <Card className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-extrabold">Categoría</h2>
+              <h2 className="font-semibold">Categoría</h2>
               <Applied part="categoria" done={Boolean(applied.categoria)} />
             </div>
             <p className="text-sm">{result.categoria}</p>
@@ -140,13 +140,13 @@ export default async function PerfilPage() {
           {result.destacadas.length > 0 && (
             <Card className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-extrabold">Destacadas</h2>
+                <h2 className="font-semibold">Destacadas</h2>
                 <Applied part="destacadas" done={Boolean(applied.destacadas)} />
               </div>
               <ul className="flex flex-col gap-1 text-sm">
                 {result.destacadas.map((d, i) => (
                   <li key={i}>
-                    <strong>{d.nombre}</strong> <Chip tone={d.accion === "mantener" ? "neutral" : "azul"}>{d.accion}</Chip> <span className="text-ink-600">{d.que_lleva}</span>
+                    <strong>{d.nombre}</strong> <Chip tone={d.accion === "mantener" ? "neutral" : "azul"}>{d.accion}</Chip> <span className="text-muted">{d.que_lleva}</span>
                   </li>
                 ))}
               </ul>
@@ -158,8 +158,8 @@ export default async function PerfilPage() {
       )}
 
       <Card className="flex flex-col gap-4">
-        <h2 className="font-extrabold">Tu foto de perfil</h2>
-        <p className="text-sm text-ink-700">La calificamos del 1 al 10 en el tamaño real en que se ve (perfil, feed y comentarios) y te damos consejos que puedes hacer con tu celular. Nunca generamos ni editamos tu foto.</p>
+        <h2 className="font-semibold">Tu foto de perfil</h2>
+        <p className="text-sm text-fg-2">La calificamos del 1 al 10 en el tamaño real en que se ve (perfil, feed y comentarios) y te damos consejos que puedes hacer con tu celular. Nunca generamos ni editamos tu foto.</p>
         <PhotoUploader count={photos.length} max={MAX_PHOTOS} />
         {photos
           .map((p, i) => ({ p, i }))
@@ -168,9 +168,9 @@ export default async function PerfilPage() {
             const prev = photos[i - 1];
             const crop = cropStyle(p.result.recorte_sugerido);
             return (
-              <div key={p.key} className="flex flex-col gap-3 rounded-xl border border-ink-200 p-3">
+              <div key={p.key} className="flex flex-col gap-3 rounded-xl border border-line p-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-display text-3xl">{p.result.calificacion}/10</span>
+                  <span className="titular text-xl">{p.result.calificacion}/10</span>
                   {best === i && <Chip tone="exito">Tu mejor foto</Chip>}
                   {prev && prev.result.calificacion !== p.result.calificacion && <Chip tone={p.result.calificacion > prev.result.calificacion ? "exito" : "naranja"}>Antes {prev.result.calificacion} → ahora {p.result.calificacion}</Chip>}
                   {p.mock && <Chip tone="naranja">Ejemplo</Chip>}
@@ -178,11 +178,11 @@ export default async function PerfilPage() {
                 <div className="flex items-end gap-4">
                   {[200, 60, 32].map((s) => (
                     <div key={s} className="flex flex-col items-center gap-1">
-                      <div className="overflow-hidden rounded-full bg-ink-100" style={{ width: s * 0.6, height: s * 0.6 }}>
+                      <div className="overflow-hidden rounded-full bg-hover" style={{ width: s * 0.6, height: s * 0.6 }}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={`/api/perfil/foto/${i}`} alt="" className="size-full object-cover" style={crop} />
                       </div>
-                      <span className="text-[0.625rem] text-ink-500">{s === 200 ? "Perfil" : s === 60 ? "Feed" : "Comentarios"}</span>
+                      <span className="text-[0.625rem] text-muted">{s === 200 ? "Perfil" : s === 60 ? "Feed" : "Comentarios"}</span>
                     </div>
                   ))}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -191,12 +191,12 @@ export default async function PerfilPage() {
                 <p className="text-sm">
                   <strong>Lo que funciona:</strong> {p.result.lo_que_funciona}
                 </p>
-                <ul className="list-disc pl-5 text-sm text-ink-700">
+                <ul className="list-disc pl-5 text-sm text-fg-2">
                   {p.result.consejos.map((c, k) => (
                     <li key={k}>{c}</li>
                   ))}
                 </ul>
-                <details className="text-xs text-ink-600">
+                <details className="text-xs text-muted">
                   <summary className="cursor-pointer font-semibold">Ver calificación por criterio</summary>
                   <ul className="mt-1">
                     {RUBRIC.map((r) => (
@@ -217,7 +217,7 @@ export default async function PerfilPage() {
           })}
       </Card>
 
-      <Link href="/mi-marca" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
+      <Link href="/mi-marca" className="self-start text-sm font-semibold text-accent-text underline underline-offset-4">
         Volver a Mi marca
       </Link>
     </div>

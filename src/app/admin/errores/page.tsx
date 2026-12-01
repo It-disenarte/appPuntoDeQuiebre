@@ -15,12 +15,12 @@ export default async function ErroresPage() {
   return (
     <div className="flex flex-col gap-5">
       <PageHeader eyebrow={`${open.length} sin atender`} title="Errores del sistema" action={open.length > 0 ? <form action={resolveAllErrorsAction}><Button type="submit" variant="outline" size="sm">Marcar todos como atendidos</Button></form> : undefined} />
-      <p className="text-sm text-ink-600">Aquí se anota todo lo que falla en la app, en los trabajos en segundo plano, en la IA o en Stripe. El mismo error repetido sale en un solo renglón con su contador; se marca como <strong>se repite</strong> si pasó {REPEAT_THRESHOLD} veces o más en la última hora.</p>
+      <p className="text-sm text-muted">Aquí se anota todo lo que falla en la app, en los trabajos en segundo plano, en la IA o en Stripe. El mismo error repetido sale en un solo renglón con su contador; se marca como <strong>se repite</strong> si pasó {REPEAT_THRESHOLD} veces o más en la última hora.</p>
       <Card className="p-0">
         {open.length === 0 ? (
-          <p className="p-5 text-sm text-ink-500">Todo en orden: no hay errores sin atender. 🎉</p>
+          <p className="p-5 text-sm text-muted">Todo en orden: no hay errores sin atender. 🎉</p>
         ) : (
-          <ul className="divide-y divide-ink-200">
+          <ul className="divide-y divide-line">
             {open.map((e) => {
               const repeating = isRepeating(e);
               return (
@@ -28,12 +28,12 @@ export default async function ErroresPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Chip tone={repeating ? "alerta" : "naranja"}>{repeating ? "Se repite" : SOURCE[e.source]}</Chip>
                     {repeating && <Chip>{SOURCE[e.source]}</Chip>}
-                    <span className="text-xs text-ink-500">
+                    <span className="text-xs text-muted">
                       {e.count} {e.count === 1 ? "vez" : "veces"} · última {dateFmt.format(e.lastAt)}
                     </span>
                   </div>
                   <p className="text-sm font-semibold break-words">{e.message}</p>
-                  {e.path && <p className="text-xs text-ink-500">Ruta: {e.path}</p>}
+                  {e.path && <p className="text-xs text-muted">Ruta: {e.path}</p>}
                   <form action={resolveErrorAction}>
                     <input type="hidden" name="id" value={e.id} />
                     <Button type="submit" variant="ghost" size="sm">
@@ -48,11 +48,11 @@ export default async function ErroresPage() {
       </Card>
       {closed.length > 0 && (
         <Card className="p-0">
-          <h2 className="px-5 pt-5 text-sm font-extrabold">Atendidos recientemente</h2>
-          <ul className="mt-2 divide-y divide-ink-200 text-sm text-ink-600">
+          <h2 className="px-5 pt-5 text-sm font-semibold">Atendidos recientemente</h2>
+          <ul className="mt-2 divide-y divide-line text-sm text-muted">
             {closed.map((e) => (
               <li key={e.id} className="px-5 py-2">
-                <span className="text-xs text-ink-400">{dateFmt.format(e.lastAt)} · {SOURCE[e.source]}</span>
+                <span className="text-xs text-fg-faint">{dateFmt.format(e.lastAt)} · {SOURCE[e.source]}</span>
                 <p className="break-words">{e.message}</p>
               </li>
             ))}

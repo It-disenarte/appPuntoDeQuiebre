@@ -30,12 +30,12 @@ export function AdminNav({ errors }: { errors: { open: number; repeating: number
           aria-current={isActive(s.href) ? "page" : undefined}
           className={cn(
             "shrink-0 rounded-xl px-3 py-2.5 text-sm font-semibold",
-            isActive(s.href) ? "bg-azul text-blanco" : "text-ink-300 hover:bg-ink-800 hover:text-blanco",
+            isActive(s.href) ? "bg-accent text-blanco" : "text-ink-300 hover:bg-ink-800 hover:text-blanco",
           )}
         >
           {s.label}
           {s.href === "/admin/errores" && errors.open > 0 && (
-            <span className={cn("ml-2 rounded-full px-2 py-0.5 text-[0.6875rem] font-extrabold", errors.repeating > 0 ? "bg-alerta text-blanco" : "bg-naranja text-negro")} aria-label={`${errors.open} errores sin atender`}>
+            <span className={cn("ml-2 rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold", errors.repeating > 0 ? "bg-danger text-blanco" : "bg-accent text-accent-fg")} aria-label={`${errors.open} errores sin atender`}>
               {errors.open}
             </span>
           )}

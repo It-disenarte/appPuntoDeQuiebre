@@ -8,8 +8,8 @@ import type { Limits, Prices } from "@/lib/admin/limits";
 export function LimitsForm({ v }: { v: Limits }) {
   const [state, action, pending] = useActionState<AdminState, FormData>(saveLimitsAction, undefined);
   return (
-    <form action={action} className="flex flex-col gap-4 rounded-card bg-blanco p-5 shadow-card">
-      <h2 className="text-sm font-extrabold">Límites de uso</h2>
+    <form action={action} className="flex flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
+      <h2 className="text-sm font-semibold">Límites de uso</h2>
       <FormError message={state?.error} />
       <FormSuccess message={state?.message} />
       <div className="grid gap-4 md:grid-cols-3">
@@ -35,9 +35,9 @@ export function LimitsForm({ v }: { v: Limits }) {
 export function PricesForm({ v }: { v: Prices }) {
   const [state, action, pending] = useActionState<AdminState, FormData>(savePricesAction, undefined);
   return (
-    <form action={action} className="flex flex-col gap-4 rounded-card bg-blanco p-5 shadow-card">
-      <h2 className="text-sm font-extrabold">Precios para estimar el costo de IA</h2>
-      <p className="text-xs text-ink-500">Son estimaciones: ajústalas con lo que te cobran Anthropic, Google y Apify. No es tu factura real.</p>
+    <form action={action} className="flex flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
+      <h2 className="text-sm font-semibold">Precios para estimar el costo de IA</h2>
+      <p className="text-xs text-muted">Son estimaciones: ajústalas con lo que te cobran Anthropic, Google y Apify. No es tu factura real.</p>
       <FormError message={state?.error} />
       <FormSuccess message={state?.message} />
       <div className="grid gap-4 md:grid-cols-3">

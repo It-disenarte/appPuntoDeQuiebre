@@ -24,7 +24,7 @@ export default async function ExitoPage({ searchParams }: PageProps<"/suscripcio
     <div className="mx-auto flex max-w-xl flex-col gap-6">
       <PageHeader eyebrow="Casi listo" title="Confirmando tu pago" />
       <Card>
-        <p className="text-ink-700">Estamos confirmando tu pago con Stripe. Esto tarda unos segundos.</p>
+        <p className="text-fg-2">Estamos confirmando tu pago con Stripe. Esto tarda unos segundos.</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <ButtonLink href={`/suscripcion/exito?session_id=${encodeURIComponent(sessionId)}`}>Volver a revisar</ButtonLink>
           <ButtonLink href="/suscripcion" variant="outline">

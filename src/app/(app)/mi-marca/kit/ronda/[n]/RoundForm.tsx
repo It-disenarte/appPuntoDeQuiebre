@@ -13,7 +13,7 @@ import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
 type Opt = PaletteOption | FontOption | TitleOption;
 type ManualData = { presets: { id: string; nombre: string }[]; styles: { id: string; nombre: string }[]; titleFonts: string[]; textFonts: string[] };
 
-const card = "flex cursor-pointer flex-col gap-2 rounded-xl border border-ink-300 bg-blanco p-3 has-[:checked]:border-azul has-[:checked]:ring-4 has-[:checked]:ring-azul/15";
+const card = "flex cursor-pointer flex-col gap-2 rounded-xl border border-line-input bg-card p-3 has-[:checked]:border-accent has-[:checked]:ring-4 has-[:checked]:ring-accent/15";
 
 function Preview({ n, option, look, hook }: { n: number; option: Opt; look: Look; hook: string }) {
   if (n <= 2) {
@@ -33,7 +33,7 @@ function Preview({ n, option, look, hook }: { n: number; option: Opt; look: Look
       <div style={{ background: c.fondo, borderRadius: 12, padding: 14, minHeight: 150 }}>
         <p style={{ fontFamily: fontStack(o.titulos), fontSize: 24, lineHeight: 1.1, color: c.texto, fontWeight: 700 }}>{hook}</p>
         <p style={{ fontFamily: fontStack(o.texto), fontSize: 13, color: c.texto, marginTop: 10, fontWeight: 700 }}>Así se lee tu texto: claro, con acentos y ñ.</p>
-        <p className="mt-3 text-[11px] text-ink-500">
+        <p className="mt-3 text-[11px] text-muted">
           {o.titulos} + {o.texto}
         </p>
       </div>
@@ -56,7 +56,7 @@ function Cards({ n, tandas, look, hook, multiple }: { n: number; tandas: Opt[][]
             <input type={multiple ? "checkbox" : "radio"} name="opcion" value={value} checked={picked.includes(value)} onChange={() => toggle(value)} className="sr-only" />
             <Preview n={n} option={o} look={look} hook={hook} />
             <span className="text-sm font-semibold">{(o as { nombre?: string }).nombre || `Opción ${o.id}`}</span>
-            {(o as { porque?: string }).porque && <span className="text-xs text-ink-500">{(o as { porque?: string }).porque}</span>}
+            {(o as { porque?: string }).porque && <span className="text-xs text-muted">{(o as { porque?: string }).porque}</span>}
           </label>
         );
       })}
@@ -66,12 +66,12 @@ function Cards({ n, tandas, look, hook, multiple }: { n: number; tandas: Opt[][]
     <div className="flex flex-col gap-4">
       {renderTanda(last)}
       {last > 0 && (
-        <details className="rounded-xl bg-ink-100 p-3">
+        <details className="rounded-xl bg-hover p-3">
           <summary className="cursor-pointer text-sm font-semibold">Ver opciones anteriores ({last})</summary>
           <div className="mt-3 flex flex-col gap-5">
             {Array.from({ length: last }, (_, i) => (
               <div key={i}>
-                <p className="mb-2 text-xs font-semibold text-ink-500">Tanda {i + 1}</p>
+                <p className="mb-2 text-xs font-semibold text-muted">Tanda {i + 1}</p>
                 {renderTanda(i)}
               </div>
             ))}
@@ -108,32 +108,32 @@ export function RoundForm({ n, tandas, look, hook, refreshes, maxRefresh, manual
         <FormError message={state?.error} />
         <input type="hidden" name="ronda" value={n} />
         <Cards n={n} tandas={tandas} look={look} hook={hook} multiple={multiple} />
-        <p className="text-xs text-ink-500">{multiple ? "Puedes elegir 1 o 2 estilos." : "Elige una opción."}</p>
+        <p className="text-xs text-muted">{multiple ? "Puedes elegir 1 o 2 estilos." : "Elige una opción."}</p>
         <Button type="submit" size="lg" disabled={pending} className="self-start">
           {pending ? "Guardando…" : "Continuar"}
         </Button>
       </form>
 
       {left > 0 ? (
-        <form onSubmit={submitKeepingState(rAction)} className="flex flex-col gap-2 rounded-xl bg-ink-100 p-4">
+        <form onSubmit={submitKeepingState(rAction)} className="flex flex-col gap-2 rounded-xl bg-hover p-4">
           <FormError message={rState?.error} />
           <input type="hidden" name="ronda" value={n} />
-          <label htmlFor="nota" className="text-sm font-semibold text-ink-800">
+          <label htmlFor="nota" className="text-sm font-semibold text-ink">
             ¿Ninguna te convence? Cuéntanos qué no te gustó (opcional)
           </label>
-          <input id="nota" name="nota" maxLength={300} className="h-12 rounded-xl border border-ink-300 bg-blanco px-4 text-base outline-none focus:border-azul focus:ring-4 focus:ring-azul/15" />
+          <input id="nota" name="nota" maxLength={300} className="h-12 rounded-xl border border-line-input bg-card px-4 text-base outline-none focus:border-accent focus:ring-4 focus:ring-accent/15" />
           <Button type="submit" variant="outline" size="sm" disabled={rPending} className="self-start">
             {rPending ? "Buscando nuevas opciones…" : "Ninguna me convence"}
           </Button>
-          <p className="text-xs text-ink-500">{left === 1 ? "Puedes pedir opciones nuevas 1 vez más en esta ronda." : `Puedes pedir opciones nuevas ${left} veces más en esta ronda.`} Después eliges de una lista.</p>
+          <p className="text-xs text-muted">{left === 1 ? "Puedes pedir opciones nuevas 1 vez más en esta ronda." : `Puedes pedir opciones nuevas ${left} veces más en esta ronda.`} Después eliges de una lista.</p>
         </form>
       ) : (
-        <form onSubmit={submitKeepingState(mAction)} className="flex flex-col gap-3 rounded-xl bg-ink-100 p-4">
+        <form onSubmit={submitKeepingState(mAction)} className="flex flex-col gap-3 rounded-xl bg-hover p-4">
           <p className="text-sm font-semibold">Ya usaste los 2 cambios. Elige tú de esta lista corta:</p>
           <FormError message={mState?.error} />
           <input type="hidden" name="ronda" value={n} />
           {n <= 2 && (
-            <select name="preset" defaultValue="" className="h-12 rounded-xl border border-ink-300 bg-blanco px-4 text-base" aria-label="Paleta">
+            <select name="preset" defaultValue="" className="h-12 rounded-xl border border-line-input bg-card px-4 text-base" aria-label="Paleta">
               <option value="" disabled>
                 Elige una paleta
               </option>
@@ -146,7 +146,7 @@ export function RoundForm({ n, tandas, look, hook, refreshes, maxRefresh, manual
           )}
           {n === 3 && (
             <div className="grid grid-cols-2 gap-3">
-              <select name="titulos" defaultValue="" className="h-12 rounded-xl border border-ink-300 bg-blanco px-3 text-base" aria-label="Letra de títulos">
+              <select name="titulos" defaultValue="" className="h-12 rounded-xl border border-line-input bg-card px-3 text-base" aria-label="Letra de títulos">
                 <option value="" disabled>
                   Letra de títulos
                 </option>
@@ -156,7 +156,7 @@ export function RoundForm({ n, tandas, look, hook, refreshes, maxRefresh, manual
                   </option>
                 ))}
               </select>
-              <select name="texto" defaultValue="" className="h-12 rounded-xl border border-ink-300 bg-blanco px-3 text-base" aria-label="Letra de texto">
+              <select name="texto" defaultValue="" className="h-12 rounded-xl border border-line-input bg-card px-3 text-base" aria-label="Letra de texto">
                 <option value="" disabled>
                   Letra de texto
                 </option>
@@ -169,7 +169,7 @@ export function RoundForm({ n, tandas, look, hook, refreshes, maxRefresh, manual
             </div>
           )}
           {n === 4 && (
-            <select name="style" defaultValue="" className="h-12 rounded-xl border border-ink-300 bg-blanco px-4 text-base" aria-label="Estilo de títulos">
+            <select name="style" defaultValue="" className="h-12 rounded-xl border border-line-input bg-card px-4 text-base" aria-label="Estilo de títulos">
               <option value="" disabled>
                 Elige un estilo
               </option>
@@ -212,7 +212,7 @@ export function ElementsForm({ look, initial }: { look: Look; initial: string[] 
           );
         })}
       </div>
-      <p className="text-xs text-ink-500">
+      <p className="text-xs text-muted">
         {picked.length} de {MAX_ELEMENTS} elegidos. Son opcionales.
       </p>
       <Button type="submit" size="lg" disabled={pending} className="self-start">

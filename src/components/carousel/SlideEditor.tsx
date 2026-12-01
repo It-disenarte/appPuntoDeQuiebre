@@ -65,10 +65,10 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
 
   const guide = slide.imagen.foto_guia;
   return (
-    <section className="grid grid-cols-[minmax(0,1fr)] gap-4 rounded-card bg-blanco p-4 shadow-card md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]" aria-label={`Slide ${slide.n}`}>
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-4 rounded-lg bg-card p-4 shadow-card md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]" aria-label={`Slide ${slide.n}`}>
       <div className="flex min-w-0 flex-col gap-2">
         <ScaledSlide slide={slide} kit={kit} bg={bg} imageUrl={image?.url ?? null} focal={focal} total={total} handle={handle} />
-        <div className="flex items-center justify-between text-xs text-ink-500">
+        <div className="flex items-center justify-between text-xs text-muted">
           <span>
             Slide {slide.n} de {total}
           </span>
@@ -78,7 +78,7 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
                 <input type="hidden" name="id" value={carouselId} />
                 <input type="hidden" name="n" value={slide.n} />
                 <input type="hidden" name="dir" value={dir} />
-                <button type="submit" disabled={dir === "up" ? slide.n <= 2 : slide.n >= total} aria-label={dir === "up" ? "Subir de lugar" : "Bajar de lugar"} className="tap grid size-9 place-items-center rounded-full border border-ink-300 disabled:opacity-30">
+                <button type="submit" disabled={dir === "up" ? slide.n <= 2 : slide.n >= total} aria-label={dir === "up" ? "Subir de lugar" : "Bajar de lugar"} className="tap grid size-9 place-items-center rounded-full border border-line-input disabled:opacity-30">
                   {dir === "up" ? <ArrowUp className="size-4" aria-hidden /> : <ArrowDown className="size-4" aria-hidden />}
                 </button>
               </form>
@@ -102,16 +102,16 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
             <Button type="submit" size="sm" disabled={editPending}>
               {editPending ? "Guardando…" : "Guardar cambios"}
             </Button>
-            {edit?.ok && <span className="text-xs text-exito">Guardado</span>}
+            {edit?.ok && <span className="text-xs text-stage-won-fg">Guardado</span>}
           </div>
         </form>
 
         {wantsImage && (
-          <div className="flex flex-col gap-3 rounded-xl bg-ink-100 p-3">
-            <p className="text-sm font-extrabold">{slide.imagen.fuente === "ia" ? "Imagen creada con IA" : "Tu foto"}</p>
+          <div className="flex flex-col gap-3 rounded-xl bg-hover p-3">
+            <p className="text-sm font-semibold">{slide.imagen.fuente === "ia" ? "Imagen creada con IA" : "Tu foto"}</p>
             {slide.imagen.fuente === "ia" && slide.imagen.prompt_ia && (
               <div className="flex flex-col gap-2">
-                <p className="text-xs whitespace-pre-line text-ink-700">{slide.imagen.prompt_ia}</p>
+                <p className="text-xs whitespace-pre-line text-fg-2">{slide.imagen.prompt_ia}</p>
                 <Button type="button" variant="outline" size="sm" onClick={() => copy(slide.imagen.prompt_ia!)} className="self-start">
                   <Copy className="size-4" aria-hidden /> {copied ? "Copiado" : "Copiar prompt"}
                 </Button>
@@ -123,9 +123,9 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
                     <Button type="submit" size="sm" disabled={genPending || aiImages.left <= 0} className="self-start">
                       {image ? "Crear otra con IA" : "Crear la imagen con IA"}
                     </Button>
-                    <span className="text-xs text-ink-500">{aiImages.left > 0 ? `Te quedan ${aiImages.left} imágenes con IA este mes.` : "No te quedan imágenes con IA este mes: sube una foto."}</span>
+                    <span className="text-xs text-muted">{aiImages.left > 0 ? `Te quedan ${aiImages.left} imágenes con IA este mes.` : "No te quedan imágenes con IA este mes: sube una foto."}</span>
                     {gen?.error && (
-                      <span role="alert" className="text-xs text-alerta">
+                      <span role="alert" className="text-xs text-danger">
                         {gen.error}
                       </span>
                     )}
@@ -134,7 +134,7 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
               </div>
             )}
             {guide && (
-              <ul className="list-disc pl-5 text-xs text-ink-700">
+              <ul className="list-disc pl-5 text-xs text-fg-2">
                 <li>
                   <strong>Qué foto:</strong> {guide.que_foto}
                 </li>
@@ -147,7 +147,7 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
               </ul>
             )}
             <div className="flex flex-wrap items-center gap-2">
-              <label className="tap inline-flex cursor-pointer items-center gap-2 rounded-full border border-ink-300 bg-blanco px-4 text-sm font-semibold">
+              <label className="tap inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-input bg-card px-4 text-sm font-semibold">
                 <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} disabled={busy} />
                 <ImagePlus className="size-4" aria-hidden /> {busy ? "Subiendo…" : image ? "Cambiar imagen" : "Subir imagen"}
               </label>
@@ -162,7 +162,7 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
               )}
             </div>
             {upError && (
-              <p role="alert" className="text-xs text-alerta">
+              <p role="alert" className="text-xs text-danger">
                 {upError}
               </p>
             )}
@@ -183,14 +183,14 @@ export function SlideEditor({ carouselId, slide, total, kit, bg, handle, image, 
                 <Button type="submit" variant="outline" size="sm" disabled={focalPending} className="self-start">
                   Guardar encuadre
                 </Button>
-                {focalState?.error && <p className="text-xs text-alerta">{focalState.error}</p>}
+                {focalState?.error && <p className="text-xs text-danger">{focalState.error}</p>}
               </form>
             )}
           </div>
         )}
 
         <details>
-          <summary className="cursor-pointer text-sm font-semibold text-azul">No me gusta este slide ({attemptsLeft} {attemptsLeft === 1 ? "intento" : "intentos"})</summary>
+          <summary className="cursor-pointer text-sm font-semibold text-accent-text">No me gusta este slide ({attemptsLeft} {attemptsLeft === 1 ? "intento" : "intentos"})</summary>
           <form onSubmit={submitKeepingState(redoAction)} className="mt-2 flex flex-col gap-2">
             <FormError message={redo?.error} />
             <input type="hidden" name="id" value={carouselId} />

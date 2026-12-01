@@ -33,16 +33,16 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <PageHeader eyebrow="Mi marca" title="Mi Instagram" />
       {msg && (
-        <p role="status" className={`rounded-xl p-3 text-sm font-semibold ${msg.tone === "exito" ? "bg-exito-100 text-exito" : msg.tone === "alerta" ? "bg-alerta-100 text-alerta" : "bg-naranja-100 text-ink-900"}`}>
+        <p role="status" className={`rounded-xl p-3 text-sm font-semibold ${msg.tone === "exito" ? "bg-stage-won-bg text-stage-won-fg" : msg.tone === "alerta" ? "bg-tint-red-bg text-danger" : "bg-stage-conv-bg text-ink"}`}>
           {msg.text}
         </p>
       )}
 
       {!conn ? (
         <Card className="flex flex-col gap-3">
-          <h2 className="font-extrabold">Conecta tu cuenta</h2>
-          <p className="text-sm text-ink-700">Con tu permiso leemos tus publicaciones y tus estadísticas para armar tu progreso sin que tengas que mandar capturas.</p>
-          <ul className="list-disc pl-5 text-sm text-ink-700">
+          <h2 className="font-semibold">Conecta tu cuenta</h2>
+          <p className="text-sm text-fg-2">Con tu permiso leemos tus publicaciones y tus estadísticas para armar tu progreso sin que tengas que mandar capturas.</p>
+          <ul className="list-disc pl-5 text-sm text-fg-2">
             <li>Entras con la página <strong>oficial de Instagram</strong>: nunca vemos tu contraseña.</li>
             <li>Solo pedimos permiso de <strong>lectura</strong> (perfil y estadísticas). No publicamos ni cambiamos nada en tu cuenta.</li>
             <li>Tu cuenta debe ser <strong>profesional</strong> (creador o empresa). Se cambia gratis en Configuración de Instagram.</li>
@@ -50,11 +50,11 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
           </ul>
           {canConnect() ? (
             // Es una ruta que redirige al sitio de Instagram: se usa un enlace normal (no navegación interna de Next).
-            <a href="/api/instagram/connect" className="tap inline-flex items-center self-start rounded-full bg-azul px-5 text-sm font-semibold text-blanco">
+            <a href="/api/instagram/connect" className="tap inline-flex items-center self-start rounded-full bg-accent px-5 text-sm font-semibold text-blanco">
               Conectar mi Instagram
             </a>
           ) : (
-            <p className="rounded-lg bg-naranja-100 p-3 text-sm">La conexión estará disponible muy pronto. Mientras tanto puedes mandarnos capturas de tus métricas cada mes.</p>
+            <p className="rounded-lg bg-stage-conv-bg p-3 text-sm">La conexión estará disponible muy pronto. Mientras tanto puedes mandarnos capturas de tus métricas cada mes.</p>
           )}
           <ButtonLink href="/progreso/metricas" variant="ghost" size="sm" className="self-start">
             Mandar capturas por ahora
@@ -64,12 +64,12 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
         <>
           <Card className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-extrabold">@{conn.username}</h2>
+              <h2 className="text-lg font-semibold">@{conn.username}</h2>
               <Chip tone="exito">Conectada</Chip>
               {conn.lastError && <Chip tone="alerta">Revisar permiso</Chip>}
             </div>
             {conn.lastError && (
-              <p role="alert" className="text-sm text-alerta">
+              <p role="alert" className="text-sm text-danger">
                 {conn.lastError}{" "}
                 <a href="/api/instagram/connect" className="font-semibold underline underline-offset-4">
                   Volver a conectar
@@ -82,13 +82,13 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
                 ["Siguiendo", p.follows],
                 ["Publicaciones", p.mediaCount],
               ].map(([l, v]) => (
-                <div key={String(l)} className="rounded-xl bg-ink-100 p-3">
+                <div key={String(l)} className="rounded-xl bg-hover p-3">
                   <dd className="font-display text-2xl">{num.format(Number(v))}</dd>
-                  <dt className="text-xs text-ink-600">{String(l)}</dt>
+                  <dt className="text-xs text-muted">{String(l)}</dt>
                 </div>
               ))}
             </dl>
-            <p className="text-xs text-ink-500">{conn.lastSyncAt ? `Actualizado el ${formatDate(conn.lastSyncAt)}` : "Aún no se actualiza"} · se actualiza solo una vez al día · permiso vigente hasta el {formatDate(conn.tokenExpiresAt)} (se renueva solo).</p>
+            <p className="text-xs text-muted">{conn.lastSyncAt ? `Actualizado el ${formatDate(conn.lastSyncAt)}` : "Aún no se actualiza"} · se actualiza solo una vez al día · permiso vigente hasta el {formatDate(conn.tokenExpiresAt)} (se renueva solo).</p>
             <div className="flex flex-wrap items-center gap-3">
               <SyncButton />
               <form action={disconnectAction}>
@@ -101,8 +101,8 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
 
           <Card className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-extrabold">Así te vemos</p>
-              <p className="text-sm text-ink-600">Revisamos tu cuenta y te mostramos lo que vemos para que nos digas si acertamos.</p>
+              <p className="font-semibold">Así te vemos</p>
+              <p className="text-sm text-muted">Revisamos tu cuenta y te mostramos lo que vemos para que nos digas si acertamos.</p>
             </div>
             <ButtonLink href="/mi-marca/auditoria" size="sm" variant="outline">
               Ver mi auditoría
@@ -110,24 +110,24 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
           </Card>
 
           <section className="flex flex-col gap-2" aria-label="Publicaciones recientes">
-            <h2 className="font-extrabold">Tus publicaciones recientes</h2>
-            {media.length === 0 && <p className="text-sm text-ink-600">Todavía no hay publicaciones leídas. Toca “Actualizar ahora”.</p>}
+            <h2 className="font-semibold">Tus publicaciones recientes</h2>
+            {media.length === 0 && <p className="text-sm text-muted">Todavía no hay publicaciones leídas. Toca “Actualizar ahora”.</p>}
             {media.map((m) => {
               const x = (m.metrics && typeof m.metrics === "object" ? m.metrics : {}) as Record<string, number>;
               return (
                 <Card key={m.id} className="flex flex-col gap-1 py-3">
                   <p className="line-clamp-2 text-sm">{m.caption || "(sin texto)"}</p>
-                  <p className="text-xs text-ink-500">
+                  <p className="text-xs text-muted">
                     {m.mediaType === "VIDEO" ? "Reel o video" : m.mediaType === "CAROUSEL_ALBUM" ? "Carrusel" : "Foto"} · {m.postedAt ? formatDate(m.postedAt) : ""}
                   </p>
-                  <p className="text-xs text-ink-700">
+                  <p className="text-xs text-fg-2">
                     ❤ {num.format(x.likes ?? 0)} · 💬 {num.format(x.comments ?? 0)}
                     {x.reach ? ` · alcance ${num.format(x.reach)}` : ""}
                     {x.saved ? ` · guardados ${num.format(x.saved)}` : ""}
                     {x.views ? ` · vistas ${num.format(x.views)}` : ""}
                   </p>
                   {m.permalink && (
-                    <a href={m.permalink} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-azul underline underline-offset-4">
+                    <a href={m.permalink} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-accent-text underline underline-offset-4">
                       Ver en Instagram
                     </a>
                   )}
@@ -137,7 +137,7 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
           </section>
         </>
       )}
-      <Link href="/mi-marca" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
+      <Link href="/mi-marca" className="self-start text-sm font-semibold text-accent-text underline underline-offset-4">
         Volver a Mi marca
       </Link>
     </div>

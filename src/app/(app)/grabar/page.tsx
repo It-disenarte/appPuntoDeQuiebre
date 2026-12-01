@@ -40,7 +40,7 @@ export default async function GrabarPage({ searchParams }: PageProps<"/grabar">)
         {pieces.length > 0 && <p className="text-sm text-ink-300">Elige un video. Se graba en 3 partes (gancho, cuerpo y cierre) y la app te guía en cada paso.</p>}
         {pieces.length === 0 ? (
           <Card className="flex flex-col gap-2 bg-ink-800 text-blanco">
-            <p className="font-extrabold">Todavía no tienes videos en tu semana</p>
+            <p className="font-semibold">Todavía no tienes videos en tu semana</p>
             <p className="text-sm text-ink-300">Genera tu semana y aquí aparecerán tus videos con su guion para grabarlos.</p>
             <Link href="/semana" className="self-start text-sm font-semibold text-azul-100 underline underline-offset-4">
               Ir a mi semana
@@ -53,21 +53,21 @@ export default async function GrabarPage({ searchParams }: PageProps<"/grabar">)
               const full = n >= 3 || p.status === "grabado";
               return (
                 <li key={p.id}>
-                  <Link href={`/grabar?pieza=${p.id}`} className="flex flex-col gap-3 rounded-card bg-ink-800 p-4 transition hover:bg-ink-700">
+                  <Link href={`/grabar?pieza=${p.id}`} className="flex flex-col gap-3 rounded-lg bg-ink-800 p-4 transition hover:bg-ink-700">
                     <span className="flex items-center justify-between gap-3">
-                      <span className="text-xs font-semibold text-ink-400">{dayLabel(p.day)}</span>
+                      <span className="text-xs font-semibold text-fg-faint">{dayLabel(p.day)}</span>
                       <Chip tone={full ? "exito" : n > 0 ? "azul" : "neutral"}>{full ? "Grabado ✓" : n > 0 ? "En proceso" : "Por grabar"}</Chip>
                     </span>
-                    <span className="text-lg leading-snug font-extrabold">{p.topic}</span>
+                    <span className="text-lg leading-snug font-semibold">{p.topic}</span>
                     <span className="flex items-center gap-3">
                       <span className="flex flex-1 gap-1.5" aria-hidden>
                         {PARTS.map((_, i) => (
-                          <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < n || full ? "bg-exito" : "bg-ink-600")} />
+                          <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < n || full ? "bg-stage-won" : "bg-ink-600")} />
                         ))}
                       </span>
                       <span className="text-xs text-ink-300">{full ? "3 de 3 partes" : `${n} de 3 partes`}</span>
                     </span>
-                    <span className="text-sm font-semibold text-naranja">{full ? "Ver mi video →" : n > 0 ? "Seguir grabando →" : "Empezar a grabar →"}</span>
+                    <span className="text-sm font-semibold text-accent-text">{full ? "Ver mi video →" : n > 0 ? "Seguir grabando →" : "Empezar a grabar →"}</span>
                   </Link>
                 </li>
               );
@@ -89,7 +89,7 @@ export default async function GrabarPage({ searchParams }: PageProps<"/grabar">)
         {edit && edit.mode === "voz_en_off" ? (
           <>
             <EditSection userId={user.id} pieceId={piece.id} mode="vozenoff" />
-            <details className="rounded-card bg-ink-800 p-3">
+            <details className="rounded-lg bg-ink-800 p-3">
               <summary className="cursor-pointer text-sm font-semibold">Cambiar mis tomas o mi voz</summary>
               <div className="mt-3">
                 <VoiceoverSection userId={user.id} pieceId={piece.id} text={text} again />
@@ -167,9 +167,9 @@ export default async function GrabarPage({ searchParams }: PageProps<"/grabar">)
       <PageHeader dark eyebrow={`Video · ${dayLabel(piece.day)}`} title={piece.topic} />
       <PieceJourney steps={steps} />
 
-      <section className="flex flex-col gap-2 rounded-card bg-azul p-4" aria-label="Lo que toca ahora">
+      <section className="flex flex-col gap-2 rounded-lg bg-accent p-4" aria-label="Lo que toca ahora">
         <p className="text-xs font-bold tracking-wide text-azul-100 uppercase">Ahora toca</p>
-        <h2 className="font-display text-3xl text-blanco">{next.title}</h2>
+        <h2 className="titular text-xl text-blanco">{next.title}</h2>
         <p className="text-sm text-azul-100">{next.text}</p>
         {next.cta && <div className="mt-1">{next.cta}</div>}
       </section>
@@ -186,14 +186,14 @@ export default async function GrabarPage({ searchParams }: PageProps<"/grabar">)
 
       {recs.length > 0 && (
         <section id="partes" data-tour="partes" className="flex flex-col gap-2 scroll-mt-4" aria-label="Partes subidas">
-          <h2 className="font-extrabold">Tus partes</h2>
+          <h2 className="font-semibold">Tus partes</h2>
           {PARTS.map((p) => recs.find((r) => r.part === p))
             .filter((r): r is NonNullable<typeof r> => Boolean(r))
             .map((r) => (
-              <details key={r.id} className="rounded-card bg-ink-800 p-3">
+              <details key={r.id} className="rounded-lg bg-ink-800 p-3">
                 <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold">
                   <span>
-                    <span className="mr-2 text-exito">✓</span>
+                    <span className="mr-2 text-stage-won-fg">✓</span>
                     {PART_LABEL[r.part as Part]} · {r.seconds} s
                   </span>
                   <span className="text-xs font-normal text-ink-300">Ver</span>
@@ -215,8 +215,8 @@ export default async function GrabarPage({ searchParams }: PageProps<"/grabar">)
       {allParts && <FullVideoSection userId={user.id} pieceId={piece.id} />}
       {allParts && <EditSection userId={user.id} pieceId={piece.id} mode={typeof params.modo === "string" ? params.modo : undefined} />}
       {allParts && (
-        <details className="rounded-card bg-ink-800 p-4">
-          <summary className="cursor-pointer font-extrabold">El Lente · revisión opcional de tu video</summary>
+        <details className="rounded-lg bg-ink-800 p-4">
+          <summary className="cursor-pointer font-semibold">El Lente · revisión opcional de tu video</summary>
           <div className="mt-3">
             <CoachSection userId={user.id} pieceId={piece.id} />
           </div>

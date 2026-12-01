@@ -14,15 +14,15 @@ export function WhereToFind() {
   return (
     <ol className="flex flex-col gap-3">
       {STEPS.map((s, i) => (
-        <li key={s.title} className="flex gap-3 rounded-xl bg-ink-100 p-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-azul text-blanco" aria-hidden>
+        <li key={s.title} className="flex gap-3 rounded-xl bg-hover p-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-blanco" aria-hidden>
             <s.Icon className="size-5" />
           </span>
           <div>
             <p className="font-semibold">
               {i + 1}. {s.title}
             </p>
-            <p className="text-sm text-ink-600">{s.text}</p>
+            <p className="text-sm text-muted">{s.text}</p>
           </div>
         </li>
       ))}

@@ -27,16 +27,16 @@ export function Steps({ overview, current }: { overview: BrujulaOverview; curren
               aria-current={s.id === current ? "step" : undefined}
               className={cn(
                 "flex flex-col items-center gap-1.5 rounded-xl px-1 py-2.5 text-center text-xs font-semibold",
-                s.id === current ? "bg-azul-50 text-azul" : "text-ink-600 hover:bg-ink-200/60",
-                isNext(s) && "ring-2 ring-naranja",
+                s.id === current ? "bg-nav-active-bg text-accent-text" : "text-muted hover:bg-track/60",
+                isNext(s) && "ring-2 ring-accent",
               )}
             >
-              <span className={cn("grid size-7 place-items-center rounded-full text-xs font-extrabold", s.done ? "bg-exito text-blanco" : s.id === current ? "bg-azul text-blanco" : "bg-ink-200 text-ink-700")}>
+              <span className={cn("grid size-7 place-items-center rounded-full text-xs font-semibold", s.done ? "bg-stage-won text-blanco" : s.id === current ? "bg-accent text-blanco" : "bg-track text-fg-2")}>
                 {s.done ? <Check className="size-4" aria-hidden /> : i + 1}
               </span>
               {s.label}
               {s.done && <span className="sr-only"> (completado)</span>}
-              {isNext(s) && <span className="-mt-1 rounded-full bg-naranja px-1.5 text-[0.625rem] font-extrabold text-negro">Sigue</span>}
+              {isNext(s) && <span className="-mt-1 rounded-full bg-accent px-1.5 text-[0.625rem] font-semibold text-accent-fg">Sigue</span>}
             </Link>
           </li>
         ))}

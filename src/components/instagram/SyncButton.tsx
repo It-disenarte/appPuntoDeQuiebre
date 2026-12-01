@@ -14,7 +14,7 @@ export function SyncButton() {
         {pending && <LoadingOverlay title="Actualizando…" />}{pending ? "Actualizando…" : "Actualizar ahora"}
       </Button>
       {state?.error && (
-        <p role="alert" className="text-xs text-alerta">
+        <p role="alert" className="text-xs text-danger">
           {state.error}
         </p>
       )}

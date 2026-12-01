@@ -22,9 +22,9 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
   const left = Math.max(0, quota.limit - quota.used);
 
   return (
-    <section className="flex flex-col gap-3 rounded-card bg-ink-800 p-4" aria-label="El Lente">
+    <section className="flex flex-col gap-3 rounded-lg bg-ink-800 p-4" aria-label="El Lente">
       {working && <Poller />}
-      <h2 className="font-extrabold">El Lente</h2>
+      <h2 className="font-semibold">El Lente</h2>
 
       {real.length === 0 && !working && (
         <>
@@ -69,7 +69,7 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
               Revisión {r.numero} de {MAX_REVIEWS_PER_VIDEO}
               {r.mock ? " · de ejemplo (sin IA)" : ""}
             </p>
-            <p className="font-extrabold">{out.titular}</p>
+            <p className="font-semibold">{out.titular}</p>
             <p className="text-sm">
               <strong>✓ Lo que salió bien</strong> <span className="text-ink-300">({AREA_LABEL[out.logro.area]} · {clock(out.logro.segundo)})</span>
               <br />
@@ -112,7 +112,7 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
           {last.numero < MAX_REVIEWS_PER_VIDEO && !canSecond && parseResult(last.result)?.veredicto === "otra_toma_opcional" && (
             <p className="text-xs text-ink-300">Si quieres otra toma, vuelve a grabar las partes que quieras y aquí podrás pedir tu segunda revisión.</p>
           )}
-          <Link href={`/semana/${pieceId}`} className="tap inline-flex items-center rounded-full bg-blanco px-4 text-sm font-semibold text-negro">
+          <Link href={`/semana/${pieceId}`} className="tap inline-flex items-center rounded-full bg-card px-4 text-sm font-semibold text-ink">
             Seguir a mis textos
           </Link>
           {sub?.plan === "pro" && (

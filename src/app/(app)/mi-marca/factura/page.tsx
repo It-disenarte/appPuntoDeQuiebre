@@ -32,8 +32,8 @@ export default async function FacturaPage() {
       <PageHeader eyebrow="Mi marca" title="Solicitar factura" />
       {Object.keys(available).length === 0 ? (
         <Card>
-          <p className="text-ink-700">No tienes pagos pendientes de facturar.</p>
-          <p className="mt-1 text-sm text-ink-500">Durante la prueba gratis no hay cobros. Cuando tengas tu primer pago, podrás pedir su factura aquí.</p>
+          <p className="text-fg-2">No tienes pagos pendientes de facturar.</p>
+          <p className="mt-1 text-sm text-muted">Durante la prueba gratis no hay cobros. Cuando tengas tu primer pago, podrás pedir su factura aquí.</p>
         </Card>
       ) : (
         <InvoiceForm payments={available} defaultEmail={user.email} />
@@ -41,13 +41,13 @@ export default async function FacturaPage() {
 
       {requests.length > 0 && (
         <Card className="p-0">
-          <h2 className="px-5 pt-5 text-sm font-extrabold">Tus solicitudes</h2>
-          <ul className="mt-2 divide-y divide-ink-200">
+          <h2 className="px-5 pt-5 text-sm font-semibold">Tus solicitudes</h2>
+          <ul className="mt-2 divide-y divide-line">
             {requests.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
                 <div>
                   <p>Solicitada el {formatDate(r.createdAt)}</p>
-                  {r.adminNote && <p className="text-xs text-ink-500">{r.adminNote}</p>}
+                  {r.adminNote && <p className="text-xs text-muted">{r.adminNote}</p>}
                 </div>
                 <Chip tone={STATUS[r.status]}>{r.status[0]!.toUpperCase() + r.status.slice(1)}</Chip>
               </li>

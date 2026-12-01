@@ -41,7 +41,7 @@ function CopyButton({ text, onCopied }: { text: string; onCopied: () => void }) 
           /* el navegador no permitió copiar */
         }
       }}
-      className="tap inline-flex items-center gap-1.5 rounded-full border border-ink-300 bg-blanco px-3 text-sm font-semibold hover:bg-ink-200/60"
+      className="tap inline-flex items-center gap-1.5 rounded-full border border-line-input bg-card px-3 text-sm font-semibold hover:bg-track/60"
     >
       {done ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
       {done ? "Copiado" : "Copiar"}
@@ -57,7 +57,7 @@ function Review({ id, net, vote }: { id: string; net: Net; vote?: "si" | "editad
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="network" value={net} />
       <input type="hidden" name="voto" value={voto} />
-      <button type="submit" disabled={pending} className={cn("tap rounded-full border px-3 text-sm font-semibold", vote === voto ? "border-azul bg-azul text-blanco" : "border-ink-300 bg-blanco hover:bg-ink-200/60")}>
+      <button type="submit" disabled={pending} className={cn("tap rounded-full border px-3 text-sm font-semibold", vote === voto ? "border-accent bg-accent text-blanco" : "border-line-input bg-card hover:bg-track/60")}>
         {label}
       </button>
     </form>
@@ -89,9 +89,9 @@ function NetworkCard({ id, net, block, view }: { id: string; net: Net; block: Bl
     }
   };
   return (
-    <section className="flex flex-col gap-3 rounded-card bg-blanco p-4 shadow-card">
+    <section className="flex flex-col gap-3 rounded-lg bg-card p-4 shadow-card">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-extrabold">{NAMES[net]}</h3>
+        <h3 className="font-semibold">{NAMES[net]}</h3>
         <CopyButton text={full} onCopied={copied} />
       </div>
       <FormError message={state?.error} />
@@ -106,7 +106,7 @@ function NetworkCard({ id, net, block, view }: { id: string; net: Net; block: Bl
           <input type="hidden" name="id" value={id} />
           <input type="hidden" name="network" value={net} />
           <input type="hidden" name="voto" value="editado" />
-          <textarea name="edited" defaultValue={shown} maxLength={4000} className="min-h-40 rounded-xl border border-ink-300 bg-blanco px-3 py-2 text-sm outline-none focus:border-azul focus:ring-4 focus:ring-azul/15" />
+          <textarea name="edited" defaultValue={shown} maxLength={4000} className="min-h-40 rounded-xl border border-line-input bg-card px-3 py-2 text-sm outline-none focus:border-accent focus:ring-4 focus:ring-accent/15" />
           <div className="flex gap-2">
             <Button type="submit" size="sm" disabled={pending}>
               Guardar
@@ -117,13 +117,13 @@ function NetworkCard({ id, net, block, view }: { id: string; net: Net; block: Bl
           </div>
         </form>
       ) : (
-        <p className="whitespace-pre-wrap text-sm text-ink-900">{shown}</p>
+        <p className="whitespace-pre-wrap text-sm text-ink">{shown}</p>
       )}
-      {block.hashtags.length > 0 && <p className="text-sm font-semibold text-azul">{block.hashtags.join(" ")}</p>}
-      {block.extra && <p className="text-xs text-ink-500">{block.extra}</p>}
+      {block.hashtags.length > 0 && <p className="text-sm font-semibold text-accent-text">{block.hashtags.join(" ")}</p>}
+      {block.extra && <p className="text-xs text-muted">{block.extra}</p>}
       <div className="flex flex-wrap items-center gap-2">
         {!editing && (
-          <button type="button" onClick={() => setEditing(true)} className="tap rounded-full border border-ink-300 bg-blanco px-3 text-sm font-semibold hover:bg-ink-200/60">
+          <button type="button" onClick={() => setEditing(true)} className="tap rounded-full border border-line-input bg-card px-3 text-sm font-semibold hover:bg-track/60">
             ✏️ Editar
           </button>
         )}
@@ -142,11 +142,11 @@ export function TextsPanel({ id, view }: { id: string; view: TextsView }) {
   return (
     <div className="flex flex-col gap-4">
       <FormError message={state?.error} />
-      <div className="flex flex-col gap-2 rounded-card bg-blanco p-4 shadow-card">
+      <div className="flex flex-col gap-2 rounded-lg bg-card p-4 shadow-card">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-extrabold">{view.modo === "aprendizaje" ? "Elige tu gancho" : "Tu gancho"}</h3>
+          <h3 className="font-semibold">{view.modo === "aprendizaje" ? "Elige tu gancho" : "Tu gancho"}</h3>
           {view.modo === "rapido" && (
-            <button type="button" onClick={() => setShowAll((v) => !v)} className="text-sm font-semibold text-azul underline underline-offset-4">
+            <button type="button" onClick={() => setShowAll((v) => !v)} className="text-sm font-semibold text-accent-text underline underline-offset-4">
               {showAll ? "Ocultar otros ganchos" : "Ver otros ganchos"}
             </button>
           )}
@@ -158,7 +158,7 @@ export function TextsPanel({ id, view }: { id: string; view: TextsView }) {
                 <form onSubmit={send}>
                   <input type="hidden" name="id" value={id} />
                   <input type="hidden" name="gancho" value={i} />
-                  <button type="submit" disabled={pending} className={cn("tap w-full rounded-xl border px-3 py-2 text-left text-sm", i === view.elegido ? "border-azul bg-azul-50 font-semibold" : "border-ink-300 bg-blanco hover:bg-ink-100")}>
+                  <button type="submit" disabled={pending} className={cn("tap w-full rounded-xl border px-3 py-2 text-left text-sm", i === view.elegido ? "border-accent bg-nav-active-bg font-semibold" : "border-line-input bg-card hover:bg-hover")}>
                     {g}
                   </button>
                 </form>
@@ -166,14 +166,14 @@ export function TextsPanel({ id, view }: { id: string; view: TextsView }) {
             ) : null,
           )}
         </ul>
-        {view.modo === "aprendizaje" && <p className="text-xs text-ink-500">Elige el que más te guste: los textos de cada red se ajustan a ese gancho. Al repetir con otro cuenta como una preferencia.</p>}
+        {view.modo === "aprendizaje" && <p className="text-xs text-muted">Elige el que más te guste: los textos de cada red se ajustan a ese gancho. Al repetir con otro cuenta como una preferencia.</p>}
       </div>
       {nets.map((n) => (
         <NetworkCard key={n} id={id} net={n} block={view.redes[n]!} view={view} />
       ))}
       {view.datos.length > 0 && (
-        <div className="rounded-card bg-naranja-100 p-4 text-sm text-ink-900">
-          <p className="font-extrabold">Verifica antes de publicar</p>
+        <div className="rounded-lg bg-stage-conv-bg p-4 text-sm text-ink">
+          <p className="font-semibold">Verifica antes de publicar</p>
           <ul className="mt-1 list-disc pl-5">{view.datos.map((d) => <li key={d}>{d}</li>)}</ul>
         </div>
       )}

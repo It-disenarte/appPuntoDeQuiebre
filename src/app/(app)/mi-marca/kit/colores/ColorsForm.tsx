@@ -12,7 +12,7 @@ import { CustomColor } from "./CustomColor";
 type BrandColor = { hex: string; nombre: string };
 
 const pick = (list: string[], id: string, max: number) => (list.includes(id) ? list.filter((x) => x !== id) : list.length < max ? [...list, id] : list);
-const chip = "tap flex cursor-pointer items-center gap-2 rounded-full border border-ink-300 bg-blanco px-3 py-2 text-sm font-semibold has-[:checked]:border-azul has-[:checked]:ring-4 has-[:checked]:ring-azul/15";
+const chip = "tap flex cursor-pointer items-center gap-2 rounded-full border border-line-input bg-card px-3 py-2 text-sm font-semibold has-[:checked]:border-accent has-[:checked]:ring-4 has-[:checked]:ring-accent/15";
 
 /** Antes de las paletas: manual de identidad en PDF o colores y tonos favoritos. */
 export function ColorsForm() {
@@ -50,7 +50,7 @@ export function ColorsForm() {
   return (
     <div className="flex flex-col gap-4">
       <Card className="flex flex-col gap-3">
-        <p className="font-extrabold">¿Tienes un manual de identidad con tus colores en PDF?</p>
+        <p className="font-semibold">¿Tienes un manual de identidad con tus colores en PDF?</p>
         <div className="flex gap-3">
           <Button type="button" variant={has === "si" ? "primary" : "outline"} aria-pressed={has === "si"} onClick={() => setHas("si")}>
             Sí, lo tengo
@@ -64,7 +64,7 @@ export function ColorsForm() {
       {has === "si" && (
         <Card className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <label htmlFor="manual" className="text-sm font-semibold text-ink-800">
+            <label htmlFor="manual" className="text-sm font-semibold text-ink">
               Sube tu manual (PDF, máximo 20 MB). Solo leemos los colores; no guardamos el archivo.
             </label>
             <input
@@ -73,7 +73,7 @@ export function ColorsForm() {
               accept="application/pdf,.pdf"
               disabled={reading}
               onChange={(e) => (void upload(e.target.files?.[0]), (e.target.value = ""))}
-              className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-azul-50 file:px-4 file:py-2 file:font-semibold file:text-azul"
+              className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-nav-active-bg file:px-4 file:py-2 file:font-semibold file:text-accent-text"
             />
             {reading && <LoadingOverlay title="Leyendo los colores de tu manual…" />}
             <FormError message={readError} />
@@ -87,9 +87,9 @@ export function ColorsForm() {
                 {brand.map((c) => (
                   <label key={c.hex} className={chip}>
                     <input type="checkbox" name="hex" value={c.hex} checked={!off.includes(c.hex)} onChange={() => setOff((cur) => (cur.includes(c.hex) ? cur.filter((x) => x !== c.hex) : [...cur, c.hex]))} className="sr-only" />
-                    <span className="size-6 rounded-full border border-ink-300" style={{ background: c.hex }} aria-hidden />
-                    <span className={cn(off.includes(c.hex) && "text-ink-400 line-through")}>
-                      {c.nombre || c.hex} <span className="font-normal text-ink-500">{c.nombre ? c.hex : ""}</span>
+                    <span className="size-6 rounded-full border border-line-input" style={{ background: c.hex }} aria-hidden />
+                    <span className={cn(off.includes(c.hex) && "text-fg-faint line-through")}>
+                      {c.nombre || c.hex} <span className="font-normal text-muted">{c.nombre ? c.hex : ""}</span>
                     </span>
                   </label>
                 ))}
@@ -109,20 +109,20 @@ export function ColorsForm() {
           <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-4">
             <input type="hidden" name="origen" value="favoritos" />
             <fieldset className="flex min-w-0 flex-col gap-2">
-              <legend className="mb-2 font-extrabold">¿Cuáles son tus colores favoritos?</legend>
-              <p className="text-xs text-ink-500">Elige hasta {MAX_FAVORITES}.</p>
+              <legend className="mb-2 font-semibold">¿Cuáles son tus colores favoritos?</legend>
+              <p className="text-xs text-muted">Elige hasta {MAX_FAVORITES}.</p>
               <div className="flex flex-wrap gap-2">
                 {FAVORITE_COLORS.map((c) => (
                   <label key={c.id} className={cn(chip, !colors.includes(c.id) && full && "opacity-50")}>
                     <input type="checkbox" name="color" value={c.id} checked={colors.includes(c.id)} onChange={() => setColors((cur) => pick(cur, c.id, MAX_FAVORITES - custom.length))} className="sr-only" />
-                    <span className="size-6 rounded-full border border-ink-300" style={{ background: c.hex }} aria-hidden />
+                    <span className="size-6 rounded-full border border-line-input" style={{ background: c.hex }} aria-hidden />
                     {c.label}
                   </label>
                 ))}
                 {custom.map((hex) => (
-                  <button key={hex} type="button" onClick={() => setCustom((cur) => cur.filter((x) => x !== hex))} aria-label={`Quitar el color ${hex}`} className={cn(chip, "border-azul ring-4 ring-azul/15")}>
+                  <button key={hex} type="button" onClick={() => setCustom((cur) => cur.filter((x) => x !== hex))} aria-label={`Quitar el color ${hex}`} className={cn(chip, "border-accent ring-4 ring-accent/15")}>
                     <input type="hidden" name="custom" value={hex} />
-                    <span className="size-6 rounded-full border border-ink-300" style={{ background: hex }} aria-hidden />
+                    <span className="size-6 rounded-full border border-line-input" style={{ background: hex }} aria-hidden />
                     <span className="font-mono">{hex}</span>
                     <span aria-hidden>✕</span>
                   </button>
@@ -131,8 +131,8 @@ export function ColorsForm() {
               <CustomColor full={full} onAdd={(hex) => setCustom((cur) => (cur.includes(hex) ? cur : [...cur, hex]))} />
             </fieldset>
             <fieldset className="flex min-w-0 flex-col gap-2">
-              <legend className="mb-2 font-extrabold">¿Qué tonos te gustan?</legend>
-              <p className="text-xs text-ink-500">Elige hasta {MAX_TONES}.</p>
+              <legend className="mb-2 font-semibold">¿Qué tonos te gustan?</legend>
+              <p className="text-xs text-muted">Elige hasta {MAX_TONES}.</p>
               <div className="flex flex-wrap gap-2">
                 {FAVORITE_TONES.map((t) => (
                   <label key={t.id} className={cn(chip, !tones.includes(t.id) && tones.length >= MAX_TONES && "opacity-50")}>
@@ -143,10 +143,10 @@ export function ColorsForm() {
               </div>
             </fieldset>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="nota-color" className="text-sm font-semibold text-ink-800">
+              <label htmlFor="nota-color" className="text-sm font-semibold text-ink">
                 ¿Algo más sobre tus colores? (opcional)
               </label>
-              <input id="nota-color" name="nota" maxLength={200} placeholder="Por ejemplo: el verde de mi logo, nada de rosa" className="h-12 rounded-xl border border-ink-300 bg-blanco px-4 text-base outline-none focus:border-azul focus:ring-4 focus:ring-azul/15" />
+              <input id="nota-color" name="nota" maxLength={200} placeholder="Por ejemplo: el verde de mi logo, nada de rosa" className="h-12 rounded-xl border border-line-input bg-card px-4 text-base outline-none focus:border-accent focus:ring-4 focus:ring-accent/15" />
             </div>
             <FormError message={state?.error} />
             <Button type="submit" size="lg" disabled={pending} className="self-start">

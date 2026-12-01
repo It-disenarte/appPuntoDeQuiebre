@@ -20,7 +20,7 @@ export async function BgStatus({ userId, scope }: { userId: string; scope: strin
   }
   if (job.recent && job.status === "error") {
     return (
-      <p role="alert" className="rounded-xl bg-alerta-100 p-4 text-sm font-semibold text-alerta">
+      <p role="alert" className="rounded-xl bg-tint-red-bg p-4 text-sm font-semibold text-danger">
         No pudimos completar este paso: {await shownError(userId, job.error, "algo falló")} Inténtalo de nuevo.
       </p>
     );

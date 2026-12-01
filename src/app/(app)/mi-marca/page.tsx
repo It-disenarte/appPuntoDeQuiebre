@@ -51,19 +51,19 @@ export default async function MiMarcaPage() {
   return (
     <div className="flex flex-col gap-4">
       <header className="flex items-center gap-4">
-        <span className="grid size-16 shrink-0 place-items-center rounded-full bg-azul text-xl font-extrabold text-blanco" aria-hidden>
+        <span className="grid size-16 shrink-0 place-items-center rounded-full bg-accent text-xl font-semibold text-blanco" aria-hidden>
           {initials(user.name)}
         </span>
         <div className="min-w-0 flex-1">
           <h1 className="font-display truncate text-3xl">{user.name}</h1>
-          <p className="truncate text-sm text-ink-500">{user.email}</p>
+          <p className="truncate text-sm text-muted">{user.email}</p>
         </div>
       </header>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
-          <section data-tour="plan" className="rounded-card bg-negro p-5 text-blanco">
-            <p className="font-extrabold">{sub ? `Plan ${PLANS[sub.plan].name}` : "Cuenta de administrador"}</p>
+          <section data-tour="plan" className="rounded-lg bg-negro p-5 text-blanco">
+            <p className="font-semibold">{sub ? `Plan ${PLANS[sub.plan].name}` : "Cuenta de administrador"}</p>
             <p className="mt-1 text-sm text-ink-300">{sub ? subscriptionSummary(access.state, sub, access.graceEndsAt) : "Vista previa sin suscripción."}</p>
             {sub && (
               <div className="mt-4 flex flex-wrap gap-2">
@@ -81,21 +81,21 @@ export default async function MiMarcaPage() {
 
           <Card data-tour="brujula">
             <div className="flex items-center justify-between">
-              <p className="text-xs text-ink-500">Brújula de marca</p>
+              <p className="text-xs text-muted">Brújula de marca</p>
               {!m && <Chip>Pendiente</Chip>}
             </div>
             {m ? (
               <>
                 <p className="mt-2 text-sm font-semibold">{m.nicho.principal}</p>
-                <p className="mt-1 text-sm text-ink-600">“{m.frase_de_marca}”</p>
+                <p className="mt-1 text-sm text-muted">“{m.frase_de_marca}”</p>
                 <p className="mt-3 text-sm">Pilares: {m.pilares.map((p) => p.nombre).join(" · ")}</p>
-                <Link href="/mi-marca/manual" className="mt-3 inline-block text-sm font-semibold text-azul underline underline-offset-4">
+                <Link href="/mi-marca/manual" className="mt-3 inline-block text-sm font-semibold text-accent-text underline underline-offset-4">
                   {overview.manualApproved ? "Ver mi brújula" : "Revisar mi brújula"}
                 </Link>
               </>
             ) : (
               <>
-                <p className="mt-2 text-sm text-ink-600">Se arma con tu historia: nicho, público, pilares y tono.</p>
+                <p className="mt-2 text-sm text-muted">Se arma con tu historia: nicho, público, pilares y tono.</p>
                 <ButtonLink href={overview.next?.href ?? "/mi-marca/historia"} size="sm" className="mt-3">
                   {overview.next?.text ?? "Empezar mi historia"}
                 </ButtonLink>
@@ -104,9 +104,9 @@ export default async function MiMarcaPage() {
           </Card>
           {hasCommunity(community) && (
             <Card className="flex flex-col gap-2">
-              <p className="font-extrabold">Comunidad</p>
-              <p className="text-sm text-ink-600">Conoce a otros creadores, resuelve dudas y participa en las sesiones.</p>
-              {community.live && <p className="text-xs text-ink-600">Sesión en vivo{community.liveNote ? `: ${community.liveNote}` : ""}</p>}
+              <p className="font-semibold">Comunidad</p>
+              <p className="text-sm text-muted">Conoce a otros creadores, resuelve dudas y participa en las sesiones.</p>
+              {community.live && <p className="text-xs text-muted">Sesión en vivo{community.liveNote ? `: ${community.liveNote}` : ""}</p>}
               <div className="flex flex-wrap gap-2">
                 {community.live && (
                   <a href={community.live} target="_blank" rel="noopener noreferrer" className={buttonClass("outline", "sm")}>
@@ -127,29 +127,29 @@ export default async function MiMarcaPage() {
             </Card>
           )}
           <Card className="flex flex-col gap-2">
-            <p className="font-extrabold">Tendencias</p>
-            <p className="text-sm text-ink-600">Ideas listas para grabar con lo que está de moda, con fecha límite.</p>
+            <p className="font-semibold">Tendencias</p>
+            <p className="text-sm text-muted">Ideas listas para grabar con lo que está de moda, con fecha límite.</p>
             <ButtonLink data-tour="atajos" href="/tendencias" size="sm" variant="outline" className="self-start">
               Ver tendencias
             </ButtonLink>
           </Card>
           <Card className="flex flex-col gap-2">
-            <p className="font-extrabold">Directos</p>
-            <p className="text-sm text-ink-600">Temas, guías y momentos para clip si haces (o quieres hacer) transmisiones en vivo.</p>
+            <p className="font-semibold">Directos</p>
+            <p className="text-sm text-muted">Temas, guías y momentos para clip si haces (o quieres hacer) transmisiones en vivo.</p>
             <ButtonLink href="/directos" size="sm" variant="outline" className="self-start">
               Ver mis directos
             </ButtonLink>
           </Card>
           <Card className="flex flex-col gap-2">
-            <p className="font-extrabold">Mi Instagram</p>
-            <p className="text-sm text-ink-600">Conecta tu cuenta con el acceso oficial de Instagram (solo lectura) para ver tu progreso sin capturas.</p>
+            <p className="font-semibold">Mi Instagram</p>
+            <p className="text-sm text-muted">Conecta tu cuenta con el acceso oficial de Instagram (solo lectura) para ver tu progreso sin capturas.</p>
             <ButtonLink href="/mi-marca/instagram" size="sm" variant="outline" className="self-start">
               Conectar o ver mi Instagram
             </ButtonLink>
           </Card>
           <Card className="flex flex-col gap-2">
-            <p className="font-extrabold">Perfil de Instagram</p>
-            <p className="text-sm text-ink-600">Nombre, biografía, destacadas con portadas y calificación de tu foto, listos para copiar.</p>
+            <p className="font-semibold">Perfil de Instagram</p>
+            <p className="text-sm text-muted">Nombre, biografía, destacadas con portadas y calificación de tu foto, listos para copiar.</p>
             <ButtonLink href="/mi-marca/perfil" size="sm" variant="outline" className="self-start">
               Optimizar mi perfil
             </ButtonLink>
@@ -158,21 +158,21 @@ export default async function MiMarcaPage() {
 
         <div className="flex flex-col gap-4">
         <Card data-tour="avisos" className="flex flex-col gap-3">
-          <p className="font-extrabold">Avisos</p>
-          <p className="text-sm text-ink-600">Te recordamos tus sesiones de grabación, tus publicaciones y tus métricas del mes.</p>
-          {notificationsOn ? <PushToggle publicKey={vapid} /> : <p className="text-sm text-ink-600">Tienes los avisos apagados.</p>}
+          <p className="font-semibold">Avisos</p>
+          <p className="text-sm text-muted">Te recordamos tus sesiones de grabación, tus publicaciones y tus métricas del mes.</p>
+          {notificationsOn ? <PushToggle publicKey={vapid} /> : <p className="text-sm text-muted">Tienes los avisos apagados.</p>}
           <form action={toggleNotificationsAction}>
             <input type="hidden" name="enabled" value={notificationsOn ? "0" : "1"} />
-            <button type="submit" className="tap text-sm font-semibold text-ink-600 underline underline-offset-4">
+            <button type="submit" className="tap text-sm font-semibold text-muted underline underline-offset-4">
               {notificationsOn ? "Apagar todos los avisos" : "Volver a encender los avisos"}
             </button>
           </form>
         </Card>
         <Card className="flex flex-col gap-3">
-          <p className="font-extrabold">Modo pausa</p>
+          <p className="font-semibold">Modo pausa</p>
           {paused ? (
             <>
-              <p className="text-sm text-ink-700">Tu racha está congelada y no te mandamos avisos hasta el <strong>{settings!.pauseUntil}</strong>.</p>
+              <p className="text-sm text-fg-2">Tu racha está congelada y no te mandamos avisos hasta el <strong>{settings!.pauseUntil}</strong>.</p>
               <form action={endPauseAction}>
                 <Button type="submit" size="sm">
                   Volver ahora
@@ -181,11 +181,11 @@ export default async function MiMarcaPage() {
             </>
           ) : (
             <>
-              <p className="text-sm text-ink-600">¿Semana difícil? Congela tu racha hasta una semana, sin culpas.</p>
+              <p className="text-sm text-muted">¿Semana difícil? Congela tu racha hasta una semana, sin culpas.</p>
               <form action={startPauseAction} className="flex flex-wrap items-end gap-2">
                 <label className="flex flex-col gap-1 text-sm font-semibold">
                   Por cuántos días
-                  <select name="dias" defaultValue="3" className="h-11 rounded-xl border border-ink-300 bg-blanco px-3 font-normal">
+                  <select name="dias" defaultValue="3" className="h-11 rounded-xl border border-line-input bg-card px-3 font-normal">
                     {[1, 2, 3, 4, 5, 6, 7].map((n) => (
                       <option key={n} value={n}>
                         {n} {n === 1 ? "día" : "días"}
@@ -201,24 +201,24 @@ export default async function MiMarcaPage() {
           )}
         </Card>
         <Card data-tour="lista" className="p-0">
-          <ul className="divide-y divide-ink-200">
+          <ul className="divide-y divide-line">
             {rows.map((r) => (
               <li key={r.title}>
-                <Link href={r.href} className="flex items-center gap-3 px-5 py-4 hover:bg-ink-100">
+                <Link href={r.href} className="flex items-center gap-3 px-5 py-4 hover:bg-hover">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{r.title}</p>
-                    <p className="truncate text-xs text-ink-500">{r.sub}</p>
+                    <p className="truncate text-xs text-muted">{r.sub}</p>
                   </div>
                   {r.done && <Chip tone="exito">Listo</Chip>}
-                  <ChevronRight className="size-4 text-ink-400" aria-hidden />
+                  <ChevronRight className="size-4 text-fg-faint" aria-hidden />
                 </Link>
               </li>
             ))}
             {SOON.map((r) => (
               <li key={r.title} className="flex items-center gap-3 px-5 py-4">
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-ink-600">{r.title}</p>
-                  <p className="truncate text-xs text-ink-500">{r.sub}</p>
+                  <p className="font-semibold text-muted">{r.title}</p>
+                  <p className="truncate text-xs text-muted">{r.sub}</p>
                 </div>
                 <Chip>Pronto</Chip>
               </li>
@@ -226,8 +226,8 @@ export default async function MiMarcaPage() {
           </ul>
         </Card>
         <Card className="flex flex-col gap-2">
-          <p className="font-extrabold">Guía de la app</p>
-          <p className="text-sm text-ink-600">Te vuelvo a mostrar, paso a paso, qué hace cada sección.</p>
+          <p className="font-semibold">Guía de la app</p>
+          <p className="text-sm text-muted">Te vuelvo a mostrar, paso a paso, qué hace cada sección.</p>
           <ResetToursButton />
         </Card>
         </div>
@@ -239,7 +239,7 @@ export default async function MiMarcaPage() {
             Panel de administrador
           </ButtonLink>
         )}
-        <Link href="/cambiar-contrasena" className="inline-flex h-11 items-center px-2 text-sm font-semibold text-ink-700 underline underline-offset-4">
+        <Link href="/cambiar-contrasena" className="inline-flex h-11 items-center px-2 text-sm font-semibold text-fg-2 underline underline-offset-4">
           Cambiar contraseña
         </Link>
         <form action={logoutAction}>

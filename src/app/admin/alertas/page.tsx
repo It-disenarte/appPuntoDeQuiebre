@@ -14,20 +14,20 @@ export default async function AlertasPage() {
   return (
     <div className="flex flex-col gap-5">
       <PageHeader eyebrow={`${alerts.length} ${alerts.length === 1 ? "alerta" : "alertas"}`} title="Alertas de abandono" />
-      <p className="text-sm text-ink-600">Clientes con acceso que necesitan un empujón: sin actividad por 7 días o más, racha rota, alta sin terminar en 10 días o pago en mora. Escríbeles antes de que se vayan.</p>
+      <p className="text-sm text-muted">Clientes con acceso que necesitan un empujón: sin actividad por 7 días o más, racha rota, alta sin terminar en 10 días o pago en mora. Escríbeles antes de que se vayan.</p>
       <Card className="p-0">
         {alerts.length === 0 ? (
-          <p className="p-5 text-sm text-ink-500">Nadie en riesgo por ahora. 🎉</p>
+          <p className="p-5 text-sm text-muted">Nadie en riesgo por ahora. 🎉</p>
         ) : (
-          <ul className="divide-y divide-ink-200">
+          <ul className="divide-y divide-line">
             {alerts.map((a, i) => (
               <li key={`${a.userId}-${a.kind}-${i}`} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
                 <div>
-                  <Link href={`/admin/clientes/${a.userId}`} className="font-semibold text-azul underline underline-offset-4">
+                  <Link href={`/admin/clientes/${a.userId}`} className="font-semibold text-accent-text underline underline-offset-4">
                     {a.name}
                   </Link>
-                  <p className="text-xs text-ink-500">{a.email}</p>
-                  <p className="text-sm text-ink-700">{a.detail}</p>
+                  <p className="text-xs text-muted">{a.email}</p>
+                  <p className="text-sm text-fg-2">{a.detail}</p>
                 </div>
                 <Chip tone={TONE[a.kind]}>{ALERT_LABEL[a.kind]}</Chip>
               </li>

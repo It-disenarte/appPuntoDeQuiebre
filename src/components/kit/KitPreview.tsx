@@ -308,7 +308,7 @@ export function Swatches({ colores }: { colores: Colores }) {
   return (
     <div className="flex gap-1.5" aria-label="Colores">
       {(["principal", "acento", "fondo", "texto"] as const).map((k) => (
-        <span key={k} title={`${k} ${colores[k]}`} className="size-7 rounded-md ring-1 ring-ink-300" style={{ background: colores[k] }} />
+        <span key={k} title={`${k} ${colores[k]}`} className="size-7 rounded-md ring-1 ring-line-input" style={{ background: colores[k] }} />
       ))}
     </div>
   );

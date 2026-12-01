@@ -44,11 +44,11 @@ export default async function CarruselPage({ params }: PageProps<"/carruseles/[i
       <PageHeader eyebrow={`Carrusel ${row.number}`} title={content?.titulo ?? chosen?.titulo ?? brief.tema} />
       <div className="flex flex-wrap items-center gap-2">
         {row.mock && <Chip tone="naranja">Versión de ejemplo</Chip>}
-        <Link href="/carruseles" className="text-sm font-semibold text-azul underline underline-offset-4">
+        <Link href="/carruseles" className="text-sm font-semibold text-accent-text underline underline-offset-4">
           Mis carruseles
         </Link>
       </div>
-      {row.mock && <p className="rounded-lg bg-naranja-100 p-3 text-xs text-ink-900">Esto es una prueba sin IA: los textos son de ejemplo. Con la IA activa se escriben con tu voz y tu marca.</p>}
+      {row.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Esto es una prueba sin IA: los textos son de ejemplo. Con la IA activa se escriben con tu voz y tu marca.</p>}
 
       {busy && job && (
         <>
@@ -57,16 +57,16 @@ export default async function CarruselPage({ params }: PageProps<"/carruseles/[i
         </>
       )}
       {failed && job && (
-        <p role="alert" className="rounded-xl bg-alerta-100 p-4 text-sm font-semibold text-alerta">
+        <p role="alert" className="rounded-xl bg-tint-red-bg p-4 text-sm font-semibold text-danger">
           No pudimos completar este paso: {jobError} Inténtalo de nuevo.
         </p>
       )}
 
-      {!busy && step === "ideas" && parseIdeaRounds(row.ideas).length === 0 && !failed && <p className="text-sm text-ink-600">Todavía no hay ideas para este carrusel.</p>}
+      {!busy && step === "ideas" && parseIdeaRounds(row.ideas).length === 0 && !failed && <p className="text-sm text-muted">Todavía no hay ideas para este carrusel.</p>}
 
       {!busy && step === "ideas" && parseIdeaRounds(row.ideas).length > 0 && (
         <>
-          <h2 className="text-lg font-extrabold">Elige una idea</h2>
+          <h2 className="text-lg font-semibold">Elige una idea</h2>
           <IdeasStep
             id={id}
             rounds={parseIdeaRounds(row.ideas).map((r) => ({ items: r.items, note: r.note }))}
@@ -78,10 +78,10 @@ export default async function CarruselPage({ params }: PageProps<"/carruseles/[i
 
       {!busy && step === "entrevista" && (
         <Card className="flex flex-col gap-4">
-          <h2 className="text-lg font-extrabold">Cuéntanos cómo se verán tus imágenes</h2>
+          <h2 className="text-lg font-semibold">Cuéntanos cómo se verán tus imágenes</h2>
           {(() => {
             const iv = parseInterview(row.interview);
-            return iv ? <InterviewStep id={id} interview={iv} previous={previous} /> : <p className="text-sm text-alerta">No pudimos cargar las preguntas. Vuelve a elegir tu idea.</p>;
+            return iv ? <InterviewStep id={id} interview={iv} previous={previous} /> : <p className="text-sm text-danger">No pudimos cargar las preguntas. Vuelve a elegir tu idea.</p>;
           })()}
         </Card>
       )}
@@ -119,35 +119,35 @@ async function CarouselEditor({ userId, id, row, content }: { userId: string; id
   return (
     <>
       <Card className="flex flex-col gap-2">
-        <p className="text-sm text-ink-700">{content.estructura_porque}</p>
+        <p className="text-sm text-fg-2">{content.estructura_porque}</p>
         {content.estilo_detectado && (
-          <p className="text-xs text-ink-600">
+          <p className="text-xs text-muted">
             <strong>Estilo que entendimos:</strong> {content.estilo_detectado}
           </p>
         )}
         {content.mensaje_al_creador && <p className="text-sm font-semibold">{content.mensaje_al_creador}</p>}
         {warnings.map((w) => (
-          <p key={w} className="text-xs text-alerta">
+          <p key={w} className="text-xs text-danger">
             {w}
           </p>
         ))}
         {content.instrucciones_ia.length > 0 && (
           <details>
-            <summary className="cursor-pointer text-sm font-semibold text-azul">Cómo crear las imágenes con IA</summary>
-            <ol className="mt-2 list-decimal pl-5 text-sm text-ink-700">
+            <summary className="cursor-pointer text-sm font-semibold text-accent-text">Cómo crear las imágenes con IA</summary>
+            <ol className="mt-2 list-decimal pl-5 text-sm text-fg-2">
               {content.instrucciones_ia.map((t, i) => (
                 <li key={i}>{t}</li>
               ))}
             </ol>
-            {content.bloque_estilo_ia && <p className="mt-2 text-xs text-ink-600">Estilo común de todas: {content.bloque_estilo_ia}</p>}
+            {content.bloque_estilo_ia && <p className="mt-2 text-xs text-muted">Estilo común de todas: {content.bloque_estilo_ia}</p>}
           </details>
         )}
       </Card>
 
       {content.fondo_slides_texto && content.fondo_slides_texto.opciones.length > 0 && (
         <Card className="flex flex-col gap-2">
-          <p className="text-sm font-extrabold">Fondo de los slides de texto</p>
-          <p className="text-xs text-ink-500">{content.fondo_slides_texto.porque}</p>
+          <p className="text-sm font-semibold">Fondo de los slides de texto</p>
+          <p className="text-xs text-muted">{content.fondo_slides_texto.porque}</p>
           <div className="flex flex-wrap gap-2">
             {content.fondo_slides_texto.opciones.map((o) => {
               const on = (row.background ?? content.fondo_slides_texto?.recomendado) === o.id;
@@ -167,7 +167,7 @@ async function CarouselEditor({ userId, id, row, content }: { userId: string; id
 
       {quota.enabled && missingAi > 0 && (
         <Card className="flex flex-col gap-2">
-          <p className="font-extrabold">Imágenes con IA</p>
+          <p className="font-semibold">Imágenes con IA</p>
           <GenerateAllImages id={id} missing={missingAi} left={quota.left} />
         </Card>
       )}
@@ -179,15 +179,15 @@ async function CarouselEditor({ userId, id, row, content }: { userId: string; id
       </div>
 
       <Card className="flex flex-col gap-3">
-        <p className="font-extrabold">Descargar</p>
-        {missing > 0 && <p className="text-xs text-ink-600">Te faltan {missing} imágenes por subir. Puedes descargar ya y se verán con el fondo liso, o subirlas antes.</p>}
+        <p className="font-semibold">Descargar</p>
+        {missing > 0 && <p className="text-xs text-muted">Te faltan {missing} imágenes por subir. Puedes descargar ya y se verán con el fondo liso, o subirlas antes.</p>}
         <ExportButtons items={slideProps} name={content.titulo} carouselId={id} animation={animation} />
       </Card>
 
       {row.fullRedos < MAX_FULL_REDO ? (
         <RegenerateForm id={id} left={MAX_FULL_REDO - row.fullRedos} />
       ) : (
-        <p className="text-xs text-ink-500">Ya rehiciste todo el carrusel dos veces. Sigue ajustando slide por slide.</p>
+        <p className="text-xs text-muted">Ya rehiciste todo el carrusel dos veces. Sigue ajustando slide por slide.</p>
       )}
     </>
   );

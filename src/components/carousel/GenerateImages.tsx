@@ -16,9 +16,9 @@ export function GenerateAllImages({ id, missing, left }: { id: string; missing: 
       <Button type="submit" disabled={pending || left <= 0} className="self-start">
         {left <= 0 ? "Sin imágenes con IA este mes" : `Crear con IA ${will === missing ? (missing === 1 ? "la imagen que falta" : `las ${missing} imágenes que faltan`) : `${will} de las ${missing} imágenes que faltan`}`}
       </Button>
-      <p className="text-xs text-ink-600">Te quedan {left} imágenes con IA este mes. Se colocan solas en cada slide; si alguna no te gusta, la rehaces o subes tu foto.</p>
+      <p className="text-xs text-muted">Te quedan {left} imágenes con IA este mes. Se colocan solas en cada slide; si alguna no te gusta, la rehaces o subes tu foto.</p>
       {state?.error && (
-        <p role="alert" className="text-xs text-alerta">
+        <p role="alert" className="text-xs text-danger">
           {state.error}
         </p>
       )}

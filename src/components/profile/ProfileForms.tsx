@@ -17,7 +17,7 @@ export function CurrentForm({ current, hasResult }: { current: Current | null; h
   return (
     <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-4">
       <FormError message={state?.error} />
-      <p className="text-sm text-ink-700">Copia lo que dice tu perfil de Instagram hoy (puedes dejar vacío lo que no tengas). Así sabemos qué mantener y qué mejorar.</p>
+      <p className="text-sm text-fg-2">Copia lo que dice tu perfil de Instagram hoy (puedes dejar vacío lo que no tengas). Así sabemos qué mantener y qué mejorar.</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Tu usuario" name="usuario" defaultValue={current?.usuario ?? ""} maxLength={40} placeholder="@tuusuario" />
         <Field label="Nombre que aparece en tu perfil" name="nombre" defaultValue={current?.nombre ?? ""} maxLength={64} />
@@ -31,7 +31,7 @@ export function CurrentForm({ current, hasResult }: { current: Current | null; h
       <Button type="submit" size="lg" disabled={pending} className="self-start">
         {pending && <LoadingOverlay title="Preparando tus propuestas…" />}{pending ? "Preparando tus propuestas…" : hasResult ? "Volver a generar mis propuestas" : "Proponme mejoras"}
       </Button>
-      {hasResult && <p className="text-xs text-ink-500">Al volver a generar se reemplazan las propuestas anteriores (lo que ya elegiste se conserva).</p>}
+      {hasResult && <p className="text-xs text-muted">Al volver a generar se reemplazan las propuestas anteriores (lo que ya elegiste se conserva).</p>}
     </form>
   );
 }
@@ -59,12 +59,12 @@ export function OptionPicker({ part, rounds, chosen, canRefresh, max }: { part: 
   return (
     <div className="flex flex-col gap-3">
       <FormError message={state?.error ?? rState?.error} />
-      {state?.warning && <p className="rounded-lg bg-naranja-100 p-2 text-xs text-ink-900">{state.warning}</p>}
+      {state?.warning && <p className="rounded-lg bg-stage-conv-bg p-2 text-xs text-ink">{state.warning}</p>}
       {rounds.map((r, ri) => (
         <div key={ri} className="flex flex-col gap-2">
-          {r.note && <p className="text-xs text-ink-500">Otras opciones según tu nota: “{r.note}”</p>}
+          {r.note && <p className="text-xs text-muted">Otras opciones según tu nota: “{r.note}”</p>}
           {r.options.map((o, i) => (
-            <div key={`${ri}-${i}`} className={`flex flex-col gap-2 rounded-xl border p-3 ${o === chosen ? "border-azul bg-azul-50" : "border-ink-200 bg-blanco"}`}>
+            <div key={`${ri}-${i}`} className={`flex flex-col gap-2 rounded-xl border p-3 ${o === chosen ? "border-accent bg-nav-active-bg" : "border-line bg-card"}`}>
               <p className="text-sm whitespace-pre-line">{o}</p>
               <div className="flex flex-wrap items-center gap-2">
                 <form onSubmit={submitKeepingState(action)} className="inline">
@@ -77,14 +77,14 @@ export function OptionPicker({ part, rounds, chosen, canRefresh, max }: { part: 
                 <Button type="button" size="sm" variant="ghost" onClick={() => copy(o)}>
                   <Copy className="size-4" aria-hidden /> {copied === o ? "Copiado" : "Copiar"}
                 </Button>
-                {part === "biografia" && <span className="text-xs text-ink-500">{[...o].length}/{max}</span>}
+                {part === "biografia" && <span className="text-xs text-muted">{[...o].length}/{max}</span>}
               </div>
             </div>
           ))}
         </div>
       ))}
 
-      <form ref={form} onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-xl bg-ink-100 p-3">
+      <form ref={form} onSubmit={submitKeepingState(action)} className="flex flex-col gap-2 rounded-xl bg-hover p-3">
         <input type="hidden" name="parte" value={part} />
         <input type="hidden" name="editado" value="1" />
         <TextAreaField id={`own-${part}`} label={part === "nombre" ? "O escribe el tuyo" : "O escribe o ajusta la tuya"} name="texto" value={own} onChange={(e) => setOwn(e.target.value)} rows={part === "nombre" ? 1 : 3} />
@@ -92,7 +92,7 @@ export function OptionPicker({ part, rounds, chosen, canRefresh, max }: { part: 
           <Button type="submit" size="sm" variant="outline" disabled={pending || own.trim().length < 2 || len > max}>
             Guardar la mía
           </Button>
-          <span className={`text-xs ${len > max ? "text-alerta" : "text-ink-500"}`}>
+          <span className={`text-xs ${len > max ? "text-danger" : "text-muted"}`}>
             {len}/{max}
           </span>
         </div>
@@ -100,7 +100,7 @@ export function OptionPicker({ part, rounds, chosen, canRefresh, max }: { part: 
 
       {canRefresh && (
         <details>
-          <summary className="cursor-pointer text-sm font-semibold text-azul">Ninguna me convence</summary>
+          <summary className="cursor-pointer text-sm font-semibold text-accent-text">Ninguna me convence</summary>
           <form onSubmit={submitKeepingState(rAction)} className="mt-2 flex flex-col gap-2">
             <input type="hidden" name="parte" value={part} />
             <TextAreaField id={`nota-${part}`} label="¿Qué cambiarías?" name="nota" rows={2} maxLength={300} required />
@@ -138,16 +138,16 @@ export function PhotoUploader({ count, max }: { count: number; max: number }) {
   }
   return (
     <div className="flex flex-col gap-2">
-      <label className="tap inline-flex cursor-pointer items-center self-start rounded-full bg-azul px-5 text-sm font-semibold text-blanco">
+      <label className="tap inline-flex cursor-pointer items-center self-start rounded-full bg-accent px-5 text-sm font-semibold text-blanco">
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} disabled={busy} />
         {busy ? "Calificando… (unos segundos)" : count === 0 ? "Subir mi foto de perfil" : "Probar otra foto"}
       </label>
       {error && (
-        <p role="alert" className="text-sm text-alerta">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
-      <p className="text-xs text-ink-500">JPG, PNG o WebP de hasta 8 MB. Guardamos hasta {max * 2} intentos para que veas cómo mejoras. No editamos ni generamos fotos con IA.</p>
+      <p className="text-xs text-muted">JPG, PNG o WebP de hasta 8 MB. Guardamos hasta {max * 2} intentos para que veas cómo mejoras. No editamos ni generamos fotos con IA.</p>
     </div>
   );
 }

@@ -25,41 +25,41 @@ export default async function AuditoriaPage() {
       <BgStatus userId={user.id} scope={"auditoria"} />
       {!conn ? (
         <Card className="flex flex-col gap-3">
-          <p className="text-sm text-ink-700">Para revisar tu cuenta primero conéctala con el acceso oficial de Instagram (solo lectura).</p>
+          <p className="text-sm text-fg-2">Para revisar tu cuenta primero conéctala con el acceso oficial de Instagram (solo lectura).</p>
           <ButtonLink href="/mi-marca/instagram" size="sm" className="self-start">
             Conectar mi Instagram
           </ButtonLink>
         </Card>
       ) : !out ? (
         <Card className="flex flex-col gap-3">
-          <p className="text-sm text-ink-700">Miramos tus últimas publicaciones para partir de lo que ya haces, no solo de lo que nos cuentas. Todo lo que veas aquí es una <strong>hipótesis</strong>: tú nos dices si acertamos.</p>
+          <p className="text-sm text-fg-2">Miramos tus últimas publicaciones para partir de lo que ya haces, no solo de lo que nos cuentas. Todo lo que veas aquí es una <strong>hipótesis</strong>: tú nos dices si acertamos.</p>
           <AuditButton />
         </Card>
       ) : (
         <>
-          {row?.mock && <p className="rounded-lg bg-naranja-100 p-3 text-xs text-ink-900">Es una revisión de ejemplo (sin IA o con pocas publicaciones): con la IA activa se analiza el contenido de verdad.</p>}
+          {row?.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Es una revisión de ejemplo (sin IA o con pocas publicaciones): con la IA activa se analiza el contenido de verdad.</p>}
           {out.modo === "sin_contenido" ? (
             <Card className="flex flex-col gap-2">
-              <p className="font-extrabold">Todavía tienes pocas publicaciones para revisar</p>
-              <p className="text-sm text-ink-700">Con menos de 9 publicaciones no adivinamos nada: partimos de lo que tú nos cuentas.</p>
+              <p className="font-semibold">Todavía tienes pocas publicaciones para revisar</p>
+              <p className="text-sm text-fg-2">Con menos de 9 publicaciones no adivinamos nada: partimos de lo que tú nos cuentas.</p>
             </Card>
           ) : (
             <>
               <Card className="grid grid-cols-3 gap-3 text-center text-sm">
                 <div>
                   <p className="font-display text-2xl">{out.numeros_clave.publicaciones_analizadas}</p>
-                  <p className="text-xs text-ink-600">publicaciones revisadas</p>
+                  <p className="text-xs text-muted">publicaciones revisadas</p>
                 </div>
                 <div>
                   <p className="font-display text-2xl capitalize">{out.numeros_clave.formato_que_mas_alcanza || "—"}</p>
-                  <p className="text-xs text-ink-600">formato que más alcanza</p>
+                  <p className="text-xs text-muted">formato que más alcanza</p>
                 </div>
                 <div>
                   <p className="font-display text-2xl">{out.numeros_clave.mejor_hora || "—"}</p>
-                  <p className="text-xs text-ink-600">mejor hora</p>
+                  <p className="text-xs text-muted">mejor hora</p>
                 </div>
               </Card>
-              <h2 className="font-extrabold">¿Así te ves?</h2>
+              <h2 className="font-semibold">¿Así te ves?</h2>
               {out.tarjetas.map((t) => (
                 <Card key={t.id} className="flex flex-col gap-2">
                   <div className="flex items-center gap-2">
@@ -79,13 +79,13 @@ export default async function AuditoriaPage() {
               ))}
               {out.dices_vs_publicas?.comentario && (
                 <Card className="flex flex-col gap-1">
-                  <p className="font-extrabold">Lo que dices y lo que publicas</p>
+                  <p className="font-semibold">Lo que dices y lo que publicas</p>
                   <p className="text-sm">{out.dices_vs_publicas.comentario}</p>
                 </Card>
               )}
               {out.top_publicaciones.length > 0 && (
                 <Card className="flex flex-col gap-1">
-                  <p className="font-extrabold">Tus publicaciones que mejor funcionaron</p>
+                  <p className="font-semibold">Tus publicaciones que mejor funcionaron</p>
                   <ul className="list-disc pl-5 text-sm">
                     {out.top_publicaciones.map((p) => (
                       <li key={p.id}>{p.por_que_funciono}</li>
@@ -97,7 +97,7 @@ export default async function AuditoriaPage() {
           )}
           {out.preguntas_pendientes.length > 0 && (
             <Card className="flex flex-col gap-1">
-              <p className="font-extrabold">Lo que solo tú nos puedes contar</p>
+              <p className="font-semibold">Lo que solo tú nos puedes contar</p>
               <ul className="list-disc pl-5 text-sm">
                 {out.preguntas_pendientes.map((q, i) => (
                   <li key={i}>{q}</li>
@@ -108,7 +108,7 @@ export default async function AuditoriaPage() {
           <AuditButton again />
         </>
       )}
-      <Link href="/mi-marca" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
+      <Link href="/mi-marca" className="self-start text-sm font-semibold text-accent-text underline underline-offset-4">
         Volver a Mi marca
       </Link>
     </div>

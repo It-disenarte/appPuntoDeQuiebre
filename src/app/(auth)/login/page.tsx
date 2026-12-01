@@ -23,9 +23,9 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <AuthFrame title="Entrar" subtitle="Usa el correo con el que te registraste.">
       <LoginForm next={next} initialError={error} />
-      <p className="mt-6 text-center text-sm text-ink-600">
+      <p className="mt-6 text-center text-sm text-muted">
         ¿Aún no tienes cuenta?{" "}
-        <Link href="/registro" className="font-semibold text-azul underline underline-offset-4">
+        <Link href="/registro" className="font-semibold text-accent-text underline underline-offset-4">
           Regístrate
         </Link>
       </p>

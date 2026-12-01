@@ -69,8 +69,8 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl bg-ink-100 p-4">
-      <p className="flex items-center gap-2 text-sm font-extrabold">
+    <div className="flex flex-col gap-3 rounded-xl bg-hover p-4">
+      <p className="flex items-center gap-2 text-sm font-semibold">
         <Pipette className="size-4" aria-hidden /> ¿Un color muy específico?
       </p>
 
@@ -83,7 +83,7 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
       />
 
       <div className="flex items-center gap-3">
-        <span aria-hidden className="size-12 shrink-0 rounded-xl border border-ink-300" style={{ background: valid ? value : "transparent" }} />
+        <span aria-hidden className="size-12 shrink-0 rounded-xl border border-line-input" style={{ background: valid ? value : "transparent" }} />
         <input
           aria-label="Código del color"
           value={value}
@@ -92,7 +92,7 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
           onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), valid && !full && onAdd(normHex(value)))}
           maxLength={7}
           spellCheck={false}
-          className="h-12 min-w-0 flex-1 rounded-xl border border-ink-300 bg-blanco px-4 font-mono text-base uppercase outline-none focus:border-azul focus:ring-4 focus:ring-azul/15"
+          className="h-12 min-w-0 flex-1 rounded-xl border border-line-input bg-card px-4 font-mono text-base uppercase outline-none focus:border-accent focus:ring-4 focus:ring-accent/15"
         />
       </div>
 
@@ -102,7 +102,7 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
             Cuentagotas en pantalla
           </Button>
         )}
-        <label className="tap inline-flex h-9 cursor-pointer items-center rounded-full border border-ink-300 bg-blanco px-4 text-sm font-semibold">
+        <label className="tap inline-flex h-9 cursor-pointer items-center rounded-full border border-line-input bg-card px-4 text-sm font-semibold">
           Cuentagotas en una foto
           <input type="file" accept="image/*" className="sr-only" onChange={(e) => (void openPhoto(e.target.files?.[0]), (e.target.value = ""))} />
         </label>
@@ -111,9 +111,9 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
 
       {photo && (
         <div className="flex flex-col gap-2">
-          <p className="text-xs text-ink-600">Toca la foto justo en el color que quieres.</p>
-          <canvas ref={draw} onPointerDown={pickFromPhoto} className="max-h-80 max-w-full cursor-crosshair self-center rounded-lg border border-ink-300" />
-          <button type="button" onClick={() => setPhoto(null)} className="tap self-start text-sm font-semibold text-ink-600 underline underline-offset-4">
+          <p className="text-xs text-muted">Toca la foto justo en el color que quieres.</p>
+          <canvas ref={draw} onPointerDown={pickFromPhoto} className="max-h-80 max-w-full cursor-crosshair self-center rounded-lg border border-line-input" />
+          <button type="button" onClick={() => setPhoto(null)} className="tap self-start text-sm font-semibold text-muted underline underline-offset-4">
             Quitar la foto
           </button>
         </div>
@@ -123,7 +123,7 @@ export function CustomColor({ full, onAdd }: { full: boolean; onAdd: (hex: strin
         <span className="mr-2 inline-block size-4 rounded-full border border-blanco" style={{ background: valid ? value : "transparent" }} aria-hidden />
         Agregar este color
       </Button>
-      {full && <p className="text-xs text-ink-500">Ya tienes el máximo de colores. Quita uno para agregar otro.</p>}
+      {full && <p className="text-xs text-muted">Ya tienes el máximo de colores. Quita uno para agregar otro.</p>}
     </div>
   );
 }

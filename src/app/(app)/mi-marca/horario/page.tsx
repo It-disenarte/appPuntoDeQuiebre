@@ -28,14 +28,14 @@ export default async function HorarioPage({ searchParams }: PageProps<"/mi-marca
       {editing ? (
         <>
           <Card data-tour="horario-info" className="flex flex-col gap-3">
-            <p className="font-extrabold">Los creadores que crecen no son los que tienen más tiempo: son los que no fallan.</p>
-            <p className="text-sm text-ink-700">Por eso apartamos días fijos en tu semana, como una cita contigo que no cambia cada vez.</p>
-            <ul className="list-disc pl-5 text-sm text-ink-700">
+            <p className="font-semibold">Los creadores que crecen no son los que tienen más tiempo: son los que no fallan.</p>
+            <p className="text-sm text-fg-2">Por eso apartamos días fijos en tu semana, como una cita contigo que no cambia cada vez.</p>
+            <ul className="list-disc pl-5 text-sm text-fg-2">
               <li>Cuando grabar ya tiene día y hora, no tienes que decidirlo: solo llegas y grabas.</li>
               <li>Tu público se acostumbra a verte seguido, y el algoritmo también.</li>
               <li>La app te avisa un día antes y una hora antes, para que llegues con tu guion listo.</li>
             </ul>
-            <p className="text-sm text-ink-700">
+            <p className="text-sm text-fg-2">
               Elige días que <strong>sí puedas cumplir</strong>, aunque sean pocos.
             </p>
           </Card>
@@ -48,48 +48,48 @@ export default async function HorarioPage({ searchParams }: PageProps<"/mi-marca
           <>
             <Card className="flex flex-col gap-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-extrabold">{accepted ? "Tu horario" : "Esta es nuestra propuesta"}</p>
+                <p className="font-semibold">{accepted ? "Tu horario" : "Esta es nuestra propuesta"}</p>
                 {accepted ? <Chip tone="exito">Aceptado</Chip> : <Chip tone="naranja">Falta tu confirmación</Chip>}
               </div>
-              <p className="text-sm text-ink-800">{r.mensaje}</p>
+              <p className="text-sm text-ink">{r.mensaje}</p>
               <ul className="flex flex-col gap-3">
                 {r.bloques.map((b, i) => (
-                  <li key={i} className="flex items-center justify-between gap-3 rounded-xl bg-ink-100 px-4 py-3">
+                  <li key={i} className="flex items-center justify-between gap-3 rounded-xl bg-hover px-4 py-3">
                     <div>
                       <p className="font-semibold">{b.flotante ? "Día de respaldo flotante" : dayLabel(b.dia)}</p>
-                      <p className="text-sm text-ink-600">{b.flotante ? b.nota : blockRange(b)}</p>
+                      <p className="text-sm text-muted">{b.flotante ? b.nota : blockRange(b)}</p>
                     </div>
                     <Chip tone={b.tipo === "respaldo" ? "neutral" : "azul"}>{b.tipo === "respaldo" ? "Respaldo" : "Fijo"}</Chip>
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-ink-700">
+              <p className="text-sm text-fg-2">
                 Suman <strong>{r.horas_semana} h</strong> a la semana{r.horas_con_extra ? ` (${r.horas_con_extra} h con tu día extra)` : ""}.
               </p>
-              {r.sugerencia && <p className="rounded-xl bg-azul-50 p-4 text-sm text-ink-900">{r.sugerencia}</p>}
-              <p className="text-sm text-ink-700">
+              {r.sugerencia && <p className="rounded-xl bg-nav-active-bg p-4 text-sm text-ink">{r.sugerencia}</p>}
+              <p className="text-sm text-fg-2">
                 Publicas a las <strong>{r.publicar.hora}</strong>. {r.publicar.por_que}.
               </p>
             </Card>
 
             <Card className="flex flex-col gap-2">
-              <h2 className="flex items-center gap-2 text-sm font-extrabold">
+              <h2 className="flex items-center gap-2 text-sm font-semibold">
                 <Lightbulb className="size-4" aria-hidden /> Consejos para tus grabaciones
               </h2>
-              <ul className="list-disc pl-5 text-sm text-ink-700">{r.consejos.map((c, i) => <li key={`${c}-${i}`}>{c}</li>)}</ul>
+              <ul className="list-disc pl-5 text-sm text-fg-2">{r.consejos.map((c, i) => <li key={`${c}-${i}`}>{c}</li>)}</ul>
             </Card>
 
             <Card>
               <details>
-                <summary className="cursor-pointer text-sm font-extrabold">Tus recordatorios</summary>
-                <ul className="mt-3 flex flex-col gap-2 text-sm text-ink-700">
+                <summary className="cursor-pointer text-sm font-semibold">Tus recordatorios</summary>
+                <ul className="mt-3 flex flex-col gap-2 text-sm text-fg-2">
                   {r.recordatorios.map((x, i) => (
                     <li key={i}>
                       <span className="font-semibold capitalize">{x.cuando}</span> · {x.texto}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-xs text-ink-500">Los avisos llegan como notificación cuando activemos los recordatorios.</p>
+                <p className="mt-3 text-xs text-muted">Los avisos llegan como notificación cuando activemos los recordatorios.</p>
               </details>
             </Card>
 
@@ -100,7 +100,7 @@ export default async function HorarioPage({ searchParams }: PageProps<"/mi-marca
                 </Button>
               </form>
             )}
-            <Link href="/mi-marca/horario?editar=1" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
+            <Link href="/mi-marca/horario?editar=1" className="self-start text-sm font-semibold text-accent-text underline underline-offset-4">
               Cambiar mis respuestas
             </Link>
           </>

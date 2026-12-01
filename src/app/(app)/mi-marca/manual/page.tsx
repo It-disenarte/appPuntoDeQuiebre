@@ -20,8 +20,8 @@ export const metadata: Metadata = { title: "Mi brújula" };
 
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
   <div>
-    <dt className="text-xs text-ink-500">{label}</dt>
-    <dd className="text-sm text-ink-900">{children}</dd>
+    <dt className="text-xs text-muted">{label}</dt>
+    <dd className="text-sm text-ink">{children}</dd>
   </div>
 );
 const Pills = ({ items, tone = "azul" as const }: { items: string[]; tone?: "azul" | "neutral" }) => (
@@ -64,13 +64,13 @@ function SectionBody({ id, m }: { id: SectionId; m: BrujulaV2 }) {
         <ol className="flex flex-col gap-3">
           {m.pilares.map((p, i) => (
             <li key={p.nombre} className="flex gap-3">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-azul text-sm font-extrabold text-blanco">{i + 1}</span>
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-blanco">{i + 1}</span>
               <div>
                 <p className="font-semibold">
                   {p.nombre} <Chip>{p.categoria_dominante}</Chip>
                 </p>
-                <p className="text-sm text-ink-600">{p.descripcion}</p>
-                <p className="mt-1 text-xs text-ink-500">Ideas: {p.ideas_de_tema.join(" · ")}</p>
+                <p className="text-sm text-muted">{p.descripcion}</p>
+                <p className="mt-1 text-xs text-muted">Ideas: {p.ideas_de_tema.join(" · ")}</p>
               </div>
             </li>
           ))}
@@ -133,12 +133,12 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
         <Steps overview={overview} current="brujula" />
         <PageHeader eyebrow="Mi marca" title="Tu brújula" />
-        {params.limite && <p className="rounded-xl bg-naranja-100 p-4 text-sm">Ya generaste varias veces seguidas. Intenta de nuevo en una hora.</p>}
-        {(params.error || failed) && <p role="alert" className="rounded-xl bg-alerta-100 p-4 text-sm font-semibold text-alerta">No pudimos armar tu brújula con la IA. Tus respuestas están guardadas: intenta de nuevo en un momento y, si sigue pasando, avísanos.</p>}
+        {params.limite && <p className="rounded-xl bg-stage-conv-bg p-4 text-sm">Ya generaste varias veces seguidas. Intenta de nuevo en una hora.</p>}
+        {(params.error || failed) && <p role="alert" className="rounded-xl bg-tint-red-bg p-4 text-sm font-semibold text-danger">No pudimos armar tu brújula con la IA. Tus respuestas están guardadas: intenta de nuevo en un momento y, si sigue pasando, avísanos.</p>}
         {overview.story.ready ? (
           <Card className="flex flex-col gap-3">
-            <p className="font-extrabold">Todo listo para armar tu brújula</p>
-            <p className="text-sm text-ink-600">Con lo que nos contaste armamos tu nicho, tu público, tus pilares y tu tono. Después los revisas sección por sección.</p>
+            <p className="font-semibold">Todo listo para armar tu brújula</p>
+            <p className="text-sm text-muted">Con lo que nos contaste armamos tu nicho, tu público, tus pilares y tu tono. Después los revisas sección por sección.</p>
             <form action={generateManualAction}>
               <PendingOverlay title="Empezando…" hint="Un momento." />
               <Button data-tour="generar-manual" type="submit" size="lg">
@@ -148,8 +148,8 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
           </Card>
         ) : (
           <Card>
-            <p className="font-extrabold">Primero cuéntanos tu historia</p>
-            <p className="mt-1 text-sm text-ink-600">Tu brújula se arma con tus respuestas y tus elecciones rápidas.</p>
+            <p className="font-semibold">Primero cuéntanos tu historia</p>
+            <p className="mt-1 text-sm text-muted">Tu brújula se arma con tus respuestas y tus elecciones rápidas.</p>
             <ButtonLink href={overview.next?.href ?? "/mi-marca/historia"} className="mt-4" size="sm">
               {overview.next?.text ?? "Ir a mi historia"}
             </ButtonLink>
@@ -165,8 +165,8 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
   const next = overview.next?.href === "/mi-marca/kit" && overview.hasVoiceProfile ? { href: "/mi-marca/voz", text: "Revisa tu voz" } : overview.next;
   // Va arriba y también al final, para no tener que regresar hasta el inicio.
   const nextStep = approved && next && (
-    <div className="flex flex-col gap-2 rounded-card border-2 border-azul bg-azul-50 p-4">
-      <p className="text-sm font-extrabold">Siguiente paso de tu alta</p>
+    <div className="flex flex-col gap-2 rounded-lg border-2 border-accent bg-nav-active-bg p-4">
+      <p className="text-sm font-semibold">Siguiente paso de tu alta</p>
       <ButtonLink href={next.href} size="lg" className="self-start">
         {next.text} →
       </ButtonLink>
@@ -189,12 +189,12 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
       <FormSuccess message={approved ? "¡Tu brújula está aprobada! Ya puedes descargarla en PDF." : undefined} />
       {nextStep}
       {manual.mock && (
-        <p className="rounded-xl bg-naranja-100 p-4 text-sm text-ink-900">
+        <p className="rounded-xl bg-stage-conv-bg p-4 text-sm text-ink">
           <strong>Versión de prueba.</strong> Esta brújula la armó un generador de reglas, no la IA. Úsala para conocer cómo funciona el proceso; el contenido real llega cuando se conecte la IA.
         </p>
       )}
-      {!approved && <p className="text-ink-700">Revisa cada sección y califícala. Cuando las {MANUAL_SECTIONS.length} tengan 👍, tu brújula queda lista.</p>}
-      <p className="rounded-xl bg-azul-50 p-4 text-sm text-ink-800">{manual.content.mensaje_al_creador}</p>
+      {!approved && <p className="text-fg-2">Revisa cada sección y califícala. Cuando las {MANUAL_SECTIONS.length} tengan 👍, tu brújula queda lista.</p>}
+      <p className="rounded-xl bg-nav-active-bg p-4 text-sm text-ink">{manual.content.mensaje_al_creador}</p>
 
       {MANUAL_SECTIONS.map((s) => {
         const v = manual.votes[s.id];
@@ -203,7 +203,7 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
         return (
           <Card key={s.id} id={s.id} data-tour="manual-seccion" className="flex flex-col gap-4 scroll-mt-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-extrabold">{s.title}</h2>
+              <h2 className="font-semibold">{s.title}</h2>
               {ok ? <Chip tone="exito">Aprobada</Chip> : used > 0 ? <Chip tone="naranja">Ajustada · falta tu calificación</Chip> : <Chip>Por calificar</Chip>}
             </div>
             <SectionBody id={s.id} m={manual.content} />
@@ -214,24 +214,24 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
 
       {missing.length > 0 && (
         <Card>
-          <h2 className="text-sm font-extrabold">Lo que todavía nos falta saber</h2>
-          <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">{missing.map((d) => <li key={d}>{d}</li>)}</ul>
+          <h2 className="text-sm font-semibold">Lo que todavía nos falta saber</h2>
+          <ul className="mt-2 list-disc pl-5 text-sm text-fg-2">{missing.map((d) => <li key={d}>{d}</li>)}</ul>
         </Card>
       )}
 
       {nextStep}
 
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <Link href="/mi-marca/voz" className="font-semibold text-azul underline underline-offset-4">
+        <Link href="/mi-marca/voz" className="font-semibold text-accent-text underline underline-offset-4">
           Ver mi perfil de voz
         </Link>
         <form action={generateManualAction}>
           <PendingOverlay title="Empezando…" hint="Un momento." />
-          <button type="submit" className="tap font-semibold text-ink-600 underline underline-offset-4">
+          <button type="submit" className="tap font-semibold text-muted underline underline-offset-4">
             Rehacer mi brújula
           </button>
         </form>
-        <p className="w-full text-xs text-ink-500">Rehacerla también vuelve a armar tu perfil de voz: se pierden los cambios que le hayas hecho a mano.</p>
+        <p className="w-full text-xs text-muted">Rehacerla también vuelve a armar tu perfil de voz: se pierden los cambios que le hayas hecho a mano.</p>
       </div>
     </div>
   );

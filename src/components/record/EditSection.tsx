@@ -25,10 +25,10 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
 
   if (!quota.allowed) {
     return (
-      <section className="flex flex-col gap-2 rounded-card bg-ink-800 p-4" id="edicion" aria-label="Edición automática">
-        <h2 className="font-extrabold">Edición automática · Pro</h2>
+      <section className="flex flex-col gap-2 rounded-lg bg-ink-800 p-4" id="edicion" aria-label="Edición automática">
+        <h2 className="font-semibold">Edición automática · Pro</h2>
         <p className="text-sm text-ink-300">En el plan Pro cortamos silencios y muletillas, ponemos subtítulos con tu estilo, acercamientos y el gancho en pantalla, y te damos una portada. Hasta {quota.limit} videos al mes.</p>
-        <Link href="/mi-marca" className="tap inline-flex items-center self-start rounded-full bg-blanco px-5 text-sm font-semibold text-negro">
+        <Link href="/mi-marca" className="tap inline-flex items-center self-start rounded-full bg-card px-5 text-sm font-semibold text-ink">
           Conocer el plan Pro
         </Link>
       </section>
@@ -36,10 +36,10 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-card bg-ink-800 p-4" id="edicion" aria-label="Edición automática">
+    <section className="flex flex-col gap-3 rounded-lg bg-ink-800 p-4" id="edicion" aria-label="Edición automática">
       {working && <Poller />}
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-extrabold">Edición automática</h2>
+        <h2 className="font-semibold">Edición automática</h2>
         <span className="text-xs text-ink-300">
           {quota.used} de {quota.limit} este mes
         </span>
@@ -55,7 +55,7 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
             ["vozenoff", "Voz en off con tomas", "Subes tus tomas y grabas tu voz: la IA acomoda cada toma donde va y lo edita."],
           ].map(([id, title, text]) => (
             <Link key={id} href={`${base}&modo=${id}`} className="rounded-xl bg-ink-700 p-3 hover:bg-ink-600">
-              <span className="block text-sm font-extrabold">{title}</span>
+              <span className="block text-sm font-semibold">{title}</span>
               <span className="block text-xs text-ink-300">{text}</span>
             </Link>
           ))}
@@ -103,7 +103,7 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
 
       {edit?.status === "revision" && plan && overrides && check && (
         <div className="flex flex-col gap-4">
-          {edit.mock && <p className="rounded-lg bg-naranja-100 p-3 text-xs text-ink-900">Es una edición de ejemplo hecha con reglas (sin IA o sin voz real): con la IA activa respeta tu voz y tu marca.</p>}
+          {edit.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Es una edición de ejemplo hecha con reglas (sin IA o sin voz real): con la IA activa respeta tu voz y tu marca.</p>}
           <div className="flex flex-col gap-1 text-sm">
             <p className="font-semibold">Esto hicimos:</p>
             <ul className="list-disc pl-5">
@@ -113,7 +113,7 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
             </ul>
             <p className="text-xs text-ink-300">El video quedaría de {Math.round(check.finalSeconds)} s.</p>
             {check.warnings.map((w) => (
-              <p key={w.code} role="alert" className="text-xs text-naranja">
+              <p key={w.code} role="alert" className="text-xs text-accent-text">
                 {w.text}
               </p>
             ))}
@@ -237,11 +237,11 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
 
       {edit?.status === "lista" && (
         <div className="flex flex-col gap-3">
-          {edit.mock && <p className="rounded-lg bg-naranja-100 p-3 text-xs text-ink-900">Edición de ejemplo hecha con reglas.</p>}
+          {edit.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Edición de ejemplo hecha con reglas.</p>}
           <video src={`/api/grabaciones/editado/${pieceId}`} controls playsInline preload="metadata" className="mx-auto aspect-9/16 max-h-[60dvh] w-auto max-w-full rounded-lg bg-negro" />
           <p className="text-xs text-ink-300">{edit.outputSeconds ?? 0} s · listo para publicar</p>
           <div className="flex flex-wrap items-center gap-3">
-            <a href={`/api/grabaciones/editado/${pieceId}?descargar=1`} className="tap inline-flex items-center rounded-full bg-blanco px-5 text-sm font-semibold text-negro">
+            <a href={`/api/grabaciones/editado/${pieceId}?descargar=1`} className="tap inline-flex items-center rounded-full bg-card px-5 text-sm font-semibold text-ink">
               Descargar video editado
             </a>
             {edit.coverKey && (

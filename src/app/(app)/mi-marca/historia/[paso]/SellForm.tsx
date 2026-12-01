@@ -16,14 +16,14 @@ export function SellForm({ initialMode, initialText }: { initialMode: string; in
       <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-4">
         <FormError message={state?.error} />
         <fieldset className="flex flex-col gap-2">
-          <legend className="text-sm font-semibold text-ink-800">Elige una opción</legend>
+          <legend className="text-sm font-semibold text-ink">Elige una opción</legend>
           <div className="flex flex-wrap gap-2">
             {SELL_OPTIONS.map((o) => (
               <label
                 key={o.value}
                 className={cn(
                   "tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-semibold select-none",
-                  mode === o.value ? "border-azul bg-azul text-blanco" : "border-ink-300 bg-blanco text-ink-800 hover:bg-ink-100",
+                  mode === o.value ? "border-accent bg-accent text-blanco" : "border-line-input bg-card text-ink hover:bg-hover",
                 )}
               >
                 <input type="radio" name="mode" value={o.value} checked={mode === o.value} onChange={() => setMode(o.value)} className="sr-only" />
@@ -39,7 +39,7 @@ export function SellForm({ initialMode, initialText }: { initialMode: string; in
       </form>
       <form action={skipStepAction} className="self-start">
         <input type="hidden" name="step" value="que_vendes" />
-        <button type="submit" className="tap text-sm font-semibold text-ink-600 underline underline-offset-4">
+        <button type="submit" className="tap text-sm font-semibold text-muted underline underline-offset-4">
           Saltar esta pregunta
         </button>
       </form>
