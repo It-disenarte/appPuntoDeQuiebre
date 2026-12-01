@@ -43,6 +43,7 @@ La skill se llama una vez por ronda (`modo: "ronda"`) y una vez al final (`modo:
   "tono_elegido": ["string"],
   "marca": { "frase_de_marca": "string", "nicho": "string", "tono": ["string"], "palabras_si": ["string"], "pilares": ["string"], "publico": "string" },
   "colores_preferidos": { "origen": "manual | favoritos", "colores": ["#RRGGBB"], "tonos": ["vivos | pastel | calidos | frios | oscuros | neutros | tierra | empolvados | elegantes | intensos | neon | retro | metalicos | blanco_negro"], "nota": "string" },
+  "identidad_manual": { "tipografias": { "titulos": { "manual": "string", "app": "string (de la lista de la app)", "exacta": true }, "texto": { "manual": "string", "app": "string", "exacta": true } }, "elementos": [{ "nombre": "string", "descripcion": "string" }] },
   "gancho_muestra": "string (una frase suya, sacada de la auditoría o de la voz)",
   "elecciones_previas": [
     { "ronda": 1, "eligio": "A", "opcion": {} }
@@ -112,6 +113,7 @@ Cuatro opciones (A a D).
       "nombre": "string (1 o 2 palabras)",
       "porque": "string (máx. 12 palabras: qué de su marca representa)",
       "relleno": false,
+      "del_manual": false,
       "trazos": ["M6 30 L20 8 L34 30"]
     }
   ]
@@ -180,6 +182,8 @@ Ocho opciones (A a H). Cada `trazos` es una lista de 1 a 4 trazos SVG (el atribu
 18. **La ronda 4 la pone la app:** los estilos de título salen de una biblioteca fija, así que no se te pide `numero_ronda: 4`. En el modo final recibes el estilo elegido en `elecciones_previas`; respeta sus campos. Si dio sus colores, ninguna paleta lleva un tono que no sea de los suyos (valen claros, oscuros y neutros).
 
 19. **Elementos a la medida de la marca (ronda 5).** Dibuja 8 por tanda, pensados para esta persona: usa `marca` (nicho, pilares, tono, palabras que sí usa, público) y `tono_elegido`. Reparte: al menos 3 abstractos o geométricos y al menos 3 símbolos ligados a su nicho, sus pilares o su personalidad (por ejemplo hojas o semillas para bienestar, engranes para tecnología, un lápiz para quien enseña); el resto, libres. Cada uno es **una sola idea**, simple y reconocible a 24 px: nada de escenas, rostros, personas, texto, logotipos ni marcas registradas. Dibujo: 1 a 4 trazos SVG en cuadrícula de 40 × 40, solo con los comandos M, L, H, V, C, S, Q, T, A y Z, números entre 2 y 38, sin transformaciones ni otros atributos. `relleno: false` = línea redondeada de grosor 3 (puede quedar abierta); `relleno: true` = forma sólida. El color no se te pide: lo elige la persona. Nombre cálido de 1 o 2 palabras y un `porque` ligado a su marca. En una tanda nueva (`refresh`) no repitas ni imites ninguno de `opciones_rechazadas` (los de la tanda anterior) y respeta la nota si la hay. Dibuja con cuidado: cada trazo se prueba con código y se descarta el que no es válido.
+
+20. **Su manual de identidad también trae tipografías y elementos (`identidad_manual`, puede venir `null`).** Lo que dejó marcado de su manual es lo que ya usa su marca: la app pone sus tipografías como primera opción de la ronda 3 (`delManual: true`; no las cambies ni las repitas) y, en la ronda 5, tú dibujas primero sus elementos. Para cada uno de `identidad_manual.elementos` dibuja un elemento (máximo 4 en total) que se parezca a la descripción, con el nombre que trae el manual, y márcalo con `"del_manual": true`. Después completa hasta 8 con la regla 19. En el modo final respeta lo elegido tal cual.
 
 ## 6. Notas técnicas para Moy
 

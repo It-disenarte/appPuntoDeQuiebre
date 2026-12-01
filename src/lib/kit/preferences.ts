@@ -1,6 +1,7 @@
 // "Tus colores": lo que la persona ya tiene (manual de identidad) o le gusta, antes de las rondas de paletas.
 import { z } from "zod";
 import { contrastRatio, HEX, luminance, MIN_CONTRAST, mix, normHex } from "./contrast";
+import { textFont, titleFont } from "./fonts";
 import { hexToHsv } from "./hsv";
 import type { PaletteOption } from "./schemas";
 
@@ -43,12 +44,41 @@ export const MANUAL_MAX_BYTES = 20 * 1024 * 1024;
 
 const hex = z.string().regex(HEX).transform(normHex);
 
+/** Una tipografía del manual: cómo se llama allá, la que usaremos (de la lista de la app) y si es la misma. */
+export const manualFontSchema = z.object({ manual: z.string().trim().max(60), app: z.string().max(60), exacta: z.boolean().default(false) });
+/** Lo que se leyó del manual además de los colores: tipografías y elementos gráficos de marca. */
+export const identidadSchema = z.object({
+  tipografias: z.object({ titulos: manualFontSchema.optional(), texto: manualFontSchema.optional() }).default({}),
+  elementos: z.array(z.object({ nombre: z.string().trim().min(1).max(40), descripcion: z.string().trim().max(140).default("") })).max(4).default([]),
+});
+export type Identidad = z.infer<typeof identidadSchema>;
+export const hasIdentidad = (i?: Identidad | null): i is Identidad => Boolean(i && (i.tipografias.titulos || i.tipografias.texto || i.elementos.length));
+
+/** Valida lo que manda el navegador: las tipografías tienen que ser de la lista de la app. */
+export function parseIdentidad(raw: string): Identidad | undefined {
+  let json: unknown;
+  try {
+    json = JSON.parse(raw);
+  } catch {
+    return undefined;
+  }
+  const p = identidadSchema.safeParse(json);
+  if (!p.success) return undefined;
+  const t = p.data.tipografias;
+  const titulos = t.titulos && titleFont(t.titulos.app) ? { ...t.titulos, app: titleFont(t.titulos.app)! } : undefined;
+  const texto = t.texto && textFont(t.texto.app) ? { ...t.texto, app: textFont(t.texto.app)! } : undefined;
+  const out: Identidad = { tipografias: { ...(titulos ? { titulos } : {}), ...(texto ? { texto } : {}) }, elementos: p.data.elementos };
+  return hasIdentidad(out) ? out : undefined;
+}
+
 export const colorPrefsSchema = z.object({
   /** manual = sus colores de marca (se respetan tal cual); favoritos = punto de partida; ninguna = que la app proponga. */
   origen: z.enum(["manual", "favoritos", "ninguna"]),
   colores: z.array(hex).max(MAX_BRAND_COLORS).default([]),
   tonos: z.array(z.string()).max(MAX_TONES).default([]),
   nota: z.string().max(200).default(""),
+  /** Tipografías y elementos gráficos que traía su manual de identidad (se revisan en las rondas 3 y 5). */
+  identidad: identidadSchema.optional(),
 });
 export type ColorPrefs = z.infer<typeof colorPrefsSchema>;
 

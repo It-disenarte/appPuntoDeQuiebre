@@ -9,10 +9,20 @@ import { requireCreatorAccess } from "@/lib/auth/gates";
 import { getOverview } from "@/lib/brujula/service";
 import { fillDefaultsAction } from "@/lib/kit/actions";
 import { stageUrl } from "@/lib/kit/stage";
+import { hasIdentidad, type Identidad } from "@/lib/kit/preferences";
 import { ELEMENTS } from "@/lib/kit/schemas";
 import { getKit, kitProgress, ROUND_TITLES, type KitStage } from "@/lib/kit/service";
 
 export const metadata: Metadata = { title: "Mi kit visual" };
+
+/** Lo que se tomó del manual de identidad, dicho en una frase ("colores, tipografías y elementos gráficos"). */
+const manualRead = (prefs?: { origen: string; identidad?: Identidad }) => {
+  const i = prefs?.identidad;
+  if (!hasIdentidad(i)) return "Tu manual de identidad o tus favoritos";
+  const parts = [prefs?.origen === "manual" ? "colores" : "", i.tipografias.titulos || i.tipografias.texto ? "tipografías" : "", i.elementos.length ? "elementos gráficos" : ""].filter(Boolean);
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} y ${parts.at(-1)}` : parts[0];
+  return `Leímos de tu manual: ${list}`;
+};
 
 export default async function KitPage({ searchParams }: PageProps<"/mi-marca/kit">) {
   const { user } = await requireCreatorAccess();
@@ -77,7 +87,7 @@ export default async function KitPage({ searchParams }: PageProps<"/mi-marca/kit
                 <span className={cn("grid size-8 place-items-center rounded-full text-sm font-semibold", kit.state.preferencias ? "bg-stage-won text-blanco" : "bg-track text-fg-2")}>{kit.state.preferencias ? <Icon name="check" className="size-4" aria-hidden /> : 0}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">Tus colores</span>
-                  <span className="block truncate text-xs text-muted">Tu manual de identidad o tus favoritos</span>
+                  <span className="block truncate text-xs text-muted">{manualRead(kit.state.preferencias)}</span>
                 </span>
                 <Icon name="chevronRight" className="size-4 text-fg-faint" aria-hidden />
               </Link>

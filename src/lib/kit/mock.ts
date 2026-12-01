@@ -6,7 +6,7 @@ import type { FinalKit, FontOption, PaletteOption, PieceId, TitleOption } from "
 import { elementColor } from "./element-colors";
 import { builtinTanda, type ElementOption } from "./element-shapes";
 import { designOption, DESIGNS, designTanda } from "./designs";
-import { palettesFromColors, paletteVariants, type ColorPrefs } from "./preferences";
+import { palettesFromColors, paletteVariants, type ColorPrefs, type Identidad } from "./preferences";
 
 export type KitInput = {
   modo: "ronda" | "final";
@@ -17,6 +17,8 @@ export type KitInput = {
   tono_elegido: string[];
   /** Lo que dijo en "Tus colores": su manual de identidad o sus favoritos. */
   colores_preferidos?: ColorPrefs | null;
+  /** Tipografías y elementos gráficos que traía su manual de identidad (solo si subió el PDF). */
+  identidad_manual?: Identidad | null;
   gancho_muestra: string;
   elecciones_previas: { ronda: number; eligio: string; opcion: unknown }[];
   calificaciones_revelacion: { pieza: PieceId; voto: "si" | "no"; motivos: string[]; nota: string | null }[];

@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 const TOO_BIG = "El PDF pesa demasiado (máximo 20 MB). Sube solo las páginas de color.";
 
 /**
- * Lee los colores de un manual de identidad en PDF (no se guarda). Esta ruta está EXCLUIDA del proxy (src/proxy.ts),
+ * Lee los colores, tipografías y elementos gráficos de un manual de identidad en PDF (no se guarda). Esta ruta está EXCLUIDA del proxy (src/proxy.ts),
  * que recortaría archivos grandes: aquí se valida todo.
  */
 export async function POST(request: Request) {
@@ -34,5 +34,5 @@ export async function POST(request: Request) {
 
   const r = await readBrandManual(user.id, Buffer.concat(chunks));
   if (!r.ok) return Response.json({ error: r.error }, { status: 400 });
-  return Response.json({ ok: true, colores: r.colores });
+  return Response.json({ ok: true, colores: r.colores, identidad: r.identidad });
 }

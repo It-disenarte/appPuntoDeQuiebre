@@ -4,7 +4,7 @@ import { ELEMENT_SETS } from "./schemas";
 
 export type ElementForma = { relleno: boolean; trazos: string[] };
 /** Una opción de la ronda 5: de la biblioteca de la app (sin `forma`) o dibujada por la IA para esta marca. */
-export type ElementOption = { id: string; nombre: string; porque: string; forma?: ElementForma };
+export type ElementOption = { id: string; nombre: string; porque: string; forma?: ElementForma; /** Sale de su manual de identidad. */ delManual?: boolean };
 
 export const ELEMENTS_PER_TANDA = 8;
 export const MAX_ELEMENT_TANDAS = 2;
@@ -45,7 +45,10 @@ export function sanitizeElementOptions(raw: unknown[], opts: { taken?: Set<strin
   const seen = new Set(opts.taken ?? []);
   const out: ElementOption[] = [];
   const builtinIds = new Set(ELEMENT_SETS.flat().map((e) => e.id as string));
-  for (const o of raw as { id?: unknown; nombre?: unknown; porque?: unknown; relleno?: unknown; trazos?: unknown; forma?: unknown }[]) {
+  const list = [...(raw as { id?: unknown; nombre?: unknown; porque?: unknown; relleno?: unknown; trazos?: unknown; forma?: unknown; del_manual?: unknown }[])];
+  // Los de su manual de identidad van primero (solo en la primera tanda).
+  if (opts.tanda === 0) list.sort((a, b) => Number(b?.del_manual === true) - Number(a?.del_manual === true));
+  for (const o of list) {
     if (out.length >= ELEMENTS_PER_TANDA) break;
     const nombre = typeof o?.nombre === "string" ? o.nombre.trim().slice(0, 40) : "";
     const porque = typeof o?.porque === "string" ? o.porque.trim().slice(0, 140) : "";
@@ -61,7 +64,7 @@ export function sanitizeElementOptions(raw: unknown[], opts: { taken?: Set<strin
     const id = shapeId(clean);
     if (seen.has(id)) continue;
     seen.add(id);
-    out.push({ id, nombre: nombre || "Elemento", porque, forma: clean });
+    out.push({ id, nombre: nombre || "Elemento", porque, forma: clean, ...(opts.tanda === 0 && o?.del_manual === true ? { delManual: true } : {}) });
   }
   if (out.length < ELEMENTS_PER_TANDA) {
     for (const b of builtinTanda(opts.tanda).concat(builtinTanda(opts.tanda === 0 ? 1 : 0))) {

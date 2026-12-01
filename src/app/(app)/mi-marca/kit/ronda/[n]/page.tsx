@@ -62,7 +62,7 @@ export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ron
 
       <Card className="flex flex-col gap-4">
         {n === 5 ? (
-          (kit.state.r5?.tandas.length ?? 0) > 0 ? <ElementsForm look={look} initial={kit.state.elementos ?? []} tandas={kit.state.r5!.tandas as ElementOption[][]} /> : <StartRound n={5} />
+          (kit.state.r5?.tandas.length ?? 0) > 0 ? <ElementsForm look={look} initial={kit.state.elementos ?? []} tandas={kit.state.r5!.tandas as ElementOption[][]} saved={kit.state.elementos !== undefined} /> : <StartRound n={5} />
         ) : !round || round.tandas.length === 0 ? (
           <StartRound n={n} />
         ) : (

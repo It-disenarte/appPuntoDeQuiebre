@@ -6,7 +6,7 @@ import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
 import { saveColorPrefsAction, type KitActionState } from "@/lib/kit/actions";
 import { submitKeepingState } from "@/lib/form-submit";
 import { errorText } from "@/lib/net-error";
-import { FAVORITE_COLORS, FAVORITE_TONES, MANUAL_MAX_BYTES, MAX_FAVORITES, MAX_TONES } from "@/lib/kit/preferences";
+import { FAVORITE_COLORS, FAVORITE_TONES, hasIdentidad, MANUAL_MAX_BYTES, MAX_FAVORITES, MAX_TONES, type Identidad } from "@/lib/kit/preferences";
 import { CustomColor } from "./CustomColor";
 
 type BrandColor = { hex: string; nombre: string };
@@ -14,11 +14,55 @@ type BrandColor = { hex: string; nombre: string };
 const pick = (list: string[], id: string, max: number) => (list.includes(id) ? list.filter((x) => x !== id) : list.length < max ? [...list, id] : list);
 const chip = "tap flex cursor-pointer items-center gap-2 rounded-md border border-line-input bg-card px-3 py-2 text-sm font-semibold has-[:checked]:border-accent has-[:checked]:ring-4 has-[:checked]:ring-accent/15";
 
+/** Tipografías y elementos gráficos que se leyeron del manual: la persona deja marcados los que quiere llevar a las rondas. */
+function Found({ identidad, off, setOff }: { identidad: Identidad; off: string[]; setOff: (f: (cur: string[]) => string[]) => void }) {
+  const toggle = (key: string) => setOff((cur) => (cur.includes(key) ? cur.filter((x) => x !== key) : [...cur, key]));
+  const fonts = (["titulos", "texto"] as const).flatMap((k) => (identidad.tipografias[k] ? [{ key: `font:${k}`, label: k === "titulos" ? "Títulos" : "Texto", f: identidad.tipografias[k]! }] : []));
+  return (
+    <>
+      {fonts.length > 0 && (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-1 text-sm font-semibold">Tipografías que encontramos. Quita las que no quieras usar:</legend>
+          {fonts.map(({ key, label, f }) => (
+            <label key={key} className={chip}>
+              <input type="checkbox" checked={!off.includes(key)} onChange={() => toggle(key)} className="sr-only" />
+              <span className={cn("min-w-0", off.includes(key) && "text-fg-faint line-through")}>
+                {label}: <span className="font-bold">{f.manual}</span>
+                {!f.exacta && <span className="block text-xs font-normal text-muted">No la tenemos; usaremos {f.app}, la más parecida.</span>}
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {identidad.elementos.length > 0 && (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-1 text-sm font-semibold">Elementos gráficos que encontramos. Quita los que no quieras usar:</legend>
+          {identidad.elementos.map((e) => {
+            const key = `el:${e.nombre}`;
+            return (
+              <label key={key} className={chip}>
+                <input type="checkbox" checked={!off.includes(key)} onChange={() => toggle(key)} className="sr-only" />
+                <span className={cn("min-w-0", off.includes(key) && "text-fg-faint line-through")}>
+                  {e.nombre}
+                  {e.descripcion && <span className="block text-xs font-normal text-muted">{e.descripcion}</span>}
+                </span>
+              </label>
+            );
+          })}
+        </fieldset>
+      )}
+    </>
+  );
+}
+
 /** Antes de las paletas: manual de identidad en PDF o colores y tonos favoritos. */
 export function ColorsForm() {
   const [state, action, pending] = useActionState<KitActionState, FormData>(saveColorPrefsAction, undefined);
   const [has, setHas] = useState<"si" | "no" | null>(null);
   const [brand, setBrand] = useState<BrandColor[]>([]);
+  const [identidad, setIdentidad] = useState<Identidad | null>(null);
+  const [offExtras, setOffExtras] = useState<string[]>([]);
+  const [read, setRead] = useState(false);
   const [off, setOff] = useState<string[]>([]);
   const [reading, setReading] = useState(false);
   const [readError, setReadError] = useState<string>();
@@ -27,19 +71,37 @@ export function ColorsForm() {
   const [custom, setCustom] = useState<string[]>([]);
   const full = colors.length + custom.length >= MAX_FAVORITES;
   const chosenBrand = brand.filter((c) => !off.includes(c.hex));
+  // Lo que dejó marcado del manual (tipografías y elementos) viaja con el formulario.
+  const keptIdentidad: Identidad | null = identidad
+    ? {
+        tipografias: {
+          ...(identidad.tipografias.titulos && !offExtras.includes("font:titulos") ? { titulos: identidad.tipografias.titulos } : {}),
+          ...(identidad.tipografias.texto && !offExtras.includes("font:texto") ? { texto: identidad.tipografias.texto } : {}),
+        },
+        elementos: identidad.elementos.filter((e) => !offExtras.includes(`el:${e.nombre}`)),
+      }
+    : null;
+  const extras = hasIdentidad(keptIdentidad) ? JSON.stringify(keptIdentidad) : "";
 
   async function upload(file: File | undefined) {
     if (!file) return;
     setReadError(undefined);
     setBrand([]);
     setOff([]);
+    setIdentidad(null);
+    setOffExtras([]);
+    setRead(false);
     if (file.size > MANUAL_MAX_BYTES) return setReadError("El PDF pesa demasiado (máximo 20 MB). Sube solo las páginas de color.");
     setReading(true);
     try {
       const res = await fetch("/api/kit/manual", { method: "POST", headers: { "Content-Type": "application/pdf" }, body: file });
-      const data = (await res.json().catch(() => ({}))) as { colores?: BrandColor[]; error?: string };
+      const data = (await res.json().catch(() => ({}))) as { colores?: BrandColor[]; identidad?: Identidad | null; error?: string };
       if (!res.ok || !data.colores) setReadError(data.error ?? "No pude leer el PDF. Intenta de nuevo.");
-      else setBrand(data.colores);
+      else {
+        setBrand(data.colores);
+        setIdentidad(hasIdentidad(data.identidad) ? data.identidad : null);
+        setRead(true);
+      }
     } catch (e) {
       setReadError(errorText(e, "No pude subir el PDF. Intenta de nuevo."));
     } finally {
@@ -65,7 +127,7 @@ export function ColorsForm() {
         <Card className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <label htmlFor="manual" className="text-sm font-semibold text-ink">
-              Sube tu manual (PDF, máximo 20 MB). Solo leemos los colores; no guardamos el archivo.
+              Sube tu manual (PDF, máximo 20 MB). Leemos tus colores, tipografías y elementos gráficos; no guardamos el archivo.
             </label>
             <input
               id="manual"
@@ -75,13 +137,20 @@ export function ColorsForm() {
               onChange={(e) => (void upload(e.target.files?.[0]), (e.target.value = ""))}
               className="text-sm file:mr-3 file:rounded-md file:border-0 file:bg-nav-active-bg file:px-4 file:py-2 file:font-semibold file:text-accent-text"
             />
-            {reading && <LoadingOverlay title="Leyendo los colores de tu manual…" />}
+            {reading && <LoadingOverlay title="Leyendo tu manual…" />}
             <FormError message={readError} />
           </div>
 
+          {read && brand.length === 0 && hasIdentidad(identidad) && (
+            <div className="flex flex-col gap-3">
+              <p className="text-sm text-fg-2">No encontramos colores en tu manual, pero sí esto. Elige tus colores abajo y llevamos esto a tus rondas.</p>
+              <Found identidad={identidad} off={offExtras} setOff={setOffExtras} />
+            </div>
+          )}
           {brand.length > 0 && (
             <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-3">
               <input type="hidden" name="origen" value="manual" />
+              <input type="hidden" name="extras" value={extras} />
               <p className="text-sm font-semibold">Encontramos estos colores. Quita los que no quieras usar:</p>
               <div className="flex flex-wrap gap-2">
                 {brand.map((c) => (
@@ -94,6 +163,8 @@ export function ColorsForm() {
                   </label>
                 ))}
               </div>
+              {hasIdentidad(identidad) && <Found identidad={identidad} off={offExtras} setOff={setOffExtras} />}
+              {hasIdentidad(identidad) && <p className="text-xs text-muted">Las tipografías y los elementos que dejes marcados te aparecen ya elegidos en sus rondas, para que los revises.</p>}
               <FormError message={state?.error} />
               <Button type="submit" size="lg" disabled={pending || !chosenBrand.length} className="self-start">
                 {pending && <LoadingOverlay title="Preparando tus opciones…" />}
@@ -104,10 +175,11 @@ export function ColorsForm() {
         </Card>
       )}
 
-      {(has === "no" || (has === "si" && readError)) && (
+      {(has === "no" || (has === "si" && (readError || (read && brand.length === 0)))) && (
         <Card>
           <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-4">
             <input type="hidden" name="origen" value="favoritos" />
+            <input type="hidden" name="extras" value={extras} />
             <fieldset className="flex min-w-0 flex-col gap-2">
               <legend className="mb-2 font-semibold">¿Cuáles son tus colores favoritos?</legend>
               <p className="text-xs text-muted">Elige hasta {MAX_FAVORITES}.</p>

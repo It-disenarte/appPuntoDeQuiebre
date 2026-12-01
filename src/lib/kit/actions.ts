@@ -8,7 +8,7 @@ import { requireCreatorAccess } from "@/lib/auth/gates";
 import { HOUR, rateLimit } from "@/lib/rate";
 import { getClientIp } from "@/lib/request";
 import { PIECE_IDS, VOTE_REASONS, type PieceId } from "./schemas";
-import { colorPrefsSchema, favoritesPrefs } from "./preferences";
+import { colorPrefsSchema, favoritesPrefs, parseIdentidad } from "./preferences";
 import { stageUrl } from "./stage";
 import { chooseElements, chooseManual, chooseOptions, deletePhoto, ensureElements, ensureRound, fillDefaults, refreshElements, getKit, kitStage, refreshRound, resetKit, saveColorPrefs, startReveal, submitVotes, type VoteInput } from "./service";
 
@@ -55,11 +55,13 @@ export async function saveColorPrefsAction(_prev: KitActionState, fd: FormData):
   const { user } = await requireCreatorAccess();
   const all = (k: string) => fd.getAll(k).filter((v): v is string => typeof v === "string");
   let prefs;
+  // Tipografías y elementos que se leyeron del manual y la persona dejó marcados.
+  const identidad = parseIdentidad(str(fd, "extras"));
   if (str(fd, "origen") === "manual") {
-    const parsed = colorPrefsSchema.safeParse({ origen: "manual", colores: all("hex") });
+    const parsed = colorPrefsSchema.safeParse({ origen: "manual", colores: all("hex"), ...(identidad ? { identidad } : {}) });
     if (!parsed.success || !parsed.data.colores.length) return { error: "Deja al menos un color de tu manual." };
     prefs = parsed.data;
-  } else prefs = favoritesPrefs(all("color"), all("tono"), str(fd, "nota"), all("custom"));
+  } else prefs = { ...favoritesPrefs(all("color"), all("tono"), str(fd, "nota"), all("custom")), ...(identidad ? { identidad } : {}) };
   if (!(await rateLimit(`kit-ia:user:${user.id}`, 40, HOUR))) return { error: "Demasiados intentos seguidos. Intenta en un rato." };
   const r = await saveColorPrefs(user.id, prefs);
   if (!r.ok) return { error: r.error };

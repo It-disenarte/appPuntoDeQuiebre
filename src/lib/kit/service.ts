@@ -10,9 +10,10 @@ import { runKitElements, runKitFinal, runKitRound } from "@/lib/skills";
 import { deleteObject, getObject, putObjectStream, storageConfigured } from "@/lib/storage";
 import { HEX, normHex } from "./contrast";
 import { elementColor } from "./element-colors";
+import { manualFontPair } from "./identity";
 import { MAX_ELEMENT_TANDAS, sanitizeElementOptions, takenIds, validForma, type ElementOption } from "./element-shapes";
 import { manualPalettes, manualTitleStyles, mockKitFinal, mockKitRound, type KitInput } from "./mock";
-import { colorPrefsSchema, followsColors, palettesFromColors, type ColorPrefs } from "./preferences";
+import { colorPrefsSchema, followsColors, hasIdentidad, palettesFromColors, type ColorPrefs } from "./preferences";
 import { designTanda, nextDesign, type DesignId } from "./designs";
 import {
   checkFinalKit,
@@ -130,6 +131,7 @@ async function buildInput(userId: string, name: string, k: KitData, round: numbe
     respuestas_tarjetas: [],
     tono_elegido: intake?.quick?.tono ?? [],
     colores_preferidos: k.state.preferencias && k.state.preferencias.origen !== "ninguna" ? k.state.preferencias : null,
+    identidad_manual: k.state.preferencias?.identidad ?? null,
     gancho_muestra: hook,
     elecciones_previas: previas,
     calificaciones_revelacion: votes,
@@ -162,6 +164,11 @@ function sanitize(n: number, raw: unknown[], input: KitInput): (PaletteOption | 
   }
   // Si dio sus colores, fuera las paletas que metan otros.
   if (n <= 2 && prefs?.colores.length) kept = (kept as PaletteOption[]).filter((o) => followsColors(o, prefs.colores));
+  // Con las tipografías de su manual, la primera opción es esa pareja (la IA podría cambiarla).
+  if (n === 3 && input.refresh.numero === 0) {
+    const pair = manualFontPair(input.identidad_manual?.tipografias, kept as FontOption[]);
+    if (pair) kept = [pair, ...(kept as FontOption[]).filter((o) => o.titulos !== pair.titulos || o.texto !== pair.texto)];
+  }
   // Nada repetido: ni entre sí ni con lo que ya rechazó.
   const signature = (o: unknown) => JSON.stringify(n <= 2 ? (o as PaletteOption).colores : n === 3 ? [(o as FontOption).titulos, (o as FontOption).texto] : (o as TitleOption).nombre);
   const have = new Set(input.refresh.opciones_rechazadas.map(signature));
@@ -187,6 +194,12 @@ export async function saveColorPrefs(userId: string, prefs: ColorPrefs): Promise
   const next: KitState = { ...k.state, preferencias: prefs };
   delete next.r1;
   delete next.r2;
+  // Si el manual trae tipografías o elementos, esas rondas se vuelven a armar para que los revise.
+  if (hasIdentidad(prefs.identidad)) {
+    delete next.r3;
+    delete next.r5;
+    delete next.elementos;
+  }
   delete next.final;
   delete next.votes;
   const ok = await saveState(userId, k.updatedAt, next, k.mock, false);

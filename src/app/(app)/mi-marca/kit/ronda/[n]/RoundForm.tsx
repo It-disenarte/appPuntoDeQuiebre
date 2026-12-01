@@ -49,9 +49,11 @@ function Preview({ n, option, look, hook }: { n: number; option: Opt; look: Look
 }
 
 function Cards({ n, tandas, look, hook, multiple }: { n: number; tandas: Opt[][]; look: Look; hook: string; multiple: boolean }) {
-  const [picked, setPicked] = useState<string[]>([]);
-  const toggle = (v: string) => setPicked((cur) => (multiple ? (cur.includes(v) ? cur.filter((x) => x !== v) : cur.length < 2 ? [...cur, v] : cur) : [v]));
   const last = tandas.length - 1;
+  // Las letras de su manual de identidad llegan ya elegidas: solo las revisa.
+  const fromManual = (tandas[last] ?? []).find((o) => (o as { delManual?: boolean }).delManual);
+  const [picked, setPicked] = useState<string[]>(() => (fromManual ? [`${last}:${fromManual.id}`] : []));
+  const toggle = (v: string) => setPicked((cur) => (multiple ? (cur.includes(v) ? cur.filter((x) => x !== v) : cur.length < 2 ? [...cur, v] : cur) : [v]));
   const renderTanda = (t: number) => (
     <div className="grid grid-cols-2 gap-3">
       {tandas[t]!.map((o) => {
@@ -60,7 +62,10 @@ function Cards({ n, tandas, look, hook, multiple }: { n: number; tandas: Opt[][]
           <label key={value} className={card}>
             <input type={multiple ? "checkbox" : "radio"} name="opcion" value={value} checked={picked.includes(value)} onChange={() => toggle(value)} className="sr-only" />
             <Preview n={n} option={o} look={look} hook={hook} />
-            <span className="text-sm font-semibold">{(o as { nombre?: string }).nombre || `Opción ${o.id}`}</span>
+            <span className="text-sm font-semibold">
+              {(o as { nombre?: string }).nombre || `Opción ${o.id}`}
+              {(o as { delManual?: boolean }).delManual && <span className="ml-2 rounded-sm bg-nav-active-bg px-1.5 py-0.5 text-[11px] font-semibold text-nav-active-fg">De tu manual</span>}
+            </span>
             {(o as { porque?: string }).porque && <span className="text-xs text-muted">{(o as { porque?: string }).porque}</span>}
           </label>
         );
@@ -198,7 +203,7 @@ export function RoundForm({ n, tandas, look, hook, refreshes, maxRefresh, manual
  * Ronda 5: dos tandas de 8 elementos dibujados para esta marca (la IA los propone; sin IA salen los de la biblioteca de la app).
  * Cada elegido lleva el color que sugiere su paleta, o el que la persona prefiera (tablero, código o cuentagotas).
  */
-export function ElementsForm({ look, initial, tandas }: { look: Look; initial: ElementPick[]; tandas: ElementOption[][] }) {
+export function ElementsForm({ look, initial, tandas, saved }: { look: Look; initial: ElementPick[]; tandas: ElementOption[][]; saved: boolean }) {
   const [state, action, pending] = useActionState<KitActionState, FormData>(chooseElementsAction, undefined);
   const [rState, rAction, rPending] = useActionState<KitActionState, FormData>(refreshAction, undefined);
   const fondo = look.colores.fondo;
@@ -207,7 +212,12 @@ export function ElementsForm({ look, initial, tandas }: { look: Look; initial: E
   const [view, setView] = useState<number | null>(null);
   const shown = view ?? tandas.length - 1;
   const canMore = tandas.length < MAX_ELEMENT_TANDAS;
-  const [picked, setPicked] = useState<ElementPick[]>(() => initial.map((e) => ({ ...e, color: elementColor(e.color, look.colores) })));
+  // Si todavía no ha guardado esta ronda, los elementos de su manual de identidad llegan ya elegidos para que los revise.
+  const [picked, setPicked] = useState<ElementPick[]>(() =>
+    saved
+      ? initial.map((e) => ({ ...e, color: elementColor(e.color, look.colores) }))
+      : (tandas[0] ?? []).filter((o) => o.delManual).slice(0, MAX_ELEMENTS).map((o) => ({ id: o.id, nombre: o.nombre, forma: o.forma, color: suggested[0]!.hex })),
+  );
   const [picking, setPicking] = useState<string | null>(null);
   const find = (id: string) => picked.find((p) => p.id === id);
   const toggle = (o: ElementOption) =>
@@ -249,6 +259,7 @@ export function ElementsForm({ look, initial, tandas }: { look: Look; initial: E
                   <ElementGlyph id={o.id} forma={o.forma} color={mine?.color ?? suggested[0]!.hex} size={36} />
                 </span>
                 <span className="text-center text-xs font-semibold">{o.nombre}</span>
+                {o.delManual && <span className="rounded-sm bg-nav-active-bg px-1.5 py-0.5 text-[10px] font-semibold text-nav-active-fg">De tu manual</span>}
               </label>
             );
           })}
