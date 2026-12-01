@@ -9,7 +9,8 @@ import { kitPhotos, kitVisual } from "@/lib/db/schema";
 import { runKitFinal, runKitRound } from "@/lib/skills";
 import { deleteObject, getObject, putObjectStream, storageConfigured } from "@/lib/storage";
 import { manualPalettes, manualTitleStyles, mockKitFinal, mockKitRound, type KitInput } from "./mock";
-import { colorPrefsSchema, palettesFromColors, type ColorPrefs } from "./preferences";
+import { colorPrefsSchema, followsColors, palettesFromColors, type ColorPrefs } from "./preferences";
+import { designTanda, nextDesign, type DesignId } from "./designs";
 import {
   checkFinalKit,
   ELEMENT_IDS,
@@ -143,17 +144,22 @@ function sanitize(n: number, raw: unknown[], input: KitInput): (PaletteOption | 
     const exact = palettesFromColors(prefs)[0];
     if (exact) kept = [exact, ...(kept as PaletteOption[]).filter((o) => JSON.stringify(o.colores) !== JSON.stringify(exact.colores))];
   }
+  // Si dio sus colores, fuera las paletas que metan otros.
+  if (n <= 2 && prefs?.colores.length) kept = (kept as PaletteOption[]).filter((o) => followsColors(o, prefs.colores));
+  // Nada repetido: ni entre sí ni con lo que ya rechazó.
+  const signature = (o: unknown) => JSON.stringify(n <= 2 ? (o as PaletteOption).colores : n === 3 ? [(o as FontOption).titulos, (o as FontOption).texto] : (o as TitleOption).nombre);
+  const have = new Set(input.refresh.opciones_rechazadas.map(signature));
+  kept = kept.filter((o) => !have.has(signature(o)) && Boolean(have.add(signature(o))));
   if (kept.length < need) {
-    const extra = mockKitRound({ ...input, refresh: { ...input.refresh, opciones_rechazadas: [] } });
-    const have = new Set(kept.map((o) => JSON.stringify(n <= 2 ? (o as PaletteOption).colores : n === 3 ? [(o as FontOption).titulos, (o as FontOption).texto] : (o as TitleOption).nombre)));
-    for (const o of extra) {
-      const k = JSON.stringify(n <= 2 ? (o as PaletteOption).colores : n === 3 ? [(o as FontOption).titulos, (o as FontOption).texto] : (o as TitleOption).nombre);
-      if (!have.has(k) && kept.length < need) {
+    for (const o of mockKitRound(input)) {
+      if (!have.has(signature(o)) && kept.length < need) {
         kept = [...kept, o];
-        have.add(k);
+        have.add(signature(o));
       }
     }
   }
+  // Último recurso: es preferible repetir una a dejar la ronda vacía.
+  if (!kept.length) kept = mockKitRound(input);
   return kept.slice(0, need === 2 ? 2 : 4).map((o, i) => ({ ...o, id: LETTERS[i]! }));
 }
 
@@ -173,11 +179,22 @@ export async function saveColorPrefs(userId: string, prefs: ColorPrefs): Promise
 
 /* ───────────── Rondas 1 a 4 ───────────── */
 
+/** Una ronda de títulos de antes de la biblioteca (sin diseño propio): se vuelve a armar. */
+export const isOldTitleRound = (n: number, r: Round | undefined) => n === 4 && Boolean(r?.tandas.length) && !r!.tandas.flat().every((o) => (o as TitleOption).diseno);
+
 /** Devuelve la ronda; la genera con la skill la primera vez que se visita. */
 export async function ensureRound(userId: string, name: string, n: 1 | 2 | 3 | 4): Promise<{ round: Round; error?: string }> {
   const k = await getKit(userId);
   const existing = k.state[rkey(n)];
-  if (existing && existing.tandas.length > 0) return { round: existing };
+  if (existing && existing.tandas.length > 0 && !isOldTitleRound(n, existing)) return { round: existing };
+
+  // Los títulos salen de la biblioteca (sin IA).
+  if (n === 4) {
+    const round: Round = { tandas: [designTanda(0)], chosen: existing?.chosen ?? null, refreshes: 0 };
+    const ok = await saveState(userId, k.updatedAt, { ...k.state, r4: round }, k.mock);
+    if (!ok) return { round: (await getKit(userId)).state.r4 ?? round, error: CONFLICT };
+    return { round };
+  }
 
   const input = await buildInput(userId, name, k, n, { numero: 0, nota: null, rechazadas: [] }, "ronda");
   const res = await runKitRound(userId, input);
@@ -216,6 +233,11 @@ export async function refreshRound(userId: string, name: string, n: 1 | 2 | 3 | 
   const round = k.state[rkey(n)];
   if (!round) return { ok: false, error: "Esta ronda todavía no empieza." };
   if (round.refreshes >= MAX_REFRESH) return { ok: false, error: "Ya usaste los 2 cambios de esta ronda. Elige del selector manual." };
+
+  if (n === 4) {
+    const updated: Round = { tandas: [...round.tandas, designTanda(round.refreshes + 1)], refreshes: round.refreshes + 1, chosen: null };
+    return (await saveState(userId, k.updatedAt, { ...k.state, r4: updated }, k.mock)) ? { ok: true } : { ok: false, error: CONFLICT };
+  }
 
   const current = round.tandas[round.tandas.length - 1] ?? [];
   const rejected = round.tandas.flat();
@@ -292,13 +314,47 @@ function checked(kit: FinalKit, fallback: () => FinalKit): FinalKit {
   return fallback();
 }
 
+/** El estilo de título que eligió se respeta tal cual, diga lo que diga la IA en el kit final. */
+function withDesigns(final: FinalKit, chosen: TitleOption[]): FinalKit {
+  const own = chosen.filter((o) => o.diseno).slice(0, 2);
+  if (!own.length) return final;
+  return {
+    ...final,
+    titulos_video: own.map((o, i) => ({
+      ...(final.titulos_video[i] ?? final.titulos_video[0]!),
+      estilo: o.nombre,
+      uso: own.length === 1 ? "todos" : i === 0 ? "ganchos" : "reflexiones",
+      diseno: o.diseno,
+      mayusculas: o.mayusculas,
+      caja: o.caja,
+      alineacion: o.alineacion,
+      resaltado: o.resaltado,
+    })),
+  };
+}
+
+/** Con 👎 a una portada de reel se le cambia el estilo por otro distinto (solo el de esa pieza). */
+function swapDesigns(final: FinalKit, previous: FinalKit, disliked: string[]): FinalKit {
+  let titles = previous.titulos_video;
+  if (!titles.some((t) => t.diseno)) return final;
+  if (titles.length === 1 && disliked.some((p) => p.startsWith("reel_"))) titles = [{ ...titles[0]!, uso: "ganchos" }, { ...titles[0]!, uso: "reflexiones" }];
+  const used = () => titles.map((t) => t.diseno).filter((x): x is DesignId => Boolean(x));
+  for (const [piece, index] of [["reel_gancho", 0], ["reel_reflexion", titles.length - 1]] as const) {
+    const t = titles[index];
+    if (!disliked.includes(piece) || !t?.diseno) continue;
+    const x = nextDesign(t.diseno, used());
+    titles = titles.map((old, i) => (i === index ? { ...old, estilo: x.nombre, diseno: x.diseno, mayusculas: x.mayusculas, caja: x.caja, alineacion: x.alineacion, resaltado: x.resaltado } : old));
+  }
+  return { ...final, titulos_video: titles };
+}
+
 export async function startReveal(userId: string, name: string): Promise<{ ok: true } | { ok: false; error: string }> {
   const k = await getKit(userId);
   if (kitStage(k) === 5 || ([1, 2, 3, 4] as const).some((n) => !k.state[rkey(n)]?.chosen)) return { ok: false, error: "Termina primero las 5 rondas." };
   if (k.photos.length < MIN_PHOTOS) return { ok: false, error: `Sube al menos ${MIN_PHOTOS} fotos.` };
   const input = await buildInput(userId, name, k, 5, { numero: 0, nota: null, rechazadas: [] }, "final");
   const res = await runKitFinal(userId, input, null);
-  const kit = checked(res.output, () => mockKitFinal(input, null));
+  const kit = withDesigns(checked(res.output, () => mockKitFinal(input, null)), (k.state.r4?.chosen ?? []) as TitleOption[]);
   const votes = Object.fromEntries(PIECE_IDS.map((p) => [p, { voto: "pendiente" as const, motivos: [], nota: "", ajustes: 0, noUsar: false }]));
   const ok = await saveState(userId, k.updatedAt, { ...k.state, final: kit, votes }, k.mock || res.mock, false);
   return ok ? { ok: true } : { ok: false, error: CONFLICT };
@@ -334,7 +390,7 @@ export async function submitVotes(userId: string, name: string, input: VoteInput
   if (toAdjust.length) {
     const inputSkill = await buildInput(userId, name, k, 5, { numero: 0, nota: null, rechazadas: [] }, "final", toAdjust);
     const res = await runKitFinal(userId, inputSkill, k.final);
-    final = checked(res.output, () => mockKitFinal(inputSkill, k.final));
+    final = swapDesigns(checked(res.output, () => mockKitFinal(inputSkill, k.final)), k.final, toAdjust.map((v) => v.pieza));
     mock = mock || res.mock;
   }
   final = { ...final, preferencias_visuales: prefs.length > final.preferencias_visuales.length ? [...final.preferencias_visuales.filter((p) => !prefs.some((q) => q.sobre === p.sobre && !q.le_gusta)), ...prefs.filter((p) => !p.le_gusta)] : final.preferencias_visuales };

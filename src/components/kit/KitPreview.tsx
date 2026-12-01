@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import { inkOn } from "@/lib/kit/contrast";
+import { contrastRatio, inkOn } from "@/lib/kit/contrast";
+import type { DesignId } from "@/lib/kit/designs";
 import { fontStack } from "@/lib/kit/fonts";
 import type { Colores, ElementId } from "@/lib/kit/schemas";
 
@@ -8,6 +9,7 @@ export type TitleLook = {
   caja: "ninguna" | "solida" | "translucida" | "banda";
   alineacion: "centro" | "izquierda";
   resaltado: "ninguno" | "marcador" | "palabra_grande" | "linea";
+  diseno?: DesignId;
 };
 
 export type Look = {
@@ -79,8 +81,114 @@ export function ElementGlyph({ id, color, size = 40 }: { id: ElementId; color: s
 
 /* ───────────── Título con el estilo elegido ───────────── */
 
+/** Letra sobre una caja de color: primero las de su paleta; blanco o negro solo si ninguna se lee. */
+const onColor = (bg: string, c: Colores) => [c.fondo, c.texto].find((x) => contrastRatio(x, bg) >= 4.5) ?? inkOn(bg);
+
+/** Los estilos de la biblioteca (ronda 4), pintados solo con los colores de su paleta. */
+function Designed({ design, text, look, ink, size }: { design: DesignId; text: string; look: Look; ink: string; size: number }) {
+  const c = look.colores;
+  const words = text.trim().split(/\s+/);
+  const last = words[words.length - 1] ?? "";
+  const head = words.slice(0, -1).join(" ");
+  const overPhoto = ink === "#FFFFFF" && c.texto !== "#FFFFFF";
+  const page = overPhoto ? "#000000" : c.fondo;
+  /** Su color si se ve sobre el fondo; si no, el de las letras. */
+  const seen = (color: string) => (contrastRatio(color, page) >= 2.5 ? color : ink);
+  const shadow = overPhoto ? "0 2px 10px rgba(0,0,0,0.6)" : "none";
+  const base: CSSProperties = { fontFamily: fontStack(look.titulos), fontSize: size, lineHeight: 1.1, fontWeight: 700, textAlign: "center", color: ink, textShadow: shadow };
+  const k = size / 22; // las medidas están pensadas para letra de 22 px
+
+  switch (design) {
+    case "marcador":
+      return (
+        <div style={base}>
+          {head} <mark style={{ background: `linear-gradient(transparent 12%, ${c.acento} 12%, ${c.acento} 92%, transparent 92%)`, color: onColor(c.acento, c), padding: "0 0.2em", textShadow: "none" }}>{last}</mark>
+        </div>
+      );
+    case "etiquetas":
+      return (
+        <div style={{ ...base, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 5 * k, textTransform: "uppercase", textShadow: "none" }}>
+          {words.map((w, i) => {
+            const bg = i % 2 ? c.acento : c.principal;
+            return (
+              <span key={`${w}-${i}`} style={{ background: bg, color: onColor(bg, c), padding: "0.08em 0.3em", borderRadius: 3, transform: `rotate(${i % 2 ? 3 : -3}deg)`, boxShadow: "0 2px 4px rgba(0,0,0,.2)" }}>
+                {w}
+              </span>
+            );
+          })}
+        </div>
+      );
+    case "contorno":
+      return (
+        <div style={{ ...base, textTransform: "uppercase", fontSize: size * 1.15, textShadow: "none" }}>
+          <span style={{ color: "transparent", WebkitTextStroke: `${1.4 * k}px ${seen(c.principal)}` }}>{head}</span> <span style={{ display: "block", color: seen(c.principal) }}>{last}</span>
+        </div>
+      );
+    case "retro":
+      return (
+        <div style={{ ...base, textAlign: "left", background: c.fondo, color: c.texto, textShadow: "none", border: `${2.5 * k}px solid ${c.texto}`, boxShadow: `${7 * k}px ${7 * k}px 0 ${c.principal}`, borderRadius: 4, padding: "0.35em 0.55em" }}>
+          {head} <span style={{ color: contrastRatio(c.principal, c.fondo) >= 2.5 ? c.principal : c.texto }}>{last}</span>
+        </div>
+      );
+    case "gigante":
+      return (
+        <div style={{ ...base, textAlign: "left", textTransform: "uppercase", width: "100%" }}>
+          <span style={{ display: "block", fontSize: size * 0.7 }}>{head}</span>
+          <span style={{ display: "block", fontSize: size * Math.min(1.9, 9 / Math.max(5, last.length)), lineHeight: 0.95, color: seen(c.principal), overflowWrap: "anywhere" }}>{last}</span>
+          <span style={{ display: "block", width: "45%", height: 6 * k, background: c.acento, marginTop: 6 * k }} />
+        </div>
+      );
+    case "cinta":
+      return (
+        <div style={{ ...base, width: "124%", marginLeft: "-12%", marginRight: "-12%", textTransform: "uppercase", textShadow: "none", background: c.principal, color: onColor(c.principal, c), padding: "0.45em 12%", transform: "rotate(-6deg)", borderTop: `${4 * k}px solid ${c.acento}`, borderBottom: `${4 * k}px solid ${c.acento}` }}>
+          {text}
+        </div>
+      );
+    case "marco":
+      return (
+        <div style={{ ...base, textTransform: "uppercase", letterSpacing: "0.14em", fontSize: size * 0.82, border: `1px solid ${seen(c.principal)}`, outline: `1px solid ${seen(c.principal)}`, outlineOffset: 4 * k, padding: "0.9em 0.5em", margin: 5 * k }}>
+          {text}
+          <span style={{ display: "block", width: 10 * k, height: 10 * k, background: c.acento, transform: "rotate(45deg)", margin: `${10 * k}px auto 0` }} />
+        </div>
+      );
+    case "degradado":
+      return (
+        <div style={{ ...base, fontSize: size * 1.3, textShadow: "none", backgroundImage: `linear-gradient(135deg, ${seen(c.principal)} 20%, ${seen(c.acento)} 90%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
+          {text}
+        </div>
+      );
+    case "barra":
+      return (
+        <div style={{ ...base, textAlign: "left", width: "100%", borderLeft: `${8 * k}px solid ${seen(c.principal)}`, paddingLeft: "0.5em" }}>
+          <span style={{ display: "block", width: 28 * k, height: 4 * k, background: c.acento, marginBottom: 8 * k }} />
+          {text}
+        </div>
+      );
+    case "burbuja":
+      return (
+        <div style={{ ...base, position: "relative", background: c.principal, color: onColor(c.principal, c), textShadow: "none", borderRadius: 24 * k, padding: "0.7em 0.9em" }}>
+          {text}
+          <span style={{ position: "absolute", left: "20%", bottom: -11 * k, width: 0, height: 0, borderLeft: `${6 * k}px solid transparent`, borderRight: `${14 * k}px solid transparent`, borderTop: `${14 * k}px solid ${c.principal}` }} />
+        </div>
+      );
+    case "ola":
+      return (
+        <div style={{ ...base, textDecorationLine: "underline", textDecorationStyle: "wavy", textDecorationColor: c.acento, textDecorationThickness: 2.5 * k, textUnderlineOffset: 7 * k, lineHeight: 1.45 }}>
+          {text}
+        </div>
+      );
+    default:
+      return (
+        <div style={{ ...base, fontSize: size * 1.2, textTransform: "uppercase", textShadow: `${3 * k}px ${3 * k}px 0 ${c.acento}, ${6 * k}px ${6 * k}px 0 ${c.principal}`, color: overPhoto ? "#FFFFFF" : c.texto }}>
+          {text}
+        </div>
+      );
+  }
+}
+
 function Title({ text, look, ink, accent, size }: { text: string; look: Look; ink: string; accent: string; size: number }) {
   const t = look.title;
+  if (t.diseno) return <Designed design={t.diseno} text={text} look={look} ink={ink} size={size} />;
   const words = text.trim().split(/\s+/);
   const last = words.pop() ?? "";
   const head = words.join(" ");
@@ -95,8 +203,9 @@ function Title({ text, look, ink, accent, size }: { text: string; look: Look; in
       last
     );
 
-  const boxBg = t.caja === "solida" ? look.colores.principal : t.caja === "translucida" ? "rgba(0,0,0,0.5)" : t.caja === "banda" ? look.colores.principal : "transparent";
-  const color = t.caja === "solida" || t.caja === "banda" ? inkOn(look.colores.principal) : ink;
+  // "Translúcida" es un tinte de SU color (antes era negro y sobre fondo claro se veía gris).
+  const boxBg = t.caja === "solida" ? look.colores.principal : t.caja === "translucida" ? (ink === "#FFFFFF" ? "rgba(0,0,0,0.5)" : `color-mix(in srgb, ${look.colores.principal} 20%, transparent)`) : t.caja === "banda" ? look.colores.principal : "transparent";
+  const color = t.caja === "solida" || t.caja === "banda" ? onColor(look.colores.principal, look.colores) : ink;
   const style: CSSProperties = {
     fontFamily: fontStack(look.titulos),
     fontSize: size,
@@ -121,6 +230,9 @@ function Title({ text, look, ink, accent, size }: { text: string; look: Look; in
 
 const frame: CSSProperties = { position: "relative", overflow: "hidden", borderRadius: 14, boxShadow: "0 1px 6px rgba(0,0,0,.12)", width: "100%" };
 
+/** Entre más larga la frase, más chica la letra, para que quepa en la portada. */
+const fitSize = (text: string) => (text.length <= 14 ? 22 : text.length <= 24 ? 18 : text.length <= 40 ? 14 : 12);
+
 /* ───────────── Portada de reel (9:16) ───────────── */
 
 export function ReelCover({ look, text, photo, label }: { look: Look; text: string; photo?: string | null; label?: string }) {
@@ -137,8 +249,9 @@ export function ReelCover({ look, text, photo, label }: { look: Look; text: stri
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "34%", background: c.principal, clipPath: "polygon(0 22%, 100% 0, 100% 100%, 0 100%)" }} />
         )}
         {overPhoto && <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.55))" }} />}
-        <div style={{ position: "absolute", left: "8%", right: "8%", top: "36%", display: "flex", justifyContent: look.title.alineacion === "centro" ? "center" : "flex-start" }}>
-          <Title text={text} look={look} ink={ink} accent={c.acento} size={22} />
+        {/* El título se centra en el espacio libre, arriba de la franja y los subtítulos. */}
+        <div style={{ position: "absolute", left: "8%", right: "8%", top: "13%", bottom: "35%", display: "flex", alignItems: "center", justifyContent: look.title.alineacion === "centro" ? "center" : "flex-start" }}>
+          <Title text={text} look={look} ink={ink} accent={c.acento} size={fitSize(text)} />
         </div>
         <div style={{ position: "absolute", right: "8%", top: "8%", display: "flex", gap: 6 }}>
           {look.elementos.map((e) => (
@@ -161,7 +274,7 @@ export type CarouselStyle = { estilo: "solida" | "foto_con_bloque"; fondo: strin
 export function CarouselCover({ look, text, photo, style, label }: { look: Look; text: string; photo?: string | null; style: CarouselStyle; label?: string }) {
   const c = look.colores;
   const withPhoto = style.estilo === "foto_con_bloque" && photo;
-  const titleLook: Look = { ...look, title: { ...look.title, caja: "ninguna" } };
+  const titleLook: Look = { ...look, title: { ...look.title, caja: "ninguna", diseno: undefined } };
   return (
     <figure aria-label={label ?? "Portada de carrusel"} className="m-0">
       <div style={{ ...frame, aspectRatio: "4 / 5", background: style.fondo }}>

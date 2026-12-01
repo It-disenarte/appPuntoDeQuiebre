@@ -130,7 +130,7 @@ describe("generador de prueba de la skill", () => {
     const out = mockKitRound(input({ numero_ronda: 4 })) as TitleOption[];
     expect(out).toHaveLength(4);
     expect(new Set(out.map((o) => o.nombre)).size).toBe(4);
-    expect(manualTitleStyles()).toHaveLength(6);
+    expect(manualTitleStyles()).toHaveLength(12);
     expect(manualPalettes().length).toBeGreaterThanOrEqual(6);
   });
 });

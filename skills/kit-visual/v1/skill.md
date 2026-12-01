@@ -158,6 +158,7 @@ Cuatro opciones (A a D).
 15. **Calificación de la revelación:** cada pieza se califica con 👍 o 👎. Con 👎 la app muestra chips (colores, letra, foto, texto, acomodo, elementos) y nota opcional. La skill ajusta **solo ese tipo de pieza**, nunca rehace el kit completo, y registra la preferencia en `preferencias_visuales` para que la usen carruseles (8), edición (13) y textos (6).
 16. **Hasta 4 aciertos:** la revelación se repite, ajustando solo las piezas con 👎, hasta que las 4 tengan 👍. Máximo 3 ajustes por pieza; si una sigue sin gustar, ese tipo de pieza se marca como "no usar" en `preferencias_visuales` y se reemplaza por otro estilo de portada o de título.
 17. **Sus colores mandan (`colores_preferidos`, puede venir `null`).** Tiene prioridad sobre el tono y sobre lo detectado. Con `origen: "manual"` son los colores oficiales de su marca: las opciones usan esos HEX tal cual como principal y acento, y solo se proponen fondos y textos legibles a partir de ellos. Con `origen: "favoritos"` las dos opciones de la ronda 1 parten de esos colores y tonos (puedes ajustar el valor exacto) y respetan la nota. En la ronda 2 y en los refresh no te salgas de ellos salvo que la nota lo pida.
+18. **La ronda 4 la pone la app:** los estilos de título salen de una biblioteca fija (como los elementos), así que no se te pide `numero_ronda: 4`. En el modo final recibes el estilo elegido en `elecciones_previas`; respeta sus campos. Si dio sus colores, ninguna paleta lleva un tono que no sea de los suyos (valen claros, oscuros y neutros).
 
 ## 6. Notas técnicas para Moy
 
@@ -215,3 +216,4 @@ Cuatro opciones (A a D).
 ## 8. Historial de versiones
 - **v1** (13 oct 2026): primera versión, probada con @blombito.
 - **v1** (27 nov 2026): se agrega `colores_preferidos` (manual de identidad en PDF o colores favoritos) y la regla 17.
+- **v1** (1 dic 2026): los estilos de título pasan a una biblioteca fija de 12 (regla 18).

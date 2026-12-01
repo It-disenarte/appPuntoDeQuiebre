@@ -1,6 +1,7 @@
 // "Tus colores": lo que la persona ya tiene (manual de identidad) o le gusta, antes de las rondas de paletas.
 import { z } from "zod";
 import { contrastRatio, HEX, luminance, MIN_CONTRAST, mix, normHex } from "./contrast";
+import { hexToHsv } from "./hsv";
 import type { PaletteOption } from "./schemas";
 
 export const FAVORITE_COLORS = [
@@ -64,8 +65,8 @@ export function favoritesPrefs(colorIds: string[], toneIds: string[], nota: stri
 
 const BLACK = "#000000";
 const WHITE = "#FFFFFF";
-/** Un acento distinto cuando solo hay un color: el que más se separe del principal. */
-const accentFor = (principal: string) => ["#F4C542", "#1FA3C4", "#E8604C"].find((c) => contrastRatio(c, principal) >= 2) ?? "#F4C542";
+/** Con un solo color, el acento es ese mismo color en claro u oscuro (nunca uno que no eligió). */
+const accentFor = (principal: string) => (luminance(principal) > 0.25 ? mix(principal, BLACK, 0.6) : mix(principal, WHITE, 0.65));
 
 /**
  * Dos paletas legibles hechas con SUS colores. Sirve para respetar exactamente un manual de identidad y como versión
@@ -92,5 +93,34 @@ export function palettesFromColors(prefs: ColorPrefs, variant = 0): PaletteOptio
   return [
     { id: "A", nombre: `Tus colores en claro${suffix}`, porque, colores: { principal, acento: accent, fondo: background, texto: text } },
     { id: "B", nombre: `Tus colores en oscuro${suffix}`, porque, colores: { principal, acento: accent, fondo: dark, texto: WHITE } },
+  ];
+}
+
+/** ¿El color pertenece a los suyos? Vale el mismo tono (más claro u oscuro) y los neutros (blancos, grises, negros). */
+export function inFamily(color: string, own: string[]): boolean {
+  const c = hexToHsv(color);
+  if (c.s < 0.15 || c.v < 0.15) return true;
+  return own.some((o) => {
+    const x = hexToHsv(o);
+    if (x.s < 0.15 || x.v < 0.15) return false;
+    const diff = Math.abs(c.h - x.h);
+    return Math.min(diff, 360 - diff) <= 22;
+  });
+}
+
+/** Una paleta de la IA respeta sus colores solo si ninguno de los cuatro es ajeno. */
+export const followsColors = (o: Pick<PaletteOption, "colores">, own: string[]) => Object.values(o.colores).every((x) => inFamily(x, own));
+
+/** Cuatro variantes de la paleta elegida sin meter colores nuevos (ronda 2). */
+export function paletteVariants(base: PaletteOption["colores"], turn = 0): PaletteOption[] {
+  const { principal, acento } = base;
+  const dark = mix(principal, BLACK, 0.82);
+  const ink = mix(principal, BLACK, 0.82);
+  const mk = (id: string, nombre: string, porque: string, colores: PaletteOption["colores"]): PaletteOption => ({ id, nombre: turn > 0 ? `${nombre} ${turn + 1}` : nombre, porque, colores });
+  return [
+    mk("A", "Fondo blanco", "Limpio, con tus colores como protagonistas", { principal, acento, fondo: mix(WHITE, principal, 0.02 * turn), texto: ink }),
+    mk("B", "Fondo teñido", "El fondo lleva un toque de tu color", { principal, acento, fondo: mix(WHITE, principal, 0.14 + 0.03 * turn), texto: ink }),
+    mk("C", "Al revés", "Tu segundo color pasa a ser el principal", { principal: acento, acento: principal, fondo: mix(WHITE, acento, 0.05 + 0.03 * turn), texto: mix(acento, BLACK, 0.82) }),
+    mk("D", "Versión oscura", "El mismo estilo en modo oscuro", { principal, acento: contrastRatio(acento, dark) >= 2 ? acento : mix(acento, WHITE, 0.4), fondo: mix(dark, WHITE, 0.02 * turn), texto: WHITE }),
   ];
 }

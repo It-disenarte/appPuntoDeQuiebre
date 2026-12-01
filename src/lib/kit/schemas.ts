@@ -1,6 +1,7 @@
 // Esquemas del kit visual (skill kit-visual-v1 de Mishell). Los campos no se renombran entre versiones; solo se agregan.
 import { z } from "zod";
 import { contrastRatio, HEX, MIN_CONTRAST, normHex } from "./contrast";
+import { DESIGN_IDS } from "./designs";
 import { textFont, titleFont } from "./fonts";
 
 const hex = z.string().regex(HEX, "Color inválido").transform(normHex);
@@ -33,6 +34,7 @@ export const titleOptionSchema = z
     caja: z.enum(BOXES).default("ninguna"),
     alineacion: z.enum(["centro", "izquierda"]).default("centro"),
     resaltado: z.enum(HIGHLIGHTS).default("ninguno"),
+    diseno: z.enum(DESIGN_IDS).optional().catch(undefined),
   })
   .passthrough();
 export type TitleOption = z.infer<typeof titleOptionSchema>;
@@ -91,6 +93,7 @@ export const finalKitSchema = z
             resaltado: z.enum(HIGHLIGHTS).default("ninguno"),
             color_texto: hex,
             color_detalle: hex.nullable().default(null),
+            diseno: z.enum(DESIGN_IDS).optional().catch(undefined),
           })
           .passthrough(),
       )

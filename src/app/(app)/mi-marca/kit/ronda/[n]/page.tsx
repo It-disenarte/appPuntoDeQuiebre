@@ -9,7 +9,7 @@ import { lookFromChoices } from "@/lib/kit/look";
 import { manualPalettes, manualTitleStyles } from "@/lib/kit/mock";
 import { stageUrl } from "@/lib/kit/stage";
 import type { FontOption, PaletteOption, TitleOption } from "@/lib/kit/schemas";
-import { MANUAL_FONT_LISTS, getHook, getKit, kitStage, MAX_REFRESH, ROUND_TITLES } from "@/lib/kit/service";
+import { MANUAL_FONT_LISTS, getHook, getKit, isOldTitleRound, kitStage, MAX_REFRESH, ROUND_TITLES } from "@/lib/kit/service";
 import { ElementsForm, RoundForm, StartRound } from "./RoundForm";
 
 export const metadata: Metadata = { title: "Kit visual" };
@@ -18,7 +18,7 @@ const INTRO: Record<number, string> = {
   1: "Mira tu portada de reel con dos paletas. Elige la que más se parezca a ti.",
   2: "Ahora afinamos la que elegiste: cuatro variantes que cambian solo el fondo o el acento.",
   3: "Tu frase escrita con cuatro pares de letras: una para titular y otra para leer.",
-  4: "Así se vería tu título sobre un reel. Puedes elegir 1 o 2 estilos.",
+  4: "Así se vería tu título sobre un reel, con tus colores. Puedes elegir 1 o 2 estilos.",
   5: "Detalles simples para tus piezas, pintados con tu acento. Elige hasta 2, o ninguno.",
 };
 
@@ -39,7 +39,9 @@ export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ron
     title: chosen(4)[0] as TitleOption | undefined,
     elementos: kit.state.elementos,
   });
-  const round = n <= 4 ? kit.state[`r${n}` as "r1"] : undefined;
+  const saved = n <= 4 ? kit.state[`r${n}` as "r1"] : undefined;
+  // Las rondas de títulos de antes se vuelven a armar con los estilos nuevos.
+  const round = isOldTitleRound(n, saved) ? undefined : saved;
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">

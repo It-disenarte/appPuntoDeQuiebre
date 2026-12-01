@@ -4,7 +4,8 @@ import { inkOn, mix } from "./contrast";
 import { FONT_PAIRS } from "./fonts";
 import type { FinalKit, FontOption, PaletteOption, PieceId, TitleOption } from "./schemas";
 import { ELEMENT_IDS } from "./schemas";
-import { palettesFromColors, type ColorPrefs } from "./preferences";
+import { designOption, DESIGNS, designTanda } from "./designs";
+import { palettesFromColors, paletteVariants, type ColorPrefs } from "./preferences";
 
 export type KitInput = {
   modo: "ronda" | "final";
@@ -57,6 +58,8 @@ function round1(i: KitInput): PaletteOption[] {
 
 function round2(i: KitInput): PaletteOption[] {
   const base = (i.elecciones_previas.find((e) => e.ronda === 1)?.opcion as PaletteOption | undefined)?.colores ?? PRESETS[0]!;
+  // Si dio sus colores, las variantes no meten ningún color nuevo.
+  if (i.colores_preferidos?.colores.length) return paletteVariants(base, i.refresh.numero);
   const swap = i.refresh.numero % 2 === 1;
   const alt = PRESETS.find((p) => p.acento !== base.acento) ?? PRESETS[1]!;
   const mk = (id: string, nombre: string, porque: string, c: { principal: string; acento: string; fondo: string }): PaletteOption => ({
@@ -86,20 +89,8 @@ function round3(i: KitInput): FontOption[] {
   return all.slice(0, 4).map((p, idx) => ({ id: "ABCD"[idx]!, nombre: p.nombre, titulos: p.titulos, texto: p.texto, porque: `${p.titulos} para titular y ${p.texto} para leer` }));
 }
 
-const TITLE_STYLES: TitleOption[] = [
-    { id: "A", nombre: "Resaltador", mayusculas: false, caja: "ninguna", alineacion: "centro", resaltado: "marcador" },
-    { id: "B", nombre: "Firma", mayusculas: false, caja: "ninguna", alineacion: "izquierda", resaltado: "linea" },
-    { id: "C", nombre: "Impacto", mayusculas: true, caja: "solida", alineacion: "centro", resaltado: "ninguno" },
-    { id: "D", nombre: "Cinta", mayusculas: false, caja: "translucida", alineacion: "centro", resaltado: "palabra_grande" },
-    { id: "E", nombre: "Titular grande", mayusculas: true, caja: "ninguna", alineacion: "izquierda", resaltado: "palabra_grande" },
-    { id: "F", nombre: "Banda", mayusculas: false, caja: "banda", alineacion: "centro", resaltado: "ninguno" },
-];
-
-function round4(i: KitInput): TitleOption[] {
-  const all = TITLE_STYLES;
-  const used = new Set(i.refresh.opciones_rechazadas.map((r) => (r as { nombre?: string })?.nombre));
-  return all.filter((o) => !used.has(o.nombre)).slice(0, 4).map((o, idx) => ({ ...o, id: "ABCD"[idx]! }));
-}
+/** Los estilos de título salen de la biblioteca: la tanda 0, 1 o 2 según cuántas veces pidió otras. */
+const round4 = (i: KitInput): TitleOption[] => designTanda(Math.min(2, i.refresh.numero));
 
 export function mockKitRound(i: KitInput): PaletteOption[] | FontOption[] | TitleOption[] {
   switch (i.numero_ronda) {
@@ -173,4 +164,4 @@ export function mockKitFinal(i: KitInput, previous: FinalKit | null): FinalKit {
 
 /** Opciones para el selector manual (cuando se agotan los refrescos de una ronda). */
 export const manualPalettes = (): PaletteOption[] => PRESETS.map((p, i) => palette(p, String(i + 1)));
-export const manualTitleStyles = (): TitleOption[] => TITLE_STYLES.map((o) => ({ ...o }));
+export const manualTitleStyles = (): TitleOption[] => DESIGNS.map((x) => designOption(x, x.diseno));
