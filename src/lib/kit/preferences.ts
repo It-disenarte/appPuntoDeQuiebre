@@ -25,6 +25,14 @@ export const FAVORITE_TONES = [
   { id: "frios", label: "Fríos" },
   { id: "oscuros", label: "Oscuros" },
   { id: "neutros", label: "Neutros" },
+  { id: "tierra", label: "Tierra / naturales" },
+  { id: "empolvados", label: "Empolvados" },
+  { id: "elegantes", label: "Elegantes" },
+  { id: "intensos", label: "Intensos tipo joya" },
+  { id: "neon", label: "Neón" },
+  { id: "retro", label: "Retro / vintage" },
+  { id: "metalicos", label: "Dorados y plateados" },
+  { id: "blanco_negro", label: "Blanco y negro" },
 ] as const;
 
 export const MAX_FAVORITES = 3;
@@ -43,9 +51,12 @@ export const colorPrefsSchema = z.object({
 });
 export type ColorPrefs = z.infer<typeof colorPrefsSchema>;
 
-/** Arma las preferencias de "favoritos": los colores salen de la lista (no de lo que mande el navegador). */
-export function favoritesPrefs(colorIds: string[], toneIds: string[], nota: string): ColorPrefs {
-  const colores = FAVORITE_COLORS.filter((c) => colorIds.includes(c.id)).slice(0, MAX_FAVORITES).map((c) => c.hex as string);
+/** Arma las preferencias de "favoritos": colores de la lista más los suyos (solo si son un HEX válido). */
+export function favoritesPrefs(colorIds: string[], toneIds: string[], nota: string, custom: string[] = []): ColorPrefs {
+  // Primero los que eligió con el cuentagotas: son los más precisos y mandan en la paleta.
+  const own = custom.filter((c) => HEX.test(c)).map(normHex);
+  const listed = FAVORITE_COLORS.filter((c) => colorIds.includes(c.id)).map((c) => c.hex as string);
+  const colores = [...new Set([...own, ...listed])].slice(0, MAX_FAVORITES);
   const tonos = FAVORITE_TONES.filter((t) => toneIds.includes(t.id)).slice(0, MAX_TONES).map((t) => t.id as string);
   const clean = nota.trim().slice(0, 200);
   return { origen: colores.length || tonos.length || clean ? "favoritos" : "ninguna", colores, tonos, nota: clean };
@@ -65,7 +76,7 @@ export function palettesFromColors(prefs: ColorPrefs, variant = 0): PaletteOptio
   if (!list.length) return [];
   const turn = list.length > 1 ? variant % list.length : 0;
   const rotated = [...list.slice(turn), ...list.slice(0, turn)];
-  const soft = prefs.tonos.includes("pastel") && prefs.origen !== "manual";
+  const soft = prefs.tonos.some((t) => t === "pastel" || t === "empolvados") && prefs.origen !== "manual";
   const principal = soft ? mix(rotated[0]!, WHITE, 0.3) : rotated[0]!;
   const accent = rotated[1] ?? accentFor(principal);
 

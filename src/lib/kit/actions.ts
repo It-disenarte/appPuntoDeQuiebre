@@ -58,7 +58,7 @@ export async function saveColorPrefsAction(_prev: KitActionState, fd: FormData):
     const parsed = colorPrefsSchema.safeParse({ origen: "manual", colores: all("hex") });
     if (!parsed.success || !parsed.data.colores.length) return { error: "Deja al menos un color de tu manual." };
     prefs = parsed.data;
-  } else prefs = favoritesPrefs(all("color"), all("tono"), str(fd, "nota"));
+  } else prefs = favoritesPrefs(all("color"), all("tono"), str(fd, "nota"), all("custom"));
   if (!(await rateLimit(`kit-ia:user:${user.id}`, 40, HOUR))) return { error: "Demasiados intentos seguidos. Intenta en un rato." };
   const r = await saveColorPrefs(user.id, prefs);
   if (!r.ok) return { error: r.error };

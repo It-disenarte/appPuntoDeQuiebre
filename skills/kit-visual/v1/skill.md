@@ -41,7 +41,7 @@ La skill se llama una vez por ronda (`modo: "ronda"`) y una vez al final (`modo:
     { "id": "t1", "respuesta": "si | no | ajustar", "nota": "string | null" }
   ],
   "tono_elegido": ["string"],
-  "colores_preferidos": { "origen": "manual | favoritos", "colores": ["#RRGGBB"], "tonos": ["vivos | pastel | calidos | frios | oscuros | neutros"], "nota": "string" },
+  "colores_preferidos": { "origen": "manual | favoritos", "colores": ["#RRGGBB"], "tonos": ["vivos | pastel | calidos | frios | oscuros | neutros | tierra | empolvados | elegantes | intensos | neon | retro | metalicos | blanco_negro"], "nota": "string" },
   "gancho_muestra": "string (una frase suya, sacada de la auditoría o de la voz)",
   "elecciones_previas": [
     { "ronda": 1, "eligio": "A", "opcion": {} }

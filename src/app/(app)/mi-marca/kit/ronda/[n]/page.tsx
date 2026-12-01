@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Card, PageHeader } from "@/components/ui";
+import { ButtonLink, Card, PageHeader } from "@/components/ui";
 import { Steps } from "@/components/brujula/Steps";
 import { requireCreatorAccess } from "@/lib/auth/gates";
 import { getOverview } from "@/lib/brujula/service";
@@ -49,9 +49,12 @@ export default async function RondaPage({ params }: PageProps<"/mi-marca/kit/ron
       {kit.mock && <p className="rounded-xl bg-naranja-100 p-3 text-xs text-ink-900">Versión de prueba: opciones generadas con reglas, no con IA.</p>}
 
       {n <= 2 && (
-        <Link href="/mi-marca/kit/colores" className="self-start text-sm font-semibold text-azul underline underline-offset-4">
-          ¿Tienes manual de marca o colores favoritos? Dínoslos
-        </Link>
+        <div className="flex flex-col gap-4 rounded-card border-2 border-azul bg-azul-50 p-5">
+          <p className="text-xl font-extrabold leading-snug text-negro">¿Ya tienes definidos los colores de tu marca personal?</p>
+          <ButtonLink href="/mi-marca/kit/colores" size="lg" className="h-16! w-full text-xl!">
+            Da clic aquí →
+          </ButtonLink>
+        </div>
       )}
 
       <Card className="flex flex-col gap-4">

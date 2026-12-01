@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cleanBrandColors } from "@/lib/kit/brand-manual";
 import { contrastRatio } from "@/lib/kit/contrast";
+import { hexToHsv, hsvToHex } from "@/lib/kit/hsv";
 import { mockKitRound, type KitInput } from "@/lib/kit/mock";
 import { colorPrefsSchema, FAVORITE_COLORS, favoritesPrefs, palettesFromColors } from "@/lib/kit/preferences";
 
@@ -12,6 +13,12 @@ describe("colores antes de las paletas", () => {
     expect(p).toMatchObject({ origen: "favoritos", tonos: ["vivos", "pastel"], nota: "nada de rojo" });
     expect(p.colores).toHaveLength(3);
     expect(favoritesPrefs([], [], "  ").origen).toBe("ninguna");
+  });
+  it("los colores del cuentagotas van primero, solo si son HEX y sin pasar del máximo", () => {
+    const p = favoritesPrefs(["verde", "rosa", "azul"], ["tierra", "neon"], "", ["#ae0091", "rojo", "#AE0091", "#123456"]);
+    expect(p.colores).toEqual(["#AE0091", "#123456", "#2E7D4F"]);
+    expect(p.tonos).toEqual(["tierra", "neon"]);
+    expect(colorPrefsSchema.safeParse(p).success).toBe(true);
   });
   it("con manual la primera opción usa sus HEX exactos y todo se lee", () => {
     const prefs = colorPrefsSchema.parse({ origen: "manual", colores: ["#ae0091", "#f4c542", "#2b1e2a"] });
@@ -36,5 +43,9 @@ describe("colores antes de las paletas", () => {
     expect(r.map((c) => c.hex)).toEqual(["#AE0091", "#000000"]);
     expect(r[1]!.nombre).toHaveLength(40);
     expect(cleanBrandColors("nada")).toEqual([]);
+  });
+  it("el tablero de color va y viene del HEX sin cambiar el color", () => {
+    for (const hex of ["#000000", "#FFFFFF", "#808080", "#FF0000", "#00FF00", "#0000FF", "#AE0091", "#0F7A5C", "#F4C542", "#1A1AE6"]) expect(hsvToHex(hexToHsv(hex))).toBe(hex);
+    expect(hsvToHex({ h: 360, s: 1, v: 1 })).toBe("#FF0000");
   });
 });

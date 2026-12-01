@@ -7,6 +7,7 @@ import { saveColorPrefsAction, type KitActionState } from "@/lib/kit/actions";
 import { submitKeepingState } from "@/lib/form-submit";
 import { errorText } from "@/lib/net-error";
 import { FAVORITE_COLORS, FAVORITE_TONES, MANUAL_MAX_BYTES, MAX_FAVORITES, MAX_TONES } from "@/lib/kit/preferences";
+import { CustomColor } from "./CustomColor";
 
 type BrandColor = { hex: string; nombre: string };
 
@@ -23,6 +24,8 @@ export function ColorsForm() {
   const [readError, setReadError] = useState<string>();
   const [colors, setColors] = useState<string[]>([]);
   const [tones, setTones] = useState<string[]>([]);
+  const [custom, setCustom] = useState<string[]>([]);
+  const full = colors.length + custom.length >= MAX_FAVORITES;
   const chosenBrand = brand.filter((c) => !off.includes(c.hex));
 
   async function upload(file: File | undefined) {
@@ -105,20 +108,29 @@ export function ColorsForm() {
         <Card>
           <form onSubmit={submitKeepingState(action)} className="flex flex-col gap-4">
             <input type="hidden" name="origen" value="favoritos" />
-            <fieldset className="flex flex-col gap-2">
+            <fieldset className="flex min-w-0 flex-col gap-2">
               <legend className="mb-2 font-extrabold">¿Cuáles son tus colores favoritos?</legend>
               <p className="text-xs text-ink-500">Elige hasta {MAX_FAVORITES}.</p>
               <div className="flex flex-wrap gap-2">
                 {FAVORITE_COLORS.map((c) => (
-                  <label key={c.id} className={cn(chip, !colors.includes(c.id) && colors.length >= MAX_FAVORITES && "opacity-50")}>
-                    <input type="checkbox" name="color" value={c.id} checked={colors.includes(c.id)} onChange={() => setColors((cur) => pick(cur, c.id, MAX_FAVORITES))} className="sr-only" />
+                  <label key={c.id} className={cn(chip, !colors.includes(c.id) && full && "opacity-50")}>
+                    <input type="checkbox" name="color" value={c.id} checked={colors.includes(c.id)} onChange={() => setColors((cur) => pick(cur, c.id, MAX_FAVORITES - custom.length))} className="sr-only" />
                     <span className="size-6 rounded-full border border-ink-300" style={{ background: c.hex }} aria-hidden />
                     {c.label}
                   </label>
                 ))}
+                {custom.map((hex) => (
+                  <button key={hex} type="button" onClick={() => setCustom((cur) => cur.filter((x) => x !== hex))} aria-label={`Quitar el color ${hex}`} className={cn(chip, "border-azul ring-4 ring-azul/15")}>
+                    <input type="hidden" name="custom" value={hex} />
+                    <span className="size-6 rounded-full border border-ink-300" style={{ background: hex }} aria-hidden />
+                    <span className="font-mono">{hex}</span>
+                    <span aria-hidden>✕</span>
+                  </button>
+                ))}
               </div>
+              <CustomColor full={full} onAdd={(hex) => setCustom((cur) => (cur.includes(hex) ? cur : [...cur, hex]))} />
             </fieldset>
-            <fieldset className="flex flex-col gap-2">
+            <fieldset className="flex min-w-0 flex-col gap-2">
               <legend className="mb-2 font-extrabold">¿Qué tonos te gustan?</legend>
               <p className="text-xs text-ink-500">Elige hasta {MAX_TONES}.</p>
               <div className="flex flex-wrap gap-2">
@@ -139,7 +151,7 @@ export function ColorsForm() {
             <FormError message={state?.error} />
             <Button type="submit" size="lg" disabled={pending} className="self-start">
               {pending && <LoadingOverlay title="Preparando tus opciones…" />}
-              {pending ? "Preparando tus opciones…" : colors.length || tones.length ? "Ver mis opciones" : "No sé, sorpréndeme"}
+              {pending ? "Preparando tus opciones…" : colors.length || custom.length || tones.length ? "Ver mis opciones" : "No sé, sorpréndeme"}
             </Button>
           </form>
         </Card>
