@@ -188,7 +188,7 @@ export async function assKitOf(userId: string): Promise<{ kit: AssStyleKit; perL
   const tv = final.titulos_video.find((t) => t.uso === "ganchos") ?? final.titulos_video[0]!;
   return {
     kit: {
-      titleFont: final.tipografias.titulos.familia,
+      titleFont: final.titulos_video[0]?.param?.fuente ?? final.tipografias.titulos.familia,
       textFont: final.tipografias.texto.familia,
       textColor: final.subtitulos.color_texto,
       highlightColor: final.subtitulos.color_resaltado,

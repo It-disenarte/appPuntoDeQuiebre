@@ -96,11 +96,30 @@ Cuatro opciones (A a D).
   "skill_version": "kit-visual-v1",
   "ronda": 4,
   "opciones": [
-    { "id": "A", "mayusculas": false, "caja": "ninguna | solida | translucida" }
+    {
+      "id": "A",
+      "nombre": "string (2 o 3 palabras: lo que se VE, p. ej. \"Trazo de lápiz\")",
+      "porque": "string (máx. 12 palabras)",
+      "param": {
+        "fuente": "una familia de tipografias_disponibles (opcional)",
+        "peso": 700,
+        "mayusculas": false,
+        "tracking": 0,
+        "inclinacion": 0,
+        "color": "texto | principal | acento | fondo",
+        "detalle": "texto | principal | acento | fondo",
+        "contorno": "ninguno | fino | grueso | lapiz",
+        "hueco": false,
+        "sombra": "ninguna | suave | dura | doble | lapiz | brillo",
+        "subrayado": "ninguno | recto | ondulado | doble | lapiz | marcador | garabato",
+        "caja": "ninguna | solida | translucida | banda | lapiz | etiqueta | papel | globo",
+        "textura": "ninguna | lapiz | tiza"
+      }
+    }
   ]
 }
 ```
-Cuatro opciones (A a D).
+Cuatro opciones (A a D). **Solo se te pide esta ronda cuando la persona dice que ninguna le convence** (la primera tanda sale de la biblioteca de la app): ahí armas cada estilo combinando las piezas de `param`.
 
 ### Modo ronda (ronda 5: elementos gráficos)
 ```json
@@ -179,16 +198,19 @@ Ocho opciones (A a H). Cada `trazos` es una lista de 1 a 4 trazos SVG (el atribu
 15. **Calificación de la revelación:** cada pieza se califica con 👍 o 👎. Con 👎 la app muestra chips (colores, letra, foto, texto, acomodo, elementos) y nota opcional. La skill ajusta **solo ese tipo de pieza**, nunca rehace el kit completo, y registra la preferencia en `preferencias_visuales` para que la usen carruseles (8), edición (13) y textos (6).
 16. **Hasta 4 aciertos:** la revelación se repite, ajustando solo las piezas con 👎, hasta que las 4 tengan 👍. Máximo 3 ajustes por pieza; si una sigue sin gustar, ese tipo de pieza se marca como "no usar" en `preferencias_visuales` y se reemplaza por otro estilo de portada o de título.
 17. **Sus colores mandan (`colores_preferidos`, puede venir `null`).** Tiene prioridad sobre el tono y sobre lo detectado. Con `origen: "manual"` son los colores oficiales de su marca: las opciones usan esos HEX tal cual como principal y acento, y solo se proponen fondos y textos legibles a partir de ellos. Con `origen: "favoritos"` las dos opciones de la ronda 1 parten de esos colores y tonos (puedes ajustar el valor exacto) y respetan la nota. En la ronda 2 y en los refresh no te salgas de ellos salvo que la nota lo pida.
-18. **La ronda 4 la pone la app:** los estilos de título salen de una biblioteca fija, así que no se te pide `numero_ronda: 4`. En el modo final recibes el estilo elegido en `elecciones_previas`; respeta sus campos. Si dio sus colores, ninguna paleta lleva un tono que no sea de los suyos (valen claros, oscuros y neutros).
+18. **La primera tanda de la ronda 4 la pone la app** (biblioteca fija); a ti se te pide `numero_ronda: 4` solo en los cambios («Ninguna me convence»), ver la regla 21. En el modo final recibes el estilo elegido en `elecciones_previas`; respeta sus campos. Si dio sus colores, ninguna paleta lleva un tono que no sea de los suyos (valen claros, oscuros y neutros).
 
 19. **Elementos a la medida de la marca (ronda 5).** Dibuja 8 por tanda, pensados para esta persona: usa `marca` (nicho, pilares, tono, palabras que sí usa, público) y `tono_elegido`. Reparte: al menos 3 abstractos o geométricos y al menos 3 símbolos ligados a su nicho, sus pilares o su personalidad (por ejemplo hojas o semillas para bienestar, engranes para tecnología, un lápiz para quien enseña); el resto, libres. Cada uno es **una sola idea**, simple y reconocible a 24 px: nada de escenas, rostros, personas, texto, logotipos ni marcas registradas. Dibujo: 1 a 4 trazos SVG en cuadrícula de 40 × 40, solo con los comandos M, L, H, V, C, S, Q, T, A y Z, números entre 2 y 38, sin transformaciones ni otros atributos. `relleno: false` = línea redondeada de grosor 3 (puede quedar abierta); `relleno: true` = forma sólida. El color no se te pide: lo elige la persona. Nombre cálido de 1 o 2 palabras y un `porque` ligado a su marca. En una tanda nueva (`refresh`) no repitas ni imites ninguno de `opciones_rechazadas` (los de la tanda anterior) y respeta la nota si la hay. Dibuja con cuidado: cada trazo se prueba con código y se descarta el que no es válido.
 
 20. **Su manual de identidad también trae tipografías y elementos (`identidad_manual`, puede venir `null`).** Lo que dejó marcado de su manual es lo que ya usa su marca: la app pone sus tipografías como primera opción de la ronda 3 (`delManual: true`; no las cambies ni las repitas) y, en la ronda 5, tú dibujas primero sus elementos. Para cada uno de `identidad_manual.elementos` dibuja un elemento (máximo 4 en total) que se parezca a la descripción, con el nombre que trae el manual, y márcalo con `"del_manual": true`. Después completa hasta 8 con la regla 19. En el modo final respeta lo elegido tal cual. La tipografía exacta del manual puede no estar en tu lista: la app la baja de Google Fonts si existe ahí (`app` trae su nombre); no la rechaces por no reconocerla.
 
+21. **Estilos de título que siguen lo que pidió la persona (ronda 4, cambios).** Lo que escribió en `refresh.nota` MANDA: si pidió «hecho a lápiz», «neón», «como tiza», «periódico», las cuatro opciones son cuatro variantes DISTINTAS de ESE estilo, no otra cosa. Traduce el estilo a las piezas de `param`: lápiz = letra manuscrita de `tipografias_disponibles` (p. ej. Caveat, Rock Salt, Special Elite), `textura: "lapiz"`, `contorno: "lapiz"`, `subrayado: "lapiz"` o `"garabato"`, `caja: "lapiz"` o `"papel"`, `sombra: "lapiz"`, color de letra `texto`; neón = `sombra: "brillo"`, `hueco: true`, `detalle` con el acento; tiza = `textura: "tiza"`, fuente manuscrita o de molde, color claro; recortes = `caja: "etiqueta"` o `"papel"` con `inclinacion`. Si la nota es vaga o no hay, propón cuatro estilos muy distintos entre sí y distintos a los que ya vio. Reglas firmes: (a) las cuatro opciones se distinguen a simple vista (cambia al menos dos piezas entre cada par); (b) ninguna repite ni imita algo de `opciones_rechazadas`; (c) los colores son siempre ROLES de su paleta (`texto`, `principal`, `acento`, `fondo`), nunca un HEX; (d) `fuente` solo de `tipografias_disponibles` y legible en un celular; (e) el nombre dice lo que se ve («Lápiz con subrayado doble»), no un adjetivo vago; (f) el texto tiene que leerse con contraste sobre el fondo de su paleta. La app descarta lo que no cumple y completa con su biblioteca si faltan.
+
 ## 6. Notas técnicas para Moy
 
 - Cada ronda se muestra **aplicada** (portada de reel con `gancho_muestra`), no como muestras sueltas de color.
 - Las fuentes se cargan de Google Fonts tanto en la app como en Remotion.
+- Ronda 4: la primera tanda sale de la biblioteca de la app (sin IA); cada «Ninguna me convence» llama a la skill con la nota y arma estilos con piezas. La app valida cada `param` con código y completa con la biblioteca si la IA deja menos de 4.
 - Si el creador abandona a medias, se usa la opción A de cada ronda faltante (en la ronda 5, ningún elemento).
 - Ronda 5: hay un máximo de 2 tandas de 8. La app descarta los trazos inválidos y, si faltan, completa con su biblioteca; sin IA salen solo los de la biblioteca.
 

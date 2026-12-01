@@ -1,6 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { contrastRatio, inkOn } from "@/lib/kit/contrast";
 import type { DesignId } from "@/lib/kit/designs";
+import type { TitleParam } from "@/lib/kit/title-params";
+import { ParamTitle } from "./ParamTitle";
 import { fontStack } from "@/lib/kit/fonts";
 import type { Colores, ElementForma } from "@/lib/kit/schemas";
 
@@ -10,6 +12,8 @@ export type TitleLook = {
   alineacion: "centro" | "izquierda";
   resaltado: "ninguno" | "marcador" | "palabra_grande" | "linea";
   diseno?: DesignId;
+  /** Estilo armado con piezas (lápiz, neón…): tiene prioridad sobre `diseno`. */
+  param?: TitleParam;
 };
 
 export type Look = {
@@ -246,7 +250,7 @@ function Designed({ design, text, look, ink, size }: { design: DesignId; text: s
       return (
         <div style={{ ...base, textAlign: "left", textTransform: "uppercase", width: "100%" }}>
           <span style={{ display: "block", fontSize: size * 0.7 }}>{head}</span>
-          <span style={{ display: "block", fontSize: size * Math.min(1.9, 9 / Math.max(5, last.length)), lineHeight: 0.95, color: seen(c.principal), overflowWrap: "anywhere" }}>{last}</span>
+          <span style={{ display: "block", fontSize: size * Math.min(1.9, 6.4 / Math.max(4, last.length)), lineHeight: 0.95, color: seen(c.principal), whiteSpace: "nowrap" }}>{last}</span>
           <span style={{ display: "block", width: "45%", height: 6 * k, background: c.acento, marginTop: 6 * k }} />
         </div>
       );
@@ -300,6 +304,7 @@ function Designed({ design, text, look, ink, size }: { design: DesignId; text: s
 
 function Title({ text, look, ink, accent, size }: { text: string; look: Look; ink: string; accent: string; size: number }) {
   const t = look.title;
+  if (t.param) return <ParamTitle param={t.param} text={text} colors={look.colores} titleFont={look.titulos} ink={ink} size={size} />;
   if (t.diseno) return <Designed design={t.diseno} text={text} look={look} ink={ink} size={size} />;
   const words = text.trim().split(/\s+/);
   const last = words.pop() ?? "";
@@ -386,7 +391,7 @@ export type CarouselStyle = { estilo: "solida" | "foto_con_bloque"; fondo: strin
 export function CarouselCover({ look, text, photo, style, label }: { look: Look; text: string; photo?: string | null; style: CarouselStyle; label?: string }) {
   const c = look.colores;
   const withPhoto = style.estilo === "foto_con_bloque" && photo;
-  const titleLook: Look = { ...look, title: { ...look.title, caja: "ninguna", diseno: undefined } };
+  const titleLook: Look = { ...look, title: { ...look.title, caja: "ninguna", diseno: undefined, param: undefined } };
   return (
     <figure aria-label={label ?? "Portada de carrusel"} className="m-0">
       <div style={{ ...frame, aspectRatio: "4 / 5", background: style.fondo }}>

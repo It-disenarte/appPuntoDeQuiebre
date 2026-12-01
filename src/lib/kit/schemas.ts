@@ -4,6 +4,7 @@ import { contrastRatio, HEX, MIN_CONTRAST, normHex } from "./contrast";
 import { DESIGN_IDS } from "./designs";
 import { validPath } from "./element-shapes";
 import { textFont, titleFont } from "./fonts";
+import { titleParamSchema } from "./title-params";
 
 const hex = z.string().regex(HEX, "Color inválido").transform(normHex);
 const str = z.string();
@@ -36,6 +37,8 @@ export const titleOptionSchema = z
     alineacion: z.enum(["centro", "izquierda"]).default("centro"),
     resaltado: z.enum(HIGHLIGHTS).default("ninguno"),
     diseno: z.enum(DESIGN_IDS).optional().catch(undefined),
+    /** Estilo armado con piezas por la IA (cuando la persona pide algo que la biblioteca no tiene). */
+    param: titleParamSchema.optional().catch(undefined),
   })
   .passthrough();
 export type TitleOption = z.infer<typeof titleOptionSchema>;
@@ -127,6 +130,7 @@ export const finalKitSchema = z
             color_texto: hex,
             color_detalle: hex.nullable().default(null),
             diseno: z.enum(DESIGN_IDS).optional().catch(undefined),
+            param: titleParamSchema.optional().catch(undefined),
           })
           .passthrough(),
       )

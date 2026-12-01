@@ -15,7 +15,8 @@ import { manualFontPair } from "./identity";
 import { MAX_ELEMENT_TANDAS, sanitizeElementOptions, takenIds, validForma, type ElementOption } from "./element-shapes";
 import { manualPalettes, manualTitleStyles, mockKitFinal, mockKitRound, type KitInput } from "./mock";
 import { colorPrefsSchema, followsColors, hasIdentidad, palettesFromColors, type ColorPrefs } from "./preferences";
-import { designTanda, nextDesign, type DesignId } from "./designs";
+import { designTanda, DESIGNS, nextDesign, type DesignId } from "./designs";
+import { cleanParam, legacyFromParam, paramSignature } from "./title-params";
 import {
   checkFinalKit,
   finalKitSchema,
@@ -154,10 +155,26 @@ async function buildInput(userId: string, name: string, k: KitData, round: numbe
 
 const LETTERS = "ABCDEFGH";
 
+/** Estilos de título de la IA: se queda con los que traen un dibujo válido y deja sus campos de siempre coherentes con él. */
+function validTitleOptions(raw: TitleOption[]): TitleOption[] {
+  const out: TitleOption[] = [];
+  for (const o of raw) {
+    if (!o?.param) {
+      if (o?.diseno) out.push(o);
+      continue;
+    }
+    const param = cleanParam(o.param);
+    if (param) out.push({ ...o, param, ...legacyFromParam(param) });
+  }
+  return out;
+}
+/** Qué lo hace distinto de otro: el dibujo si lo tiene, si no su diseño o su nombre. */
+const titleSignature = (o: TitleOption) => (o.param ? paramSignature(o.param) : (o.diseno ?? o.nombre));
+
 /** Aplica las validaciones por código y completa con opciones de prueba si la IA dejó muy pocas (nunca se queda atorado). */
 function sanitize(n: number, raw: unknown[], input: KitInput): (PaletteOption | FontOption | TitleOption)[] {
   const need = n === 1 ? 2 : 4;
-  let kept: (PaletteOption | FontOption | TitleOption)[] = n <= 2 ? keepReadablePalettes(raw as PaletteOption[]) : n === 3 ? keepAllowedFonts(raw as FontOption[]) : (raw as TitleOption[]);
+  let kept: (PaletteOption | FontOption | TitleOption)[] = n <= 2 ? keepReadablePalettes(raw as PaletteOption[]) : n === 3 ? keepAllowedFonts(raw as FontOption[]) : n === 4 ? validTitleOptions(raw as TitleOption[]) : (raw as TitleOption[]);
   // Con manual de identidad, la primera opción lleva sus colores exactos (la IA podría cambiarlos).
   const prefs = input.colores_preferidos;
   if (n === 1 && prefs?.origen === "manual" && input.refresh.numero === 0) {
@@ -172,11 +189,13 @@ function sanitize(n: number, raw: unknown[], input: KitInput): (PaletteOption | 
     if (pair) kept = [pair, ...(kept as FontOption[]).filter((o) => o.titulos !== pair.titulos || o.texto !== pair.texto)];
   }
   // Nada repetido: ni entre sí ni con lo que ya rechazó.
-  const signature = (o: unknown) => JSON.stringify(n <= 2 ? (o as PaletteOption).colores : n === 3 ? [(o as FontOption).titulos, (o as FontOption).texto] : (o as TitleOption).nombre);
+  const signature = (o: unknown) => JSON.stringify(n <= 2 ? (o as PaletteOption).colores : n === 3 ? [(o as FontOption).titulos, (o as FontOption).texto] : titleSignature(o as TitleOption));
   const have = new Set(input.refresh.opciones_rechazadas.map(signature));
   kept = kept.filter((o) => !have.has(signature(o)) && Boolean(have.add(signature(o))));
   if (kept.length < need) {
-    for (const o of mockKitRound(input)) {
+    // La ronda 4 (sin IA o si la IA dejó pocos) se completa con la biblioteca: la que sigue de las que aún no se mostraron.
+    const filler = n === 4 ? DESIGNS.map((x, i) => ({ ...x, id: LETTERS[i % 8]! }) as unknown as TitleOption).filter((x) => !have.has(signature(x))) : mockKitRound(input);
+    for (const o of filler) {
       if (!have.has(signature(o)) && kept.length < need) {
         kept = [...kept, o];
         have.add(signature(o));
@@ -214,7 +233,7 @@ export async function saveColorPrefs(userId: string, prefs: ColorPrefs): Promise
 /* ───────────── Rondas 1 a 4 ───────────── */
 
 /** Una ronda de títulos de antes de la biblioteca (sin diseño propio): se vuelve a armar. */
-export const isOldTitleRound = (n: number, r: Round | undefined) => n === 4 && Boolean(r?.tandas.length) && !r!.tandas.flat().every((o) => (o as TitleOption).diseno);
+export const isOldTitleRound = (n: number, r: Round | undefined) => n === 4 && Boolean(r?.tandas.length) && !r!.tandas.flat().every((o) => (o as TitleOption).diseno || (o as TitleOption).param);
 
 /** Devuelve la ronda; la genera con la skill la primera vez que se visita. */
 export async function ensureRound(userId: string, name: string, n: 1 | 2 | 3 | 4): Promise<{ round: Round; error?: string }> {
@@ -267,11 +286,6 @@ export async function refreshRound(userId: string, name: string, n: 1 | 2 | 3 | 
   const round = k.state[rkey(n)];
   if (!round) return { ok: false, error: "Esta ronda todavía no empieza." };
   if (round.refreshes >= MAX_REFRESH) return { ok: false, error: "Ya usaste los 2 cambios de esta ronda. Elige del selector manual." };
-
-  if (n === 4) {
-    const updated: Round = { tandas: [...round.tandas, designTanda(round.refreshes + 1)], refreshes: round.refreshes + 1, chosen: null };
-    return (await saveState(userId, k.updatedAt, { ...k.state, r4: updated }, k.mock)) ? { ok: true } : { ok: false, error: CONFLICT };
-  }
 
   const current = round.tandas[round.tandas.length - 1] ?? [];
   const rejected = round.tandas.flat();
@@ -399,7 +413,7 @@ function checked(kit: FinalKit, fallback: () => FinalKit): FinalKit {
 
 /** El estilo de título que eligió se respeta tal cual, diga lo que diga la IA en el kit final. */
 function withDesigns(final: FinalKit, chosen: TitleOption[]): FinalKit {
-  const own = chosen.filter((o) => o.diseno).slice(0, 2);
+  const own = chosen.filter((o) => o.diseno || o.param).slice(0, 2);
   if (!own.length) return final;
   return {
     ...final,
@@ -408,6 +422,7 @@ function withDesigns(final: FinalKit, chosen: TitleOption[]): FinalKit {
       estilo: o.nombre,
       uso: own.length === 1 ? "todos" : i === 0 ? "ganchos" : "reflexiones",
       diseno: o.diseno,
+      param: o.param,
       mayusculas: o.mayusculas,
       caja: o.caja,
       alineacion: o.alineacion,
@@ -419,14 +434,15 @@ function withDesigns(final: FinalKit, chosen: TitleOption[]): FinalKit {
 /** Con 👎 a una portada de reel se le cambia el estilo por otro distinto (solo el de esa pieza). */
 function swapDesigns(final: FinalKit, previous: FinalKit, disliked: string[]): FinalKit {
   let titles = previous.titulos_video;
-  if (!titles.some((t) => t.diseno)) return final;
+  if (!titles.some((t) => t.diseno || t.param)) return final;
   if (titles.length === 1 && disliked.some((p) => p.startsWith("reel_"))) titles = [{ ...titles[0]!, uso: "ganchos" }, { ...titles[0]!, uso: "reflexiones" }];
   const used = () => titles.map((t) => t.diseno).filter((x): x is DesignId => Boolean(x));
   for (const [piece, index] of [["reel_gancho", 0], ["reel_reflexion", titles.length - 1]] as const) {
     const t = titles[index];
-    if (!disliked.includes(piece) || !t?.diseno) continue;
-    const x = nextDesign(t.diseno, used());
-    titles = titles.map((old, i) => (i === index ? { ...old, estilo: x.nombre, diseno: x.diseno, mayusculas: x.mayusculas, caja: x.caja, alineacion: x.alineacion, resaltado: x.resaltado } : old));
+    if (!disliked.includes(piece) || !(t?.diseno || t?.param)) continue;
+    // Un estilo armado con piezas se cambia por el primero de la biblioteca que no se esté usando.
+    const x = nextDesign(t.diseno ?? DESIGNS.at(-1)!.diseno, used());
+    titles = titles.map((old, i) => (i === index ? { ...old, estilo: x.nombre, diseno: x.diseno, param: undefined, mayusculas: x.mayusculas, caja: x.caja, alineacion: x.alineacion, resaltado: x.resaltado } : old));
   }
   return { ...final, titulos_video: titles };
 }

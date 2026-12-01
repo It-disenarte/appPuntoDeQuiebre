@@ -12,7 +12,7 @@ export const BASE_LOOK: Look = {
   elementos: [],
 };
 
-export const titleLookOf = (o: Pick<TitleOption, "mayusculas" | "caja" | "alineacion" | "resaltado" | "diseno">): TitleLook => ({ mayusculas: o.mayusculas, caja: o.caja, alineacion: o.alineacion, resaltado: o.resaltado, diseno: o.diseno });
+export const titleLookOf = (o: Pick<TitleOption, "mayusculas" | "caja" | "alineacion" | "resaltado" | "diseno" | "param">): TitleLook => ({ mayusculas: o.mayusculas, caja: o.caja, alineacion: o.alineacion, resaltado: o.resaltado, diseno: o.diseno, ...(o.param ? { param: o.param } : {}) });
 
 /** Aspecto con lo elegido hasta ahora (para mostrar las rondas con lo que ya decidió el creador). */
 export function lookFromChoices(c: { palette?: PaletteOption; fonts?: FontOption; title?: TitleOption; elementos?: ElementPick[] }): Look {
