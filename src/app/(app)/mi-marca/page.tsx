@@ -60,6 +60,32 @@ export default async function MiMarcaPage() {
         </div>
       </header>
 
+    <Card data-tour="lista" className="p-0">
+      <ul className="divide-y divide-line">
+        {rows.map((r) => (
+          <li key={r.title}>
+            <Link href={r.href} className="flex items-center gap-3 px-5 py-4 hover:bg-hover">
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold">{r.title}</p>
+                <p className="truncate text-xs text-muted">{r.sub}</p>
+              </div>
+              {r.done && <Chip tone="exito">Listo</Chip>}
+              <Icon name="chevronRight" className="size-4 text-fg-faint" aria-hidden />
+            </Link>
+          </li>
+        ))}
+        {SOON.map((r) => (
+          <li key={r.title} className="flex items-center gap-3 px-5 py-4">
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-muted">{r.title}</p>
+              <p className="truncate text-xs text-muted">{r.sub}</p>
+            </div>
+            <Chip>Pronto</Chip>
+          </li>
+        ))}
+      </ul>
+    </Card>
+
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
           <section data-tour="plan" className="glass-card rounded-lg border border-line p-5 shadow-card">
@@ -199,31 +225,6 @@ export default async function MiMarcaPage() {
               </form>
             </>
           )}
-        </Card>
-        <Card data-tour="lista" className="p-0">
-          <ul className="divide-y divide-line">
-            {rows.map((r) => (
-              <li key={r.title}>
-                <Link href={r.href} className="flex items-center gap-3 px-5 py-4 hover:bg-hover">
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold">{r.title}</p>
-                    <p className="truncate text-xs text-muted">{r.sub}</p>
-                  </div>
-                  {r.done && <Chip tone="exito">Listo</Chip>}
-                  <Icon name="chevronRight" className="size-4 text-fg-faint" aria-hidden />
-                </Link>
-              </li>
-            ))}
-            {SOON.map((r) => (
-              <li key={r.title} className="flex items-center gap-3 px-5 py-4">
-                <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-muted">{r.title}</p>
-                  <p className="truncate text-xs text-muted">{r.sub}</p>
-                </div>
-                <Chip>Pronto</Chip>
-              </li>
-            ))}
-          </ul>
         </Card>
         <Card className="flex flex-col gap-2">
           <p className="font-semibold">Guía de la app</p>

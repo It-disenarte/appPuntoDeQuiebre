@@ -2,6 +2,7 @@ import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink, Card, cn, PageHeader } from "@/components/ui";
+import { ResetPhase } from "@/components/brujula/ResetPhase";
 import { Steps } from "@/components/brujula/Steps";
 import { requireCreatorAccess } from "@/lib/auth/gates";
 import { stepDone, STORY_STEPS } from "@/lib/brujula/content";
@@ -78,6 +79,15 @@ export default async function HistoriaPage() {
           </li>
         </ul>
       </Card>
+      {(p.done > 0 || p.quickDone) && (
+        <ResetPhase
+          phase="historia"
+          name="tu historia"
+          deletes="tus respuestas de Tu historia y tus elecciones rápidas."
+          alsoDeletes="Tu brújula y tu perfil de voz se armaron con ellas, así que también se borran."
+          keeps="tu kit visual, tu horario, tu semana y tus videos."
+        />
+      )}
     </div>
   );
 }

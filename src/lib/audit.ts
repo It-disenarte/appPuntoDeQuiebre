@@ -14,6 +14,7 @@ export type AuditAction =
   | "brujula.manual_generated" | "brujula.manual_requested"
   | "brujula.manual_approved"
   | "brujula.voice_saved"
+  | "brujula.phase_reset"
   | "brujula.schedule_saved"
   | "brujula.manual_downloaded"
   | "plan.generated"

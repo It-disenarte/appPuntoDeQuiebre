@@ -10,7 +10,7 @@ import { getClientIp } from "@/lib/request";
 import { SECTION_IDS } from "@/lib/skills/schemas";
 import { normalizeUsername, notAProfileMessage } from "@/lib/analyzer/schemas";
 import { getStep, MAX_STEP_CHARS, MIN_REFERENTS, quickSchema, SELL_VALUES, STORY_CHOICE_VALUES, wordCount } from "./content";
-import { acceptSchedule, getIntake, intakeProgress, queueManual, saveQuick, saveScheduleAnswers, saveSell, saveStep, skipSell, updateVoiceProfile, voteSection } from "./service";
+import { acceptSchedule, getIntake, intakeProgress, PHASES, queueManual, resetPhase, saveQuick, saveScheduleAnswers, saveSell, saveStep, skipSell, updateVoiceProfile, voteSection } from "./service";
 import { scheduleAnswersSchema, DAYS } from "./schedule";
 import { voiceEditSchema } from "./voice-edit";
 
@@ -114,6 +114,26 @@ export async function generateManualAction(): Promise<void> {
   if (!(await rateLimit(`manual-ia2:user:${user.id}`, 6, HOUR))) redirect("/mi-marca/manual?limite=1");
   if ((await queueManual(user.id)) === "encolado") await audit({ action: "brujula.manual_requested", actorUserId: user.id, ip: await getClientIp() });
   redirect("/mi-marca/manual");
+}
+
+/** Después de borrar una fase, cada una vuelve a su principio. */
+const PHASE_HOME: Record<(typeof PHASES)[number], string> = {
+  historia: "/mi-marca/historia",
+  brujula: "/mi-marca/manual",
+  voz: "/mi-marca/voz",
+  kit: "/mi-marca/kit",
+  horario: "/mi-marca/horario",
+};
+
+/** Borra lo que lleva una fase para rehacerla (la voz se vuelve a calcular con IA, así que tiene su propio límite por hora). */
+export async function resetPhaseAction(fd: FormData): Promise<void> {
+  const { user } = await requireCreatorAccess();
+  const phase = z.enum(PHASES).parse(fd.get("phase"));
+  if (phase === "voz" && !(await rateLimit(`voz-ia:user:${user.id}`, 6, HOUR))) redirect("/mi-marca/voz?limite=1");
+  await resetPhase(user.id, phase);
+  await audit({ action: phase === "kit" ? "kit.reset" : "brujula.phase_reset", actorUserId: user.id, ip: await getClientIp(), meta: { phase } });
+  revalidatePath("/mi-marca", "layout");
+  redirect(PHASE_HOME[phase]);
 }
 
 const voteSchema = z.object({

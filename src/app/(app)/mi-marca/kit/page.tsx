@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button, ButtonLink, Card, Chip, cn, PageHeader } from "@/components/ui";
 import { ElementGlyph, Swatches } from "@/components/kit/KitPreview";
+import { ResetPhase } from "@/components/brujula/ResetPhase";
 import { Steps } from "@/components/brujula/Steps";
 import { requireCreatorAccess } from "@/lib/auth/gates";
 import { getOverview } from "@/lib/brujula/service";
-import { fillDefaultsAction, resetKitAction } from "@/lib/kit/actions";
+import { fillDefaultsAction } from "@/lib/kit/actions";
 import { stageUrl } from "@/lib/kit/stage";
 import { ELEMENTS } from "@/lib/kit/schemas";
 import { getKit, kitProgress, ROUND_TITLES, type KitStage } from "@/lib/kit/service";
@@ -55,11 +56,6 @@ export default async function KitPage({ searchParams }: PageProps<"/mi-marca/kit
             <ButtonLink href="/mi-marca/kit/revelacion" variant="outline" size="sm">
               Ver mis piezas
             </ButtonLink>
-            <form action={resetKitAction}>
-              <Button type="submit" variant="ghost" size="sm">
-                Rehacer mi kit
-              </Button>
-            </form>
           </div>
         </Card>
       ) : (
@@ -117,6 +113,14 @@ export default async function KitPage({ searchParams }: PageProps<"/mi-marca/kit
             </form>
           )}
         </Card>
+      )}
+      {Object.keys(kit.state).length > 0 && (
+        <ResetPhase
+          phase="kit"
+          name="tu kit visual"
+          deletes="tus colores, letras, estilo de títulos, elementos gráficos y la revelación."
+          keeps="tus fotos del kit, tu brújula, tu semana y tus videos. Los carruseles ya hechos conservan lo que tenían."
+        />
       )}
     </div>
   );

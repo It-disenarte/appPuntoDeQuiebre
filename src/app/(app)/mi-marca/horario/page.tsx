@@ -2,6 +2,7 @@ import { Icon } from "@/components/ui/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button, Card, Chip, FormSuccess, PageHeader } from "@/components/ui";
+import { ResetPhase } from "@/components/brujula/ResetPhase";
 import { Steps } from "@/components/brujula/Steps";
 import { requireCreatorAccess } from "@/lib/auth/gates";
 import { acceptScheduleAction } from "@/lib/brujula/actions";
@@ -105,6 +106,9 @@ export default async function HorarioPage({ searchParams }: PageProps<"/mi-marca
             </Link>
           </>
         )
+      )}
+      {schedule && (
+        <ResetPhase phase="horario" name="tu horario" deletes="tus respuestas y el horario que te propusimos." keeps="tu semana ya armada, tus videos y tus recordatorios (se ajustan cuando lo vuelvas a aceptar)." />
       )}
     </div>
   );

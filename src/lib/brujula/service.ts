@@ -109,9 +109,17 @@ export async function generateManual(userId: string, name: string): Promise<bool
     .values({ userId, ...manualValues })
     .onConflictDoUpdate({ target: brandManuals.userId, set: manualValues });
 
+  await writeVoice(userId, intake, brujula.output);
+
+  await db().update(creatorIntake).set({ completedAt: new Date() }).where(eq(creatorIntake.userId, userId));
+  return true;
+}
+
+/** Calcula el perfil de voz con la historia y el tono de la brújula, y lo guarda (reemplaza el que hubiera). */
+async function writeVoice(userId: string, intake: Intake, brujula: BrujulaV2): Promise<void> {
   const profile = await runPerfilVoz(
     userId,
-    { creador_id: userId, muestra_voz: buildMuestraVoz(intake.story), brujula: { tono: brujula.output.tono, palabras_si: brujula.output.palabras_si, palabras_no: brujula.output.palabras_no } } satisfies PerfilVozInput,
+    { creador_id: userId, muestra_voz: buildMuestraVoz(intake.story), brujula: { tono: brujula.tono, palabras_si: brujula.palabras_si, palabras_no: brujula.palabras_no } } satisfies PerfilVozInput,
     audioSeconds(intake.story),
   );
   const profileValues = { content: profile.output, mock: profile.mock, skillVersion: profile.skillVersion };
@@ -119,9 +127,43 @@ export async function generateManual(userId: string, name: string): Promise<bool
     .insert(voiceProfiles)
     .values({ userId, ...profileValues })
     .onConflictDoUpdate({ target: voiceProfiles.userId, set: { ...profileValues, updatedAt: new Date() } });
+}
 
-  await db().update(creatorIntake).set({ completedAt: new Date() }).where(eq(creatorIntake.userId, userId));
-  return true;
+/* ───────────── Rehacer una fase ───────────── */
+
+export const PHASES = ["historia", "brujula", "voz", "kit", "horario"] as const;
+export type PhaseId = (typeof PHASES)[number];
+
+/**
+ * Borra lo que lleva una fase para empezarla de nuevo. Lo que sale de ella también se borra (la brújula y la voz se armaron con la
+ * historia; la voz, con la brújula). Nunca toca la semana, las grabaciones, los carruseles ni las fotos del kit.
+ * La voz se vuelve a calcular enseguida a partir de la historia y la brújula.
+ */
+export async function resetPhase(userId: string, phase: PhaseId): Promise<void> {
+  switch (phase) {
+    case "historia":
+      await db().delete(brandManuals).where(eq(brandManuals.userId, userId));
+      await db().delete(voiceProfiles).where(eq(voiceProfiles.userId, userId));
+      await db().delete(creatorIntake).where(eq(creatorIntake.userId, userId));
+      return;
+    case "brujula":
+      await db().delete(brandManuals).where(eq(brandManuals.userId, userId));
+      await db().delete(voiceProfiles).where(eq(voiceProfiles.userId, userId));
+      return;
+    case "voz": {
+      const [intake, manual] = await Promise.all([getIntake(userId), getManual(userId)]);
+      // Con historia y brújula se vuelve a calcular; si falta alguna, solo se borra.
+      if (intake && manual) await writeVoice(userId, intake, manual.content);
+      else await db().delete(voiceProfiles).where(eq(voiceProfiles.userId, userId));
+      return;
+    }
+    case "kit":
+      await db().delete(kitVisual).where(eq(kitVisual.userId, userId));
+      return;
+    case "horario":
+      await db().delete(schedules).where(eq(schedules.userId, userId));
+      return;
+  }
 }
 
 /** Un trabajo que lleva más que esto sin terminar se da por perdido y se puede pedir otro. */

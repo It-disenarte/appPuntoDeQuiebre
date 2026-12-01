@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ButtonLink, Card, Chip, FormSuccess, PageHeader } from "@/components/ui";
+import { ResetPhase } from "@/components/brujula/ResetPhase";
 import { Steps } from "@/components/brujula/Steps";
 import { requireCreatorAccess } from "@/lib/auth/gates";
 import { getOverview, getVoiceProfile } from "@/lib/brujula/service";
@@ -122,6 +123,14 @@ export default async function VozPage({ searchParams }: PageProps<"/mi-marca/voz
               </ButtonLink>
             </div>
           )}
+
+          <ResetPhase
+            phase="voz"
+            name="tu perfil de voz"
+            deletes="tu perfil de voz, con los cambios que le hiciste a mano."
+            alsoDeletes="Se vuelve a calcular enseguida con tu historia y tu brújula."
+            keeps="tu historia, tu brújula, tu kit visual, tu semana y tus videos."
+          />
         </>
       )}
     </div>

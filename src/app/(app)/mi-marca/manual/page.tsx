@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button, ButtonLink, Card, Chip, FormSuccess, PageHeader } from "@/components/ui";
+import { ResetPhase } from "@/components/brujula/ResetPhase";
 import { Steps } from "@/components/brujula/Steps";
 import { requireCreatorAccess } from "@/lib/auth/gates";
 import { formatDate } from "@/lib/billing/labels";
@@ -233,6 +234,14 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
         </form>
         <p className="w-full text-xs text-muted">Rehacerla también vuelve a armar tu perfil de voz: se pierden los cambios que le hayas hecho a mano.</p>
       </div>
+
+      <ResetPhase
+        phase="brujula"
+        name="tu brújula"
+        deletes="tu brújula (nicho, público, pilares y tono) y tu calificación de cada sección."
+        alsoDeletes="Tu perfil de voz sale de ella, así que también se borra."
+        keeps="tu historia, tu kit visual, tu horario, tu semana y tus videos. Después la vuelves a generar con un toque."
+      />
     </div>
   );
 }
