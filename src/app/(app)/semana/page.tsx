@@ -153,7 +153,7 @@ export default async function SemanaPage({ searchParams }: PageProps<"/semana">)
       {variantTest?.testCard && <p className="rounded-2xl bg-stage-conv-bg px-4 py-3 text-sm text-ink">{variantTest.testCard}</p>}
 
       <section data-tour="historias" aria-labelledby="historias" className="flex flex-col gap-3">
-        <h2 id="historias" className="text-lg font-semibold">
+        <h2 id="historias" className="titular text-lg">
           Tus historias de la semana
         </h2>
         <p className="text-sm text-muted">Una idea por día, de menos de 5 minutos. Son solo sugerencias: si ese día haces algo que te emocione, compártelo; también cuenta para tu racha.</p>

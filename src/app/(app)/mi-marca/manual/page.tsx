@@ -204,7 +204,7 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
         return (
           <Card key={s.id} id={s.id} data-tour="manual-seccion" className="flex flex-col gap-4 scroll-mt-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-semibold">{s.title}</h2>
+              <h2 className="titular">{s.title}</h2>
               {ok ? <Chip tone="exito">Aprobada</Chip> : used > 0 ? <Chip tone="naranja">Ajustada · falta tu calificación</Chip> : <Chip>Por calificar</Chip>}
             </div>
             <SectionBody id={s.id} m={manual.content} />
@@ -215,7 +215,7 @@ export default async function ManualPage({ searchParams }: PageProps<"/mi-marca/
 
       {missing.length > 0 && (
         <Card>
-          <h2 className="text-sm font-semibold">Lo que todavía nos falta saber</h2>
+          <h2 className="titular text-sm">Lo que todavía nos falta saber</h2>
           <ul className="mt-2 list-disc pl-5 text-sm text-fg-2">{missing.map((d) => <li key={d}>{d}</li>)}</ul>
         </Card>
       )}

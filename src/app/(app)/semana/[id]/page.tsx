@@ -68,7 +68,7 @@ export default async function PiezaPage({ params }: PageProps<"/semana/[id]">) {
       {piece.testCard && <p className="rounded-lg bg-stage-conv-bg p-4 text-sm text-ink">{piece.testCard}</p>}
 
       <Card className="flex flex-col gap-4">
-        <h2 className="font-semibold">Guion</h2>
+        <h2 className="titular">Guion</h2>
         {!script ? (
           <p className="text-sm text-muted">El guion de esta pieza no está disponible.</p>
         ) : piece.kind === "video" ? (
@@ -125,7 +125,7 @@ export default async function PiezaPage({ params }: PageProps<"/semana/[id]">) {
       </Card>
 
       <section className="flex flex-col gap-3" aria-labelledby="textos">
-        <h2 id="textos" className="text-lg font-semibold">
+        <h2 id="textos" className="titular text-lg">
           Textos de publicación
         </h2>
         {view ? (

@@ -61,7 +61,7 @@ export default async function FacturasPage() {
 
       {handled.length > 0 && (
         <Card className="p-0">
-          <h2 className="px-5 pt-5 text-sm font-semibold">Resueltas recientemente</h2>
+          <h2 className="titular px-5 pt-5 text-sm">Resueltas recientemente</h2>
           <ul className="mt-2 divide-y divide-line text-sm">
             {handled.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-3 px-5 py-3">

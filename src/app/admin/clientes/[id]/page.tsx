@@ -47,7 +47,7 @@ export default async function ClientePage({ params }: PageProps<"/admin/clientes
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
-          <h2 className="text-sm font-semibold">Cuenta</h2>
+          <h2 className="titular text-sm">Cuenta</h2>
           <dl className="mt-2 divide-y divide-line">
             <Row label="Rol">{user.role === "admin" ? "Administrador" : "Creador"}</Row>
             <Row label="Estado">{user.status === "disabled" ? "Desactivada" : "Activa"}</Row>
@@ -60,7 +60,7 @@ export default async function ClientePage({ params }: PageProps<"/admin/clientes
         </Card>
 
         <Card>
-          <h2 className="text-sm font-semibold">Suscripción</h2>
+          <h2 className="titular text-sm">Suscripción</h2>
           {sub ? (
             <>
               <dl className="mt-2 divide-y divide-line">
@@ -86,7 +86,7 @@ export default async function ClientePage({ params }: PageProps<"/admin/clientes
       {facts && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card>
-            <h2 className="text-sm font-semibold">Progreso en la app</h2>
+            <h2 className="titular text-sm">Progreso en la app</h2>
             <p className="mt-1 text-sm font-semibold">{phaseLabel(facts)}</p>
             <ul className="mt-2 flex flex-col gap-1 text-sm">
               {MILESTONES.map((m) => (
@@ -102,7 +102,7 @@ export default async function ClientePage({ params }: PageProps<"/admin/clientes
             </dl>
           </Card>
           <Card>
-            <h2 className="text-sm font-semibold">Uso de IA (últimos 30 días)</h2>
+            <h2 className="titular text-sm">Uso de IA (últimos 30 días)</h2>
             <dl className="mt-2 divide-y divide-line">
               <Row label="Llamadas reales">{use?.calls ?? 0}</Row>
               <Row label="Costo estimado">{money(costMxn)}</Row>
@@ -116,7 +116,7 @@ export default async function ClientePage({ params }: PageProps<"/admin/clientes
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="p-0">
-          <h2 className="px-5 pt-5 text-sm font-semibold">Pagos</h2>
+          <h2 className="titular px-5 pt-5 text-sm">Pagos</h2>
           <ul className="mt-2 divide-y divide-line text-sm">
             {data.payments.map((p) => (
               <li key={p.id} className="flex justify-between px-5 py-2.5">
@@ -128,7 +128,7 @@ export default async function ClientePage({ params }: PageProps<"/admin/clientes
           </ul>
         </Card>
         <Card className="p-0">
-          <h2 className="px-5 pt-5 text-sm font-semibold">Códigos usados</h2>
+          <h2 className="titular px-5 pt-5 text-sm">Códigos usados</h2>
           <ul className="mt-2 divide-y divide-line text-sm">
             {data.redemptions.map((r) => (
               <li key={`${r.code}-${r.createdAt.toISOString()}`} className="flex justify-between gap-3 px-5 py-2.5">

@@ -29,7 +29,7 @@ export function AdminNav({ errors, horizontal = false }: { errors: { open: numbe
           key={s.href}
           href={s.href}
           aria-current={isActive(s.href) ? "page" : undefined}
-          className={cn("flex h-9 shrink-0 items-center gap-2.5 rounded-md px-3 text-sm font-medium", isActive(s.href) ? "bg-nav-active-bg text-nav-active-fg shadow-card" : "text-fg-2 hover:bg-hover hover:text-ink")}
+          className={cn("flex h-10 shrink-0 items-center gap-2.5 rounded-md px-3 text-[15px] font-medium", !horizontal && "nav-link", isActive(s.href) ? "bg-nav-active-bg text-nav-active-fg" : "text-fg-2 hover:bg-hover hover:text-ink")}
         >
           {!horizontal && <Icon name={s.icon} size={19} />}
           {s.label}

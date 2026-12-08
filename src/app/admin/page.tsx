@@ -87,7 +87,7 @@ export default async function AdminHome() {
       </div>
 
       <Card className="p-0">
-        <h2 className="px-5 pt-5 text-sm font-semibold">Actividad de seguridad reciente</h2>
+        <h2 className="titular px-5 pt-5 text-sm">Actividad de seguridad reciente</h2>
         {events.length === 0 ? (
           <p className="px-5 py-6 text-sm text-muted">Sin eventos todavía.</p>
         ) : (

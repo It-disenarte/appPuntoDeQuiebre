@@ -1,124 +1,47 @@
-import {
-  AVATAR_CIRCLE,
-  AVATAR_COLORS,
-  AVATAR_VIEWBOX,
-  BRAND,
-  ISO_BOTTOM,
-  ISO_COLORS,
-  ISO_CRACK,
-  ISO_TOP,
-  ISO_VIEWBOX,
-  LOGO_BOTTOM,
-  LOGO_COLORS,
-  LOGO_CRACK,
-  LOGO_MONO_VIEWBOX,
-  LOGO_PUNTO_DE,
-  LOGO_TOP,
-  LOGO_VIEWBOX,
-  WORD_VIEWBOX,
-  type Surface,
-} from "./paths";
+// Logo oficial de Punto de Quiebre (archivos de public/marca, tomados del kit de diseño). No se redibuja ni se deforma: solo se escala.
+// Se dibujan las dos versiones y el CSS muestra la correcta según el tema: sobre blanco (esfera negra) en claro y sobre negro (esfera blanca) en oscuro.
+// Tamaños mínimos del manual: horizontal 140 px de ancho, vertical 72 px, isotipo 24 px.
+const FILES = {
+  horizontal: { claro: "logo_sobre-blanco", oscuro: "logo_sobre-negro" },
+  vertical: { claro: "logo-vertical_sobre-blanco", oscuro: "logo-vertical_sobre-negro" },
+  isotipo: { claro: "isotipo_sobre-blanco", oscuro: "isotipo_sobre-negro" },
+} as const;
 
-type BaseProps = { className?: string; title?: string };
+type Props = {
+  className?: string;
+  title?: string;
+  /** Superficie fija (el menú lateral es negro en los dos temas): usa siempre esa versión. */
+  fixed?: "claro" | "oscuro";
+};
 
-/** Logotipo completo. `surface` indica el fondo sobre el que se coloca (manual §04). */
-export function Logo({
-  surface = "azul",
-  mono,
-  className,
-  title = "Punto de Quiebre",
-}: BaseProps & { surface?: Surface; mono?: "negro" | "blanco" }) {
-  if (mono) {
-    const fill = mono === "negro" ? BRAND.negro : BRAND.blanco;
-    return (
-      <svg viewBox={LOGO_MONO_VIEWBOX} className={className} role="img" aria-label={title}>
-        <g fill={fill}>
-          <path d={LOGO_TOP} />
-          <path d={LOGO_BOTTOM} />
-          <path d={LOGO_PUNTO_DE} />
-        </g>
-      </svg>
-    );
-  }
-  const c = LOGO_COLORS[surface];
-  return (
-    <svg viewBox={LOGO_VIEWBOX} className={className} role="img" aria-label={title}>
-      <path d={LOGO_PUNTO_DE} fill={c.puntoDe} />
-      <path d={LOGO_TOP} fill={c.top} />
-      <path d={LOGO_BOTTOM} fill={c.bottom} />
-      <path d={LOGO_CRACK} fill={c.crack} />
-    </svg>
-  );
-}
-
-/** El logotipo para fondos del tema: oscuro sobre claro y claro sobre oscuro, según la preferencia. */
-export function ThemedLogo({ className }: { className?: string }) {
+function Brand({ variant, className = "", title = "Punto de Quiebre", fixed }: Props & { variant: keyof typeof FILES }) {
+  const f = FILES[variant];
+  const show = (tone: "claro" | "oscuro") => (fixed ? (fixed === tone ? "" : "hidden") : tone === "claro" ? "logo-claro" : "logo-oscuro");
   return (
     <>
-      <Logo surface="blanco" className={`${className ?? ""} [[data-theme=dark]_&]:hidden`} />
-      <Logo surface="negro" className={`${className ?? ""} hidden [[data-theme=dark]_&]:block`} />
+      {(!fixed || fixed === "claro") && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`/marca/${f.claro}.svg`} alt={title} className={`${show("claro")} ${className}`} />
+      )}
+      {(!fixed || fixed === "oscuro") && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`/marca/${f.oscuro}.svg`} alt={title} className={`${show("oscuro")} ${className}`} />
+      )}
     </>
   );
 }
 
-/** El isotipo, igual que el logotipo, cambia con el tema. */
-export function ThemedIsotipo({ className }: { className?: string }) {
-  return (
-    <>
-      <Isotipo surface="blanco" className={`${className ?? ""} [[data-theme=dark]_&]:hidden`} />
-      <Isotipo surface="negro" className={`${className ?? ""} hidden [[data-theme=dark]_&]:block`} />
-    </>
-  );
+/** Logo horizontal (el principal), según el tema. */
+export function ThemedLogo(props: Props) {
+  return <Brand variant="horizontal" {...props} />;
 }
 
-/** Solo la palabra QUIEBRE, para espacios anchos y bajos. */
-export function LogoWord({ surface = "azul", className, title = "Punto de Quiebre" }: BaseProps & { surface?: Surface }) {
-  const c = LOGO_COLORS[surface];
-  return (
-    <svg viewBox={WORD_VIEWBOX} className={className} role="img" aria-label={title}>
-      <path d={LOGO_TOP} fill={c.top} />
-      <path d={LOGO_BOTTOM} fill={c.bottom} />
-      <path d={LOGO_CRACK} fill={c.crack} />
-    </svg>
-  );
+/** Logo vertical, para espacios altos. */
+export function ThemedLogoVertical(props: Props) {
+  return <Brand variant="vertical" {...props} />;
 }
 
-/** Isotipo: la Q cortada (manual §05). */
-export function Isotipo({
-  surface = "blanco",
-  mono,
-  className,
-  title = "Punto de Quiebre",
-}: BaseProps & { surface?: Surface; mono?: "negro" | "blanco" | "current" }) {
-  if (mono) {
-    const fill = mono === "current" ? "currentColor" : mono === "negro" ? BRAND.negro : BRAND.blanco;
-    return (
-      <svg viewBox={ISO_VIEWBOX} className={className} role="img" aria-label={title}>
-        <g fill={fill}>
-          <path d={ISO_TOP} />
-          <path d={ISO_BOTTOM} />
-        </g>
-      </svg>
-    );
-  }
-  const c = ISO_COLORS[surface];
-  return (
-    <svg viewBox={ISO_VIEWBOX} className={className} role="img" aria-label={title}>
-      <path d={ISO_TOP} fill={c.top} />
-      <path d={ISO_BOTTOM} fill={c.bottom} />
-      <path d={ISO_CRACK} fill={c.crack} />
-    </svg>
-  );
-}
-
-/** Avatar circular de redes. */
-export function BrandAvatar({ color = "azul", className, title = "Punto de Quiebre" }: BaseProps & { color?: "azul" | "naranja" }) {
-  const c = AVATAR_COLORS[color];
-  return (
-    <svg viewBox={AVATAR_VIEWBOX} className={className} role="img" aria-label={title}>
-      <circle {...AVATAR_CIRCLE} fill={c.bg} />
-      <path d={ISO_TOP} fill={c.top} />
-      <path d={ISO_BOTTOM} fill={c.bottom} />
-    </svg>
-  );
+/** Solo la esfera: ícono y sello. */
+export function ThemedIsotipo(props: Props) {
+  return <Brand variant="isotipo" {...props} />;
 }

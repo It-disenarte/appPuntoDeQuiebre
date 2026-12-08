@@ -59,7 +59,7 @@ export default async function AuditoriaPage() {
                   <p className="text-xs text-muted">mejor hora</p>
                 </div>
               </Card>
-              <h2 className="font-semibold">¿Así te ves?</h2>
+              <h2 className="titular">¿Así te ves?</h2>
               {out.tarjetas.map((t) => (
                 <Card key={t.id} className="flex flex-col gap-2">
                   <div className="flex items-center gap-2">

@@ -11,7 +11,7 @@ export default async function CuentaLayout({ children }: LayoutProps<"/">) {
     <div className="min-h-dvh">
       <header className="glass-layer pt-safe sticky top-0 z-20 border-b">
         <div className="mx-auto flex h-topbar max-w-5xl items-center justify-between gap-4 px-4">
-          <ThemedLogo className="h-8 w-auto" />
+          <ThemedLogo className="h-auto w-36" />
           <div className="flex items-center gap-2 text-sm">
             <span className="hidden truncate text-muted sm:inline">{user.name}</span>
             <ThemeSwitch />

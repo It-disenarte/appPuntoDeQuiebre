@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 /*
- * Línea de diseño de la marca (kit-diseno/GUIA-DE-DISENO.md), pasada a Tailwind v4.
- * Los colores son variables con canales RGB; el tema CLARO es el predeterminado y el oscuro se activa con data-theme="dark"
- * (en <html> como preferencia, o en una sección que deba ir oscura, como el estudio de grabación).
+ * Identidad de Punto de Quiebre by Diseñarte México (kit-diseno/GUIA-DE-DISENO.md), pasada a Tailwind v4.
+ * Mucho grafito, negro y blanco; el color es la chispa (5 %). Los colores son variables con canales RGB:
+ * el tema CLARO es el predeterminado y el oscuro se activa con data-theme="dark" (en <html> como preferencia,
+ * o en una sección que deba ir oscura, como el estudio de grabación).
  * Los componentes usan solo estos nombres: nunca hex directos.
  */
 @theme inline {
@@ -37,6 +38,14 @@
   --color-chart-axis: rgb(var(--chart-axis));
   --color-chart-empty: rgb(var(--chart-empty));
 
+  /* Colores de la marca, para degradados y detalles. */
+  --color-brand-azul: rgb(var(--brand-azul));
+  --color-brand-rosa: rgb(var(--brand-rosa));
+  --color-brand-frambuesa: rgb(var(--brand-frambuesa));
+  --color-brand-azul-profundo: rgb(var(--brand-azul-profundo));
+  --color-brand-frambuesa-profunda: rgb(var(--brand-frambuesa-profunda));
+  --color-brand-grafito: rgb(var(--brand-grafito));
+
   --color-stage-new: rgb(var(--stage-new));
   --color-stage-new-bg: rgb(var(--stage-new-bg));
   --color-stage-new-fg: rgb(var(--stage-new-fg));
@@ -65,74 +74,89 @@
 }
 
 @theme {
-  /* En equipos Apple, la letra del sistema; en el resto, Inter autoalojada. */
-  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, sans-serif;
+  /* Manual de identidad: Josefin Sans para títulos (siempre en mayúsculas) y Manrope para todo lo demás. Autoalojadas (public/fonts/marca). */
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-josefin), system-ui, sans-serif;
 
-  /* Esquinas: 6 etiquetas · 10 botones y campos · 12 tarjetas · 16 menús · 20 ventanas. */
+  /* Esquinas: 6 etiquetas pequeñas · 12 botones, campos y opciones de menú · 18 tarjetas y ventanas.
+     Etiquetas y píldoras van redondeadas del todo (rounded-full). */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 20px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 12px;
+  --radius-2xl: 18px;
 
-  --spacing-sidebar: 208px;
+  --spacing-sidebar: 264px;
   --spacing-topbar: 60px;
 
   /* Superficies que SIEMPRE son oscuras (marcos de video, bloques destacados) y el texto que va sobre ellas.
-     Nombres de transición: se irán cambiando por los del kit al rehacer cada pantalla. */
+     Son el NEGRO y el BLANCO de la marca; el texto de apoyo sobre oscuro es el GRIS CLARO. */
   --color-video: #000000;
-  --color-negro: #17181c;
-  --color-blanco: #ffffff;
-  --color-ink-900: #17181c;
-  --color-ink-800: #1f2127;
-  --color-ink-700: #2a2e36;
-  --color-ink-600: #4a5060;
-  --color-ink-300: #c3c8d2;
-  --color-ink-200: #e2e5ec;
-  --color-ink-100: #f2f3f7;
-  --color-azul-100: #c9d5ff;
-  --color-alerta-100: #ffd4d4;
+  --color-negro: #121212;
+  --color-blanco: #f4f4f2;
+  --color-ink-300: #d9d9d6;
 }
 
 :root {
   color-scheme: light;
 
-  --canvas: 242 243 247;
-  --panel: 255 255 255;
-  --card: 255 255 255;
-  --raised: 255 255 255;
-  --hover: 238 240 245;
-  --active: 244 245 249;
+  /* Fondos (el de la página es liso: BLANCO de la marca #F4F4F2). Las superficies son un gris cálido, nunca blanco puro. */
+  --canvas: 244 244 242;
+  --panel: 248 248 246;
+  --card: 248 248 246;
+  --raised: 250 250 248;
+  --hover: 238 238 235;
+  --active: 246 246 244;
 
-  --line: 226 229 236;
-  --line-subtle: 236 238 243;
-  --line-input: 218 221 229;
+  --line: 225 225 222;
+  --line-subtle: 235 235 232;
+  --line-input: 217 217 214;
 
-  --ink: 20 22 27;
-  --text-2: 74 80 96;
-  --muted: 95 101 117;
-  --faint: 101 107 121;
+  --ink: 18 18 18;
+  --text-2: 58 58 64;
+  --muted: 107 107 114;
+  --faint: 107 107 114;
 
-  /* Acento: grafito #4B5262, uno de los tonos que la guía permite en lugar del azul (todos admiten texto blanco). */
+  /* Acento: FRAMBUESA PROFUNDA #6B2160 (10.4:1 con texto blanco). El botón principal usa el degradado profundo. */
   --accent-fg: 255 255 255;
-  --accent: 75 82 98;
-  --accent-hover: 58 64 79;
-  --accent-text: 58 65 80;
-  --accent-chart: 75 82 98;
-  --nav-active-bg: 232 234 240;
-  --nav-active-fg: 45 51 64;
+  --accent: 107 33 96;
+  --accent-hover: 88 25 79;
+  --accent-gradient: linear-gradient(90deg, rgb(var(--brand-azul-profundo)), rgb(var(--brand-frambuesa-profunda)));
+  --cifra-gradient-l: var(--accent-gradient);
+  --cifra-gradient-d: linear-gradient(115deg, rgb(var(--brand-azul)), rgb(var(--brand-rosa)));
+  --accent-text-d: 228 115 192;
+  --accent-chart-d: 30 155 215;
+  --nav-active-bg-d: 58 31 55;
+  --nav-active-fg-d: 240 160 214;
+  --accent-text-l: 107 33 96;
+  --accent-chart-l: 19 78 111;
+  --nav-active-bg-l: 243 232 241;
+  --nav-active-fg-l: 107 33 96;
+  --accent-text: var(--accent-text-l);
+  --accent-chart: var(--accent-chart-l);
+  --nav-active-bg: var(--nav-active-bg-l);
+  --nav-active-fg: var(--nav-active-fg-l);
+
+  /* Colores de la marca */
+  --brand-azul: 30 155 215;
+  --brand-rosa: 216 93 178;
+  --brand-frambuesa: 164 53 147;
+  --brand-azul-profundo: 19 78 111;
+  --brand-frambuesa-profunda: 107 33 96;
+  --brand-grafito: 28 28 33;
 
   --danger: 200 45 50;
 
-  --stage-new-bg: 234 240 255;
-  --stage-new-fg: 36 70 184;
-  --stage-new: 47 91 234;
+  /* Tonos de estado y categoría: fondo suave + texto (etiquetas) y sólido (gráficas). Azul, frambuesa y gris son los de la marca. */
+  --stage-new-bg: 230 243 250;
+  --stage-new-fg: 19 78 111;
+  --stage-new: 30 155 215;
   --stage-conv-bg: 255 243 220;
   --stage-conv-fg: 138 83 0;
   --stage-conv: 229 162 59;
-  --stage-prop-bg: 241 235 255;
-  --stage-prop-fg: 91 52 181;
-  --stage-prop: 122 85 214;
+  --stage-prop-bg: 245 230 242;
+  --stage-prop-fg: 107 33 96;
+  --stage-prop: 164 53 147;
   --stage-teal-bg: 223 245 243;
   --stage-teal-fg: 20 107 102;
   --stage-teal: 31 157 149;
@@ -142,72 +166,69 @@
   --stage-won-bg: 227 245 234;
   --stage-won-fg: 27 107 63;
   --stage-won: 35 149 90;
-  --stage-lost-bg: 241 242 244;
-  --stage-lost-fg: 85 91 104;
-  --stage-lost: 138 144 156;
+  --stage-lost-bg: 236 236 233;
+  --stage-lost-fg: 90 90 98;
+  --stage-lost: 107 107 114;
   --tint-red-bg: 253 236 236;
   --tint-red-fg: 163 48 47;
 
-  --chart-grid: 236 238 243;
-  --chart-axis: 217 220 226;
-  --chart-empty: 221 225 232;
-  --track: 233 235 241;
-  --row-selected: 236 238 244;
-  --scrim: 20 22 30;
+  --chart-grid: 235 235 232;
+  --chart-axis: 217 217 214;
+  --chart-empty: 225 225 222;
+  --track: 233 233 230;
+  --row-selected: 247 238 246;
+  --scrim: 18 18 18;
 
   --glass-edge: 255 255 255;
   --glass-edge-a: 0.85;
-  --sh-card: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 0.5px rgb(16 24 40 / 0.07), 0 8px 24px rgb(16 24 40 / 0.07);
-  --sh-lift: 0 2px 6px rgb(16 24 40 / 0.06), 0 12px 28px rgb(16 24 40 / 0.1);
-  --sh-pop: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 0 0 0.5px rgb(16 24 40 / 0.08), 0 14px 48px rgb(16 24 40 / 0.2), 0 2px 8px rgb(16 24 40 / 0.08);
+  --sh-card: 0 1px 2px rgb(18 18 18 / 0.04), 0 12px 32px rgb(18 18 18 / 0.05);
+  --card-edge: rgb(255 255 255 / 0.9);
+  --card-outline: rgb(217 217 214 / 0.6);
+  --sh-lift: 0 2px 6px rgb(18 18 18 / 0.07), 0 12px 28px rgb(18 18 18 / 0.1);
+  --sh-pop: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 0 0 0.5px rgb(18 18 18 / 0.08), 0 14px 48px rgb(18 18 18 / 0.2), 0 2px 8px rgb(18 18 18 / 0.08);
   --btn-sheen: inset 0 1px 0 rgb(255 255 255 / 0.22);
-  --ambient-1: 0.3;
-  --ambient-2: 0.34;
-  --ambient-3: 0.32;
-  --ambient-4: 0.24;
-  --card-alpha: 0.58;
-  --raised-alpha: 0.7;
-  --glass-alpha: 0.48;
+  --card-alpha: 1;
+  --raised-alpha: 1;
+  --glass-alpha: 0.5;
   --pop-alpha: 0.78;
 }
 
+/* Modo oscuro: sobre GRAFITO #1C1C21 */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --canvas: 15 17 21;
-  --panel: 20 22 27;
-  --card: 24 27 33;
-  --raised: 26 29 35;
-  --hover: 28 31 37;
-  --active: 34 37 44;
+  --canvas: 28 28 33;
+  --panel: 33 33 39;
+  --card: 38 38 45;
+  --raised: 41 41 48;
+  --hover: 44 44 52;
+  --active: 50 50 58;
 
-  --line: 35 38 46;
-  --line-subtle: 32 35 42;
-  --line-input: 42 46 54;
+  --line: 52 52 60;
+  --line-subtle: 46 46 54;
+  --line-input: 62 62 70;
 
-  --ink: 232 234 237;
-  --text-2: 174 180 191;
-  --muted: 154 161 173;
-  --faint: 138 145 157;
+  --ink: 244 244 242;
+  --text-2: 217 217 214;
+  --muted: 168 168 175;
+  --faint: 150 150 157;
 
-  --accent: 98 106 124;
-  --accent-hover: 112 121 140;
-  --accent-text: 200 205 216;
-  --accent-chart: 138 145 160;
-  --nav-active-bg: 40 44 54;
-  --nav-active-fg: 215 219 228;
+  --accent-text: var(--accent-text-d);
+  --accent-chart: var(--accent-chart-d);
+  --nav-active-bg: var(--nav-active-bg-d);
+  --nav-active-fg: var(--nav-active-fg-d);
 
-  --danger: 242 85 90;
+  --danger: 250 100 105;
 
-  --stage-new-bg: 30 42 74;
-  --stage-new-fg: 169 191 255;
-  --stage-new: 79 124 255;
+  --stage-new-bg: 20 45 62;
+  --stage-new-fg: 150 210 240;
+  --stage-new: 30 155 215;
   --stage-conv-bg: 56 43 18;
   --stage-conv-fg: 242 194 115;
   --stage-conv: 229 162 59;
-  --stage-prop-bg: 42 33 66;
-  --stage-prop-fg: 200 178 255;
-  --stage-prop: 148 116 240;
+  --stage-prop-bg: 56 26 52;
+  --stage-prop-fg: 240 160 214;
+  --stage-prop: 216 93 178;
   --stage-teal-bg: 18 48 47;
   --stage-teal-fg: 127 216 210;
   --stage-teal: 47 181 173;
@@ -217,30 +238,28 @@
   --stage-won-bg: 22 48 31;
   --stage-won-fg: 127 220 168;
   --stage-won: 52 179 110;
-  --stage-lost-bg: 35 38 45;
-  --stage-lost-fg: 184 190 200;
-  --stage-lost: 138 145 157;
+  --stage-lost-bg: 46 46 54;
+  --stage-lost-fg: 190 190 196;
+  --stage-lost: 130 130 138;
   --tint-red-bg: 58 31 35;
   --tint-red-fg: 255 163 163;
 
-  --chart-grid: 34 37 44;
-  --chart-axis: 46 50 58;
-  --chart-empty: 42 46 54;
-  --track: 35 38 45;
-  --row-selected: 32 36 46;
-  --scrim: 8 9 12;
+  --chart-grid: 46 46 54;
+  --chart-axis: 62 62 70;
+  --chart-empty: 52 52 60;
+  --track: 46 46 54;
+  --row-selected: 48 34 48;
+  --scrim: 8 8 10;
 
+  --glass-edge: 255 255 255;
   --glass-edge-a: 0.09;
-  --sh-card: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.24);
+  --sh-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.18);
+  --card-edge: rgb(255 255 255 / 0.07);
+  --card-outline: transparent;
   --sh-lift: 0 2px 6px rgb(0 0 0 / 0.3), 0 12px 28px rgb(0 0 0 / 0.4);
   --sh-pop: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 0.5px rgb(255 255 255 / 0.1), 0 14px 44px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.3);
   --btn-sheen: inset 0 1px 0 rgb(255 255 255 / 0.16);
-  --ambient-1: 0.3;
-  --ambient-2: 0.3;
-  --ambient-3: 0.22;
-  --ambient-4: 0.17;
-  --card-alpha: 0.56;
-  --raised-alpha: 0.66;
+  --glass-alpha: 0.5;
   --pop-alpha: 0.76;
 }
 
@@ -267,30 +286,12 @@ html {
 }
 
 @layer base {
+  /* Fondo liso (BLANCO de la marca en claro, GRAFITO en oscuro): sin luces de color ni degradados. */
   body {
     background-color: rgb(var(--canvas));
     color: rgb(var(--ink));
     font-family: var(--font-sans);
     overscroll-behavior-y: none;
-  }
-
-  /* Luces de color: se ven a través de las superficies de vidrio. Van en una capa fija aparte porque el iPhone
-     ignora «background-attachment: fixed», y miden en vmax para cubrir igual el celular y la computadora. */
-  body::before,
-  .luces::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(80vmax 60vmax at 0% 6%, rgb(var(--accent-chart) / var(--ambient-1)), transparent 66%),
-      radial-gradient(72vmax 56vmax at 100% 18%, rgb(var(--stage-prop) / var(--ambient-2)), transparent 66%),
-      radial-gradient(70vmax 52vmax at 78% 104%, rgb(var(--stage-teal) / var(--ambient-3)), transparent 66%),
-      radial-gradient(62vmax 46vmax at 0% 88%, rgb(var(--stage-orange) / var(--ambient-4)), transparent 66%);
-  }
-  .luces {
-    isolation: isolate;
   }
 
   * {
@@ -316,59 +317,130 @@ html {
 }
 
 @layer components {
-  /* ---- Botones ---- */
+  /* ---- Botones: 12 px de esquina, 44 px de alto (los pequeños, 36 px) ---- */
   .btn {
-    @apply inline-flex h-[38px] items-center justify-center gap-1.5 rounded-md px-3.5 text-sm font-semibold select-none;
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-[15px] font-semibold whitespace-nowrap select-none;
     transition:
       background-color 0.18s ease,
       border-color 0.18s ease,
       color 0.18s ease,
       box-shadow 0.18s ease,
       transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
-      opacity 0.18s ease;
+      opacity 0.18s ease,
+      filter 0.18s ease;
   }
   .btn:disabled {
     cursor: default;
-    opacity: 0.5;
     pointer-events: none;
   }
   .btn:active:not(:disabled) {
     transform: scale(0.97);
   }
+  /* Principal: degradado profundo en horizontal (azul profundo → frambuesa profunda) y texto blanco. Una por pantalla. */
   .btn-primary {
-    @apply bg-accent text-accent-fg hover:bg-accent-hover;
+    color: #fff;
+    background-image: var(--accent-gradient);
     box-shadow:
       var(--btn-sheen),
-      0 1px 2px rgb(var(--accent) / 0.35),
-      0 4px 12px rgb(var(--accent) / 0.18);
+      0 6px 18px rgb(var(--accent) / 0.22);
   }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+    box-shadow:
+      var(--btn-sheen),
+      0 8px 22px rgb(var(--accent) / 0.32);
+  }
+  .btn-primary:disabled {
+    opacity: 0.55;
+  }
+  /* Círculo con flecha dentro del botón principal: <span class="btn-go"><Icon name="arrowRight"/></span> */
+  .btn-go {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-right: -10px;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.22);
+  }
+  /* Secundario: transparente con borde gris claro; al pasar el cursor el borde se oscurece. */
   .btn-secondary {
-    @apply border border-line-input bg-raised text-ink hover:bg-active;
-    box-shadow: var(--sh-card);
+    @apply bg-transparent text-ink;
+    border: 1px solid rgb(var(--line-input));
+  }
+  .btn-secondary:hover:not(:disabled) {
+    border-color: rgb(var(--muted));
+    background-color: rgb(var(--ink) / 0.04);
+  }
+  .btn-secondary:disabled {
+    @apply text-fg-faint;
+    opacity: 0.6;
   }
   .btn-ghost {
     @apply border border-transparent bg-transparent text-fg-2 hover:bg-hover hover:text-ink;
   }
+  .btn-ghost:disabled {
+    opacity: 0.5;
+  }
   .btn[aria-pressed="true"] {
     border: 1px solid rgb(var(--accent-chart) / 0.55);
     background-color: rgb(var(--nav-active-bg));
+    background-image: none;
     color: rgb(var(--nav-active-fg));
     box-shadow: none;
   }
   .btn-sm {
-    @apply h-8 px-2.5 text-[13px];
+    @apply h-9 px-3.5 text-[13px];
   }
   .btn-lg {
-    @apply h-11 px-5 text-base;
+    @apply h-12 px-6 text-base;
   }
   .btn-icon {
-    @apply size-[38px] border border-line-input bg-raised px-0 text-ink hover:bg-active;
-    box-shadow: var(--sh-card);
+    @apply size-10 rounded-md border border-line-input bg-transparent px-0 text-ink hover:bg-ink/5;
   }
   @media (pointer: coarse) {
     .btn-sm {
       height: 2.25rem;
     }
+  }
+
+  /* Etiqueta de la marca: píldora con el degradado profundo y Josefin en mayúsculas. */
+  .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    background-image: var(--accent-gradient);
+    box-shadow: 0 4px 12px rgb(var(--accent) / 0.22);
+  }
+  /* Números y cifras: Josefin con el degradado profundo (sobre fondo claro). En oscuro usan el degradado de la grieta. */
+  .cifra {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background-image: var(--cifra-gradient-l);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  [data-theme="dark"] .cifra {
+    background-image: var(--cifra-gradient-d);
+  }
+  /* Franja de cifras (degradado profundo a todo lo ancho, texto blanco). */
+  .franja-cifras {
+    color: #fff;
+    background-image: var(--accent-gradient);
+  }
+  /* Línea o brillo con el degradado de la grieta: azul arriba/izquierda, frambuesa abajo/derecha. Solo en detalles. */
+  .degradado-grieta {
+    background-image: linear-gradient(90deg, rgb(var(--brand-azul)), rgb(var(--brand-rosa)) 50%, rgb(var(--brand-frambuesa)));
   }
 
   /* ---- Vidrio ---- */
@@ -386,21 +458,22 @@ html {
     pointer-events: none;
     border-radius: inherit;
     background-color: rgb(var(--panel) / var(--glass-alpha));
-    -webkit-backdrop-filter: blur(30px) saturate(1.9);
-    backdrop-filter: blur(30px) saturate(1.9);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     box-shadow: inset 0 1px 0 rgb(var(--glass-edge) / var(--glass-edge-a));
   }
+  /* Paneles, tarjetas y campos: casi opacos y SIN backdrop-filter (con él, las ventanas se dibujan recortadas). */
   .glass-panel {
-    background-color: rgb(var(--panel) / 0.72);
+    background-color: rgb(var(--panel) / 0.92);
   }
   .glass-card {
-    background-color: rgb(var(--card) / var(--card-alpha));
+    background-color: rgb(var(--card) / 0.95);
   }
   .glass-input {
-    background-color: rgb(var(--raised) / 0.82);
+    background-color: rgb(var(--raised) / 0.97);
   }
 
-  /* ---- Opción elegible (casillas, radios y filtros): la elegida se tiñe, no se rellena de azul. ---- */
+  /* ---- Opción elegible (casillas, radios y filtros): la elegida se tiñe, no se rellena. ---- */
   .opcion {
     display: inline-flex;
     min-height: 2.25rem;
@@ -410,16 +483,16 @@ html {
     gap: 0.375rem;
     border-radius: var(--radius-md);
     border: 1px solid rgb(var(--line-input));
-    background-color: rgb(var(--raised) / var(--raised-alpha));
+    background-color: transparent;
     padding-inline: 0.875rem;
     font-size: 0.875rem;
     font-weight: 600;
     color: rgb(var(--text-2));
-    box-shadow: var(--sh-card);
     user-select: none;
   }
   .opcion:hover {
-    background-color: rgb(var(--active));
+    background-color: rgb(var(--ink) / 0.04);
+    border-color: rgb(var(--muted));
     color: rgb(var(--ink));
   }
   .opcion:disabled {
@@ -439,6 +512,7 @@ html {
     outline-offset: 2px;
   }
 
+  /* Tarjeta que se eleva un poco al pasar el cursor. */
   .lift {
     transition:
       transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -449,6 +523,7 @@ html {
     box-shadow: var(--sh-lift);
   }
 
+  /* Selector segmentado: pastilla que se destaca en la opción elegida. */
   .segmented {
     @apply inline-flex gap-0.5 rounded-xl bg-hover p-0.5;
   }
@@ -459,13 +534,19 @@ html {
   }
 }
 
-/* Borde luminoso de las tarjetas de vidrio. */
-.glass-card.border-line,
-.bg-card.border.border-line {
-  border-color: rgb(var(--glass-edge) / var(--glass-edge-a));
+/* Tarjetas de vidrio con borde: borde claro y un contorno fino gris claro por fuera. */
+.glass-card.border:not(.anim-pop) {
+  border-color: var(--card-edge);
+  outline: 1px solid var(--card-outline);
+  box-shadow: var(--sh-card);
 }
 
-/* Tablas del panel (guía, sección 7): cabecera sobre panel, filas separadas y resaltadas al pasar. */
+/* Tarjetas con borde: una sombra muy suave las separa del fondo. */
+.bg-card.border:not(.anim-pop) {
+  box-shadow: var(--sh-card);
+}
+
+/* Tablas del panel: cabecera sobre panel, filas separadas y resaltadas al pasar. */
 .admin-main thead {
   background-color: rgb(var(--panel));
 }
@@ -480,27 +561,88 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-/* Ventanas y menús flotantes (llevan anim-pop): vidrio con sombra amplia. */
+/* Ventanas y menús flotantes (llevan anim-pop): vidrio con desenfoque de 14 px y sombra amplia. */
 .anim-pop.bg-card,
 .anim-pop.bg-panel {
   background-color: rgb(var(--card) / var(--pop-alpha));
-  -webkit-backdrop-filter: blur(36px) saturate(2);
-  backdrop-filter: blur(36px) saturate(2);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border-color: rgb(var(--glass-edge) / var(--glass-edge-a));
   box-shadow: var(--sh-pop);
 }
 
 /* ---- Tipografía ---- */
+/* Titulares: Josefin Sans Bold, SIEMPRE en mayúsculas. */
 .titular,
 .font-display {
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.12;
 }
+/* Rótulos / pies: Manrope Medium en mayúsculas y con espacio entre letras (el color lo pone cada uso). */
 .rotulo {
-  font-size: 0.75rem;
-  line-height: 1rem;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+/* Cabecera de página: rótulo (empresa o módulo), título en Josefin y, a la derecha, una píldora de contorno. */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+.pill {
+  display: inline-block;
+  border: 1px solid rgb(var(--line-input));
+  border-radius: 9999px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+  white-space: nowrap;
+  background: rgb(255 255 255 / 0.5);
+}
+[data-theme="dark"] .pill {
+  background: rgb(255 255 255 / 0.04);
+}
+/* Pestaña activa: subrayado de 2 px con el degradado profundo. */
+.tab-on {
+  border-image: var(--accent-gradient) 1;
+}
+/* Círculo de vidrio decorativo arriba a la derecha del área principal. */
+.page-circle {
+  position: absolute;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  right: -180px;
+  top: -200px;
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 1px solid rgb(255 255 255 / 0.9);
+  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.7), rgb(217 217 214 / 0.25));
+}
+[data-theme="dark"] .page-circle {
+  border-color: rgb(255 255 255 / 0.07);
+  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.01));
+}
+
+/* Logo de la marca: la versión sobre blanco en el tema claro y la versión sobre negro en el oscuro (BrandLogo). */
+.logo-oscuro {
+  display: none;
+}
+[data-theme="dark"] .logo-claro {
+  display: none;
+}
+[data-theme="dark"] .logo-oscuro {
+  display: block;
 }
 
 /* ---- Movimiento ---- */
@@ -616,11 +758,67 @@ html {
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
 }
+.brand-logo {
+  width: 64%;
+  height: 64%;
+  object-fit: contain;
+  animation: brand-breathe 1.7s ease-in-out infinite;
+}
 .brand-breathe {
   animation: brand-breathe 1.5s ease-in-out infinite;
 }
 
-/* ---- Menú lateral contraíble (solo computadora) ---- */
+/* ---- Menú lateral: casi negro #0B0B0C SIEMPRE (claro y oscuro), contraíble en computadora ---- */
+/* Se redefinen los tokens solo dentro del menú: el resto de clases funcionan igual. El borde va del mismo color que el fondo. */
+.sidebar-dark {
+  --canvas: 11 11 12;
+  --panel: 11 11 12;
+  --card: 30 30 31;
+  --raised: 34 34 35;
+  --hover: 22 22 23;
+  --active: 30 30 31;
+  --line: 40 40 42;
+  --line-subtle: 32 32 34;
+  --line-input: 52 52 55;
+  --ink: 244 244 242;
+  --text-2: 217 217 214;
+  --muted: 168 168 175;
+  --faint: 150 150 157;
+  --nav-active-bg: 30 30 31;
+  --nav-active-fg: 244 244 242;
+  --accent-text: 228 115 192;
+  --glass-edge-a: 0.09;
+  --sh-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --sh-pop: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 0.5px rgb(255 255 255 / 0.1), 0 14px 44px rgb(0 0 0 / 0.55);
+  color: rgb(var(--ink));
+}
+.sidebar-dark.glass-layer {
+  border-color: rgb(11 11 12);
+  background-color: rgb(11 11 12);
+}
+.sidebar-dark.glass-layer::before {
+  background-color: rgb(11 11 12);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+/* La opción activa lleva un punto con el degradado de la grieta a la derecha. */
+.nav-link[aria-current="page"]::after {
+  content: "";
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 9999px;
+  background-image: linear-gradient(135deg, rgb(var(--brand-azul)), rgb(var(--brand-rosa)) 50%, rgb(var(--brand-frambuesa)));
+}
+/* Barra superior: sobre el fondo liso, sin desenfoque ni capa translúcida. */
+header.glass-layer::before {
+  background-color: rgb(var(--canvas));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
 .nav-side {
   transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -648,6 +846,9 @@ html {
     gap: 0;
     padding-left: 16px;
     padding-right: 16px;
+  }
+  html[data-nav="collapsed"] .nav-link[aria-current="page"]::after {
+    display: none;
   }
   html[data-nav="collapsed"] .nav-wide {
     display: none;
@@ -835,5 +1036,9 @@ html {
   .brand-ring {
     animation-duration: 4s !important;
     animation-iteration-count: infinite !important;
+  }
+  .brand-logo,
+  .brand-breathe {
+    animation: none !important;
   }
 }

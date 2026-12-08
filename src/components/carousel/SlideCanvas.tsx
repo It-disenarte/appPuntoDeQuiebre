@@ -23,7 +23,7 @@ export type CanvasKit = {
   elementos: { id: string; color: string; forma?: ElementForma }[];
 };
 export type CanvasBg = { tipo: "solido" | "gradiente"; colores: string[] };
-export const DEFAULT_KIT: CanvasKit = { principal: "#191BDF", acento: "#FE6807", fondo: "#FFFFFF", texto: "#09080D", titulos: "Poppins", fuenteTexto: "Nunito", fondoPortada: "#191BDF", tituloPortada: "#FFFFFF", bloqueFoto: "#FFFFFF", elementos: [] };
+export const DEFAULT_KIT: CanvasKit = { principal: "#134E6F", acento: "#D85DB2", fondo: "#FFFFFF", texto: "#121212", titulos: "Poppins", fuenteTexto: "Nunito", fondoPortada: "#134E6F", tituloPortada: "#FFFFFF", bloqueFoto: "#FFFFFF", elementos: [] };
 
 /** Los nombres de íconos de la skill son de Tabler; aquí se resuelven a íconos de la app (lucide). Lo que no se conoce usa un destello. */
 const ICONS: Record<string, LucideIcon> = {

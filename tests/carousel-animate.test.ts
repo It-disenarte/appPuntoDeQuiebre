@@ -195,7 +195,7 @@ const hasFfmpeg = spawnSync(ffmpegBin, ["-version"]).status === 0 && spawnSync(f
     const dir = await mkdtemp(path.join(tmpdir(), "pdq-anim-"));
     const fondo = path.join(dir, "fondo.png");
     const titulo = path.join(dir, "titulo.png");
-    await writeFile(fondo, await sharp({ create: { width: CLIP_W, height: CLIP_H, channels: 3, background: "#191BDF" } }).png().toBuffer());
+    await writeFile(fondo, await sharp({ create: { width: CLIP_W, height: CLIP_H, channels: 3, background: "#134E6F" } }).png().toBuffer());
     await writeFile(titulo, await sharp(rect(900, 160, 80, 600, "#FFFFFF")).png().toBuffer());
     return { dir, fondo, titulo, out: path.join(dir, "out.mp4") };
   }

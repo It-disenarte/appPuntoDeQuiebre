@@ -104,13 +104,13 @@ export default async function VozPage({ searchParams }: PageProps<"/mi-marca/voz
           </Card>
 
           <Card className="flex flex-col gap-2">
-            <h2 className="text-sm font-semibold">Así sonaría en tu voz</h2>
+            <h2 className="titular text-sm">Así sonaría en tu voz</h2>
             <p className="text-sm text-muted">Genérico: {profile.content.ejemplo.generico}</p>
             <p className="rounded-lg bg-nav-active-bg p-4 text-sm text-ink">En tu voz: {profile.content.ejemplo.en_su_voz}</p>
           </Card>
 
           <Card>
-            <h2 className="text-sm font-semibold">Reglas para tus guiones</h2>
+            <h2 className="titular text-sm">Reglas para tus guiones</h2>
             <ul className="mt-2 list-disc pl-5 text-sm text-fg-2">{profile.content.reglas_para_guiones.map((x, i) => <li key={`${x}-${i}`}>{x}</li>)}</ul>
             <p className="mt-3 text-xs text-muted">La prueba de voz (3 guiones cortos para calificar) llega con la generación de guiones.</p>
           </Card>

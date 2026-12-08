@@ -63,7 +63,7 @@ run("ffmpeg real", () => {
       const fontsDir = path.join(dir, "fonts");
       await mkdir(fontsDir);
       await stageFonts(fontsDir, [tf, xf]);
-      const kit = { titleFont: tf.fullName, textFont: xf.fullName, textColor: "#FFFFFF", highlightColor: "#FE6807", titleColor: "#FFFFFF", detailColor: "#AE0091", boxColor: "#191BDF", uppercase: false };
+      const kit = { titleFont: tf.fullName, textFont: xf.fullName, textColor: "#FFFFFF", highlightColor: "#D85DB2", titleColor: "#FFFFFF", detailColor: "#AE0091", boxColor: "#134E6F", uppercase: false };
       const assPath = path.join(dir, "edicion.ass");
       await writeFile(assPath, buildAss({ plan, overrides: EMPTY_OVERRIDES, segs, kit }));
       const { script, hasZoom } = buildFilterScript({ segs, plan, assPath, fontsDir });

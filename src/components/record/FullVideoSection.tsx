@@ -22,7 +22,7 @@ export async function FullVideoSection({ userId, pieceId }: { userId: string; pi
   return (
     <section id="video" className="flex scroll-mt-4 flex-col gap-3 rounded-lg bg-card p-4" aria-label="Video completo">
       {working && <Poller />}
-      <h2 className="font-semibold">Tu video completo</h2>
+      <h2 className="titular">Tu video completo</h2>
       {!exp && (
         <>
           <p className="text-sm text-muted">Unimos tu gancho, cuerpo y cierre en un solo video vertical (1080 × 1920) listo para subir.</p>

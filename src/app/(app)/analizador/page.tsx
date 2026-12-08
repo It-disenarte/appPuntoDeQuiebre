@@ -148,7 +148,7 @@ export default async function AnalizadorPage() {
       {lastDone && (
         <section data-tour="resultados" className="flex flex-col gap-3" aria-label="Resultados">
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold">Lo que encontramos</h2>
+            <h2 className="titular text-lg">Lo que encontramos</h2>
             {lastDone.mock && <Chip>Ejemplo</Chip>}
           </div>
           {lastDone.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Son videos de ejemplo: el análisis real todavía no está activado en esta cuenta.</p>}

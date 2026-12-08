@@ -24,7 +24,7 @@ function LiveCard({ l, guide }: { l: Live; guide: GuideRow }) {
         {l.plataforma && <span className="text-xs text-muted">{platformLabel(l.plataforma)}</span>}
         {done && <Chip tone="exito">Hecho ✓</Chip>}
       </div>
-      <h3 className="text-lg font-semibold">{l.titulo}</h3>
+      <h3 className="titular text-lg">{l.titulo}</h3>
       {l.tipo === "ancla" ? (
         <div className="flex flex-col gap-3 text-sm">
           {l.pilar && <p className="text-xs text-muted">Pilar: {l.pilar}</p>}
@@ -121,7 +121,7 @@ export default async function DirectosPage() {
 
           {rec && (
             <Card className="flex flex-col gap-2">
-              <h2 className="font-semibold">Nuestra recomendación</h2>
+              <h2 className="titular">Nuestra recomendación</h2>
               <p className="text-sm">{rec.texto}</p>
               <ul className="list-disc pl-5 text-sm text-fg-2">
                 <li>
@@ -142,7 +142,7 @@ export default async function DirectosPage() {
               {guide && guideRow ? (
                 <>
                   {guideRow.mock && <p className="rounded-lg bg-stage-conv-bg p-3 text-xs text-ink">Es una guía de ejemplo: con la IA activa usa tu marca y tu voz.</p>}
-                  <h2 data-tour="guia" className="text-lg font-semibold">Directos de la semana del {Number(week.slice(8, 10))}</h2>
+                  <h2 data-tour="guia" className="titular text-lg">Directos de la semana del {Number(week.slice(8, 10))}</h2>
                   {guide.lives.map((l) => (
                     <LiveCard key={l.dia} l={l} guide={guideRow} />
                   ))}

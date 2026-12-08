@@ -64,7 +64,7 @@ export function ModelsForm({ v, skills, suggestions }: { v: Models; skills: read
     <form action={action} className="flex flex-col gap-6">
       <section className="flex flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
         <div>
-          <h2 className="text-sm font-semibold">Modelos</h2>
+          <h2 className="titular text-sm">Modelos</h2>
           <p className="mt-1 text-xs text-muted">Elige el modelo de la lista (sale directo de cada proveedor, así solo ves los que sí puedes usar). “Probar” hace una llamada mínima para confirmar que existe y responde. Los cambios se aplican en unos segundos, también en el worker.</p>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
@@ -78,7 +78,7 @@ export function ModelsForm({ v, skills, suggestions }: { v: Models; skills: read
 
       <section className="flex flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
         <div>
-          <h2 className="text-sm font-semibold">Qué IA se usa primero en cada tarea</h2>
+          <h2 className="titular text-sm">Qué IA se usa primero en cada tarea</h2>
           <p className="mt-1 text-xs text-muted">La otra queda de respaldo: si la primera falla (sin créditos, límite de uso o respuesta inválida), la tarea se reintenta con la segunda. Gemini suele costar mucho menos; Claude escribe con más “voz”.</p>
         </div>
         <ul className="grid gap-x-6 gap-y-3 md:grid-cols-2">

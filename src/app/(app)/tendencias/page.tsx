@@ -49,7 +49,7 @@ export default async function TendenciasPage() {
                         <Chip tone="azul">{i.formato}</Chip>
                         {i.pilar && <Chip>{i.pilar}</Chip>}
                       </div>
-                      <h2 className="text-lg font-semibold">{i.idea}</h2>
+                      <h2 className="titular text-lg">{i.idea}</h2>
                       <p className="text-xs text-muted">Tendencia: {i.tendencia_nombre}</p>
                       <p className="text-sm font-semibold">
                         <Icon name="clock" size={16} className="mr-1.5 inline align-[-3px]" />{i.urgencia.texto} {i.urgencia.grabar_antes_de && <span className="font-normal">(antes del {dateEs(i.urgencia.grabar_antes_de)})</span>}

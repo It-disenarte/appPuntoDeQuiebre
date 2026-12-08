@@ -6,7 +6,7 @@ const THEME_KEY = "pq.theme";
 const NAV_KEY = "pq.nav";
 
 /** Se ejecuta antes de pintar la página (ver app/layout.tsx). */
-export const THEME_BOOT = `try{var d=document.documentElement;if(localStorage.getItem("${THEME_KEY}")==="dark"){d.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0F1115")}if(localStorage.getItem("${NAV_KEY}")==="collapsed")d.dataset.nav="collapsed"}catch(e){}`;
+export const THEME_BOOT = `try{var d=document.documentElement;if(localStorage.getItem("${THEME_KEY}")==="dark"){d.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#1C1C21")}if(localStorage.getItem("${NAV_KEY}")==="collapsed")d.dataset.nav="collapsed"}catch(e){}`;
 
 export const getThemeMode = (): ThemeMode => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
@@ -14,7 +14,7 @@ export function setThemeMode(mode: ThemeMode) {
   if (mode === "dark") document.documentElement.dataset.theme = "dark";
   else delete document.documentElement.dataset.theme;
   // La barra del navegador acompaña al tema.
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", mode === "dark" ? "#0F1115" : "#FFFFFF");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", mode === "dark" ? "#1C1C21" : "#F4F4F2");
   try {
     localStorage.setItem(THEME_KEY, mode);
   } catch {

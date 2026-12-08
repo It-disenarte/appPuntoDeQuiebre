@@ -45,7 +45,7 @@ export default async function MetricasPage() {
       </div>
 
       <Card className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold">Permanencia</h2>
+        <h2 className="titular text-sm">Permanencia</h2>
         <p className="text-xs text-muted">De quienes se suscribieron hace al menos 30, 60 y 90 días, cuántos siguen con suscripción viva.</p>
         <dl className="grid gap-3 sm:grid-cols-3 text-sm">
           {[
@@ -65,7 +65,7 @@ export default async function MetricasPage() {
       </Card>
 
       <Card className="p-0">
-        <h2 className="px-5 pt-5 text-sm font-semibold">Avance por fase</h2>
+        <h2 className="titular px-5 pt-5 text-sm">Avance por fase</h2>
         <p className="px-5 text-xs text-muted">Qué porcentaje de los creadores llegó a cada paso y cuántos días tardó (mediana desde su registro).</p>
         <table className="mt-2 w-full text-sm">
           <thead className="text-left text-xs text-muted">
@@ -91,7 +91,7 @@ export default async function MetricasPage() {
 
       <Card className="p-0">
         <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 pt-5">
-          <h2 className="text-sm font-semibold">Costo de IA contra ingreso</h2>
+          <h2 className="titular text-sm">Costo de IA contra ingreso</h2>
           <p className="text-xs text-muted">
             Costo estimado {mxn(totalCost)} · ingreso {mxn(totalIncome)} · <Link href="/admin/limites" className="text-accent-text underline">ajustar precios</Link>
           </p>

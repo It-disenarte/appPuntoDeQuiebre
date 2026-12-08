@@ -19,7 +19,7 @@ export const recipeSchema = z
     idea: str.default(""),
     clips_descartados: z.array(z.object({ clip_id: str, porque: str.default("") }).passthrough()).default([]),
     pasos: z.array(z.object({ numero: n.default(0), clip_id: strN, desde_s: n.default(0), hasta_s: n.default(0), accion: str, texto_pantalla: strN }).passthrough()).default([]),
-    estilo_textos: z.object({ fuente: str.default(""), color_texto: str.default("#FFFFFF"), color_detalle: str.default("#FE6807"), si_no_esta_la_fuente: str.default("") }).passthrough().default({ fuente: "", color_texto: "#FFFFFF", color_detalle: "#FE6807", si_no_esta_la_fuente: "" }),
+    estilo_textos: z.object({ fuente: str.default(""), color_texto: str.default("#FFFFFF"), color_detalle: str.default("#D85DB2"), si_no_esta_la_fuente: str.default("") }).passthrough().default({ fuente: "", color_texto: "#FFFFFF", color_detalle: "#D85DB2", si_no_esta_la_fuente: "" }),
     subtitulos: strN,
     sugerencia_audio: str.default(""),
     resumen: z.array(str).default([]),

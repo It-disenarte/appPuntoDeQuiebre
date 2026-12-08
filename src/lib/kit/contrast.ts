@@ -22,7 +22,7 @@ export const MIN_CONTRAST = 4.5;
 export const readable = (fg: string, bg: string, min = MIN_CONTRAST) => HEX.test(fg) && HEX.test(bg) && contrastRatio(fg, bg) >= min;
 
 /** Texto negro o blanco, el que mejor se lea sobre el fondo dado. */
-export const inkOn = (bg: string) => (contrastRatio("#FFFFFF", bg) >= contrastRatio("#09080D", bg) ? "#FFFFFF" : "#09080D");
+export const inkOn = (bg: string) => (contrastRatio("#FFFFFF", bg) >= contrastRatio("#121212", bg) ? "#FFFFFF" : "#121212");
 
 /** Mezcla un color con otro (t de 0 a 1). Sirve para generar variantes del fondo. */
 export function mix(a: string, b: string, t: number): string {

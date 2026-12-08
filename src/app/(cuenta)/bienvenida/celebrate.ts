@@ -1,7 +1,7 @@
 // Festejo del compromiso: confeti en un lienzo y un sonido sintetizado (sin archivos ni librerías).
 
-// Los colores de la guía de diseño (acento y categorías); el lienzo no puede leer las clases.
-const COLORES = ["#7A55D6", "#1F9D95", "#E5A23B", "#23955A", "#D9692A"];
+// Los colores de la guía de diseño (la paleta de la marca); el lienzo no puede leer las clases.
+const COLORES = ["#1E9BD7", "#D85DB2", "#A43593", "#134E6F", "#6B2160"];
 
 /** "Nivel superado": campanitas que suben y un acorde. Debe llamarse dentro de un toque o clic, o el teléfono no deja sonar. */
 export function sonarNivelSuperado() {

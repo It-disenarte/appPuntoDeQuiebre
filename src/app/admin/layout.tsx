@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth/dal";
 import { errorSummary } from "@/lib/errors";
 import { AdminNav } from "./AdminNav";
 
-const sideLink = "flex h-9 w-full items-center gap-2.5 rounded-md px-3 text-sm font-medium text-fg-2 hover:bg-hover hover:text-ink";
+const sideLink = "flex h-10 w-full items-center gap-2.5 rounded-md px-3 text-[15px] font-medium text-fg-2 hover:bg-hover hover:text-ink";
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   const admin = await requireAdmin();
@@ -15,11 +15,11 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="min-h-dvh">
       {/* Menú lateral en computadora */}
-      <aside className="glass-layer fixed inset-y-0 left-0 z-30 hidden w-sidebar flex-col border-r px-3 pt-4 pb-3 lg:flex">
+      <aside className="sidebar-dark glass-layer fixed inset-y-0 left-0 z-30 hidden w-sidebar flex-col border-r px-3 pt-4 pb-3 lg:flex">
         <div className="px-1.5">
-          <ThemedLogo className="h-9 w-auto" />
+          <ThemedLogo fixed="oscuro" className="h-auto w-44" />
         </div>
-        <p className="mt-4 px-3 text-[11px] font-semibold tracking-[0.06em] text-fg-faint uppercase">Administrador</p>
+        <p className="mt-4 px-3 text-[11px] font-medium tracking-[0.18em] text-muted uppercase">Administrador</p>
         <div className="mt-1 min-h-0 flex-1 overflow-y-auto">
           <AdminNav errors={errors} />
         </div>
@@ -36,10 +36,11 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         </div>
       </aside>
 
-      <div className="lg:pl-sidebar">
+      <div className="relative isolate overflow-x-clip lg:pl-sidebar">
+        <span aria-hidden className="page-circle" />
         <header className="glass-layer pt-safe sticky top-0 z-20 border-b">
           <div className="flex h-topbar items-center gap-2 px-4">
-            <ThemedLogo className="h-8 w-auto lg:hidden" />
+            <ThemedLogo className="h-auto w-36 lg:hidden" />
             <p className="rotulo text-muted lg:hidden">Admin</p>
             <div className="ml-auto flex items-center gap-2">
               <ThemeSwitch />

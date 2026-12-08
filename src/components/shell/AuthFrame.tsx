@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { ThemedLogo } from "@/components/brand/Logo";
-import { ParticleRing } from "@/components/shell/ParticleRing";
+import { GrietaAnimada } from "@/components/shell/GrietaAnimada";
 import { ThemeSwitch } from "@/components/shell/ThemeSwitch";
 
-/** Marco de las pantallas de acceso: tarjeta centrada con la marca encima y el anillo de partículas detrás. */
+/** Marco de las pantallas de acceso: tarjeta centrada con la marca encima y la grieta animada del logo detrás. */
 export function AuthFrame({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
     <div className="pt-safe relative isolate flex min-h-dvh flex-col">
-      <ParticleRing />
+      <GrietaAnimada />
       <header className="flex items-center justify-end gap-3 p-4">
         <p className="text-right text-xs text-muted">Punto de Quiebre by Diseñarte México</p>
         <ThemeSwitch />

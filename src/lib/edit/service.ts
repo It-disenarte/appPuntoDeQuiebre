@@ -179,7 +179,7 @@ export async function transcribeWords(audio: Buffer, hint: string): Promise<Word
   return parsed.palabras;
 }
 
-const FALLBACK_KIT: AssStyleKit = { titleFont: "Poppins", textFont: "Nunito", textColor: "#FFFFFF", highlightColor: "#FE6807", titleColor: "#FFFFFF", detailColor: "#191BDF", boxColor: null, uppercase: false };
+const FALLBACK_KIT: AssStyleKit = { titleFont: "Poppins", textFont: "Nunito", textColor: "#FFFFFF", highlightColor: "#D85DB2", titleColor: "#FFFFFF", detailColor: "#134E6F", boxColor: null, uppercase: false };
 
 /** Estilo de subtítulos y títulos a partir del kit visual del creador (o uno neutro si aún no lo arma). */
 export async function assKitOf(userId: string): Promise<{ kit: AssStyleKit; perLine: number; highlight: string; raw: Record<string, unknown> | null }> {

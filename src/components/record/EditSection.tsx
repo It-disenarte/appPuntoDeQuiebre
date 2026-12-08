@@ -26,7 +26,7 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
   if (!quota.allowed) {
     return (
       <section className="flex flex-col gap-2 rounded-lg bg-card p-4" id="edicion" aria-label="Edición automática">
-        <h2 className="font-semibold">Edición automática · Pro</h2>
+        <h2 className="titular">Edición automática · Pro</h2>
         <p className="text-sm text-muted">En el plan Pro cortamos silencios y muletillas, ponemos subtítulos con tu estilo, acercamientos y el gancho en pantalla, y te damos una portada. Hasta {quota.limit} videos al mes.</p>
         <Link href="/mi-marca" className="btn btn-primary self-start">
           Conocer el plan Pro
@@ -39,7 +39,7 @@ export async function EditSection({ userId, pieceId, mode }: { userId: string; p
     <section className="flex flex-col gap-3 rounded-lg bg-card p-4" id="edicion" aria-label="Edición automática">
       {working && <Poller />}
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-semibold">Edición automática</h2>
+        <h2 className="titular">Edición automática</h2>
         <span className="text-xs text-muted">
           {quota.used} de {quota.limit} este mes
         </span>

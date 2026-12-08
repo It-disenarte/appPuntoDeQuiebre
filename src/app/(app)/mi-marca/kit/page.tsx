@@ -58,7 +58,7 @@ export default async function KitPage({ searchParams }: PageProps<"/mi-marca/kit
           <div className="flex gap-3">
             {kit.final.elementos.map((e) => (
               <span key={e.id} title={e.nombre ?? ELEMENTS.find((x) => x.id === e.id)?.label} className="grid size-11 place-items-center rounded-lg bg-hover">
-                <ElementGlyph id={e.id} forma={e.forma} color={e.color === kit.final!.colores.fondo ? "#09080D" : e.color} size={28} />
+                <ElementGlyph id={e.id} forma={e.forma} color={e.color === kit.final!.colores.fondo ? "#121212" : e.color} size={28} />
               </span>
             ))}
           </div>

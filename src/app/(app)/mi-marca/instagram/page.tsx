@@ -40,7 +40,7 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
 
       {!conn ? (
         <Card className="flex flex-col gap-3">
-          <h2 className="font-semibold">Conecta tu cuenta</h2>
+          <h2 className="titular">Conecta tu cuenta</h2>
           <p className="text-sm text-fg-2">Con tu permiso leemos tus publicaciones y tus estadísticas para armar tu progreso sin que tengas que mandar capturas.</p>
           <ul className="list-disc pl-5 text-sm text-fg-2">
             <li>Entras con la página <strong>oficial de Instagram</strong>: nunca vemos tu contraseña.</li>
@@ -64,7 +64,7 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
         <>
           <Card className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-semibold">@{conn.username}</h2>
+              <h2 className="titular text-lg">@{conn.username}</h2>
               <Chip tone="exito">Conectada</Chip>
               {conn.lastError && <Chip tone="alerta">Revisar permiso</Chip>}
             </div>
@@ -110,7 +110,7 @@ export default async function InstagramPage({ searchParams }: PageProps<"/mi-mar
           </Card>
 
           <section className="flex flex-col gap-2" aria-label="Publicaciones recientes">
-            <h2 className="font-semibold">Tus publicaciones recientes</h2>
+            <h2 className="titular">Tus publicaciones recientes</h2>
             {media.length === 0 && <p className="text-sm text-muted">Todavía no hay publicaciones leídas. Toca “Actualizar ahora”.</p>}
             {media.map((m) => {
               const x = (m.metrics && typeof m.metrics === "object" ? m.metrics : {}) as Record<string, number>;

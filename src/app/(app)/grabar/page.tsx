@@ -186,7 +186,7 @@ export default async function GrabarPage({ searchParams }: PageProps<"/grabar">)
 
       {recs.length > 0 && (
         <section id="partes" data-tour="partes" className="flex flex-col gap-2 scroll-mt-4" aria-label="Partes subidas">
-          <h2 className="font-semibold">Tus partes</h2>
+          <h2 className="titular">Tus partes</h2>
           {PARTS.map((p) => recs.find((r) => r.part === p))
             .filter((r): r is NonNullable<typeof r> => Boolean(r))
             .map((r) => (

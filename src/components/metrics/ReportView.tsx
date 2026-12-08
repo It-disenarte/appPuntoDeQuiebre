@@ -27,7 +27,7 @@ export function ReportView({ explanation, cuenta, mock }: { explanation: Explana
               <p className="self-start text-sm font-semibold">¿A quién llegas?</p>
               <div className="flex gap-6">
                 <Ring value={100 - noFollowers} label="Tus seguidores" />
-                <Ring value={noFollowers} label="Gente nueva" color="#FE6807" />
+                <Ring value={noFollowers} label="Gente nueva" color="rgb(var(--brand-rosa))" />
               </div>
               <p className="text-xs text-muted">Mientras más gente nueva te ve, más crece tu audiencia.</p>
             </div>

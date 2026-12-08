@@ -66,7 +66,7 @@ export default async function CarruselPage({ params }: PageProps<"/carruseles/[i
 
       {!busy && step === "ideas" && parseIdeaRounds(row.ideas).length > 0 && (
         <>
-          <h2 className="text-lg font-semibold">Elige una idea</h2>
+          <h2 className="titular text-lg">Elige una idea</h2>
           <IdeasStep
             id={id}
             rounds={parseIdeaRounds(row.ideas).map((r) => ({ items: r.items, note: r.note }))}
@@ -78,7 +78,7 @@ export default async function CarruselPage({ params }: PageProps<"/carruseles/[i
 
       {!busy && step === "entrevista" && (
         <Card className="flex flex-col gap-4">
-          <h2 className="text-lg font-semibold">Cuéntanos cómo se verán tus imágenes</h2>
+          <h2 className="titular text-lg">Cuéntanos cómo se verán tus imágenes</h2>
           {(() => {
             const iv = parseInterview(row.interview);
             return iv ? <InterviewStep id={id} interview={iv} previous={previous} /> : <p className="text-sm text-danger">No pudimos cargar las preguntas. Vuelve a elegir tu idea.</p>;

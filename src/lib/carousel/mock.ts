@@ -82,7 +82,7 @@ export function mockCarrusel(c: MockCtx): CarruselOut {
       elegido: null,
       porque: "Se lee mejor y deja respirar las imágenes.",
       opciones: [
-        { id: "rosa", tipo: "solido", nombre: "Fondo de color", colores: [c.kit?.acento ?? "#FE6807"], prompt_ia: null },
+        { id: "rosa", tipo: "solido", nombre: "Fondo de color", colores: [c.kit?.acento ?? "#D85DB2"], prompt_ia: null },
         { id: "blanco", tipo: "solido", nombre: "Fondo blanco", colores: ["#FFFFFF"], prompt_ia: null },
         { id: "amarillo", tipo: "solido", nombre: "Fondo del kit", colores: [c.kit?.fondo ?? "#FFF4D6"], prompt_ia: null },
       ],

@@ -19,7 +19,7 @@ const input = (over: Partial<KitInput> = {}): KitInput => ({
   refresh: { numero: 0, nota: null, opciones_rechazadas: [] },
   ...over,
 });
-const colores = { principal: "#191BDF", acento: "#FE6807", fondo: "#FFFFFF", texto: "#09080D" };
+const colores = { principal: "#134E6F", acento: "#D85DB2", fondo: "#FFFFFF", texto: "#121212" };
 
 describe("elementos gráficos (ronda 5)", () => {
   it("son dos tandas de 8, sin repetirse y sin los de antes", () => {
@@ -35,7 +35,7 @@ describe("elementos gráficos (ronda 5)", () => {
   describe("color según la paleta", () => {
     it("sugiere primero el acento y solo colores que se ven sobre el fondo", () => {
       const s = suggestedColors(colores);
-      expect(s[0]).toEqual({ hex: "#FE6807", label: "Acento" });
+      expect(s[0]).toEqual({ hex: "#D85DB2", label: "Acento" });
       for (const c of s) expect(contrastRatio(c.hex, colores.fondo)).toBeGreaterThanOrEqual(MIN_ELEMENT_CONTRAST);
     });
     it("descarta el acento que se pierde en el fondo", () => {
@@ -45,8 +45,8 @@ describe("elementos gráficos (ronda 5)", () => {
     });
     it("respeta el color que eligió la persona y, sin él, usa el sugerido", () => {
       expect(elementColor("#12ab34", colores)).toBe("#12AB34");
-      expect(elementColor(null, colores)).toBe("#FE6807");
-      expect(elementColor("no-es-color", colores)).toBe("#FE6807");
+      expect(elementColor(null, colores)).toBe("#D85DB2");
+      expect(elementColor("no-es-color", colores)).toBe("#D85DB2");
     });
   });
 

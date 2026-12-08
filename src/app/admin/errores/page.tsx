@@ -48,7 +48,7 @@ export default async function ErroresPage() {
       </Card>
       {closed.length > 0 && (
         <Card className="p-0">
-          <h2 className="px-5 pt-5 text-sm font-semibold">Atendidos recientemente</h2>
+          <h2 className="titular px-5 pt-5 text-sm">Atendidos recientemente</h2>
           <ul className="mt-2 divide-y divide-line text-sm text-muted">
             {closed.map((e) => (
               <li key={e.id} className="px-5 py-2">

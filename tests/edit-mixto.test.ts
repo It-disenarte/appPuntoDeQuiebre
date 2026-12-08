@@ -7,7 +7,7 @@ import { buildFilterScript, editArgs } from "@/lib/edit/render-args";
 import { EMPTY_OVERRIDES, normalizePlan, planSchema, type Plan } from "@/lib/edit/schemas";
 import { buildAss, blurRanges, checkPlan, editedDuration, mapRange, mixtoSegments, planSegments, segsFor, zoomExpression, type AssStyleKit } from "@/lib/edit/timeline";
 
-const kit: AssStyleKit = { titleFont: "Poppins", textFont: "Nunito", textColor: "#FFFFFF", highlightColor: "#FE6807", titleColor: "#FFFFFF", detailColor: "#191BDF", boxColor: null, uppercase: false };
+const kit: AssStyleKit = { titleFont: "Poppins", textFont: "Nunito", textColor: "#FFFFFF", highlightColor: "#D85DB2", titleColor: "#FFFFFF", detailColor: "#134E6F", boxColor: null, uppercase: false };
 const mixto = (p: Partial<Plan> = {}): Plan =>
   planSchema.parse({
     modo: "mixto",

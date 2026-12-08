@@ -8,7 +8,7 @@ import type { ComponentProps, ReactNode } from "react";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      color: ["canvas", "panel", "card", "raised", "hover", "active", "line", "line-subtle", "line-input", "ink", "fg-2", "fg-faint", "muted", "accent", "accent-fg", "accent-hover", "accent-text", "accent-chart", "nav-active-bg", "nav-active-fg", "danger", "track", "video", "negro", "blanco", "azul-100", "alerta-100", { ink: ["900", "800", "700", "600", "300", "200", "100"] }],
+      color: ["canvas", "panel", "card", "raised", "hover", "active", "line", "line-subtle", "line-input", "ink", "fg-2", "fg-faint", "muted", "accent", "accent-fg", "accent-hover", "accent-text", "accent-chart", "nav-active-bg", "nav-active-fg", "danger", "track", "video", "negro", "blanco", { ink: ["300"] }],
     },
   },
 });
@@ -81,7 +81,7 @@ const chipTones: Record<ChipTone, string> = {
 
 export function Chip({ tone = "neutral", className, children }: { tone?: ChipTone; className?: string; children: ReactNode }) {
   return (
-    <span className={cn("inline-flex min-h-6 items-center gap-1.5 rounded-sm px-2.5 text-xs font-semibold", chipTones[tone], className)}>
+    <span className={cn("inline-flex min-h-6 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold", chipTones[tone], className)}>
       {children}
     </span>
   );
@@ -105,8 +105,8 @@ export function PageHeader({
   return (
     <header data-tour="pagina" className={cn("flex items-end justify-between gap-4", className)}>
       <div className="min-w-0">
-        {eyebrow && <p className={cn("text-[13px]", dark ? "text-muted" : "text-muted")}>{eyebrow}</p>}
-        <h1 className={cn("titular mt-0.5 text-2xl", dark ? "text-ink" : "text-ink")}>{title}</h1>
+        {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
+        <h1 className={cn("titular text-[34px] leading-none md:text-[46px]", dark ? "text-ink" : "text-ink")}>{title}</h1>
       </div>
       {action}
     </header>

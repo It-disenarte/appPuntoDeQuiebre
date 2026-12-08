@@ -22,7 +22,7 @@ export default async function AjustesPage() {
 
       <Card className="flex flex-col gap-4">
         <div>
-          <h2 className="text-sm font-semibold">Video de bienvenida (Erick)</h2>
+          <h2 className="titular text-sm">Video de bienvenida (Erick)</h2>
           <p className="mt-1 text-sm text-muted">Se muestra en la pantalla de compromiso. MP4, WebM o MOV de hasta 500 MB.</p>
         </div>
         {video ? (
@@ -40,12 +40,12 @@ export default async function AjustesPage() {
       </Card>
 
       <Card className="flex flex-col gap-4">
-        <h2 className="text-sm font-semibold">Comunidad</h2>
+        <h2 className="titular text-sm">Comunidad</h2>
         <CommunityForm v={community} />
       </Card>
 
       <Card className="flex flex-col gap-4">
-        <h2 className="text-sm font-semibold">Administradores</h2>
+        <h2 className="titular text-sm">Administradores</h2>
         <ul className="divide-y divide-line text-sm">
           {admins.map((a) => (
             <li key={a.id} className="flex justify-between gap-3 py-2.5">

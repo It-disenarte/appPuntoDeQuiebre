@@ -2,16 +2,16 @@ import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/components/ui";
 
 /** Anillo de porcentaje (SVG, sin librerías). */
-export function Ring({ value, label, color = "#4B5262", size = 96 }: { value: number; label: string; color?: string; size?: number }) {
+export function Ring({ value, label, color = "rgb(var(--accent-chart))", size = 96 }: { value: number; label: string; color?: string; size?: number }) {
   const v = Math.max(0, Math.min(100, value));
   const r = 40;
   const c = 2 * Math.PI * r;
   return (
     <figure className="m-0 flex flex-col items-center gap-1.5">
       <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={`${label}: ${Math.round(v)} %`}>
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#E4E3EA" strokeWidth="11" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="rgb(var(--chart-empty))" strokeWidth="11" />
         <circle cx="50" cy="50" r={r} fill="none" stroke={color} strokeWidth="11" strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} transform="rotate(-90 50 50)" />
-        <text x="50" y="56" textAnchor="middle" fontSize="22" fontWeight="800" fill="#09080D">
+        <text x="50" y="56" textAnchor="middle" fontSize="22" fontWeight="700" fill="rgb(var(--ink))" style={{ fontFamily: "var(--font-display)" }}>
           {Math.round(v)}%
         </text>
       </svg>
@@ -29,7 +29,7 @@ export function Bars({ items, title }: { items: { label: string; value: number; 
         <div key={i.label} className="flex items-center gap-3 text-sm">
           <span className="w-28 shrink-0 text-fg-2">{i.label}</span>
           <span className="h-3 flex-1 overflow-hidden rounded-full bg-track">
-            <span className="block h-full rounded-full" style={{ width: `${Math.max(3, (i.value / max) * 100)}%`, background: i.color ?? "#4B5262" }} />
+            <span className="block h-full rounded-full" style={{ width: `${Math.max(3, (i.value / max) * 100)}%`, background: i.color ?? "rgb(var(--accent-chart))" }} />
           </span>
           <span className="w-10 text-right font-semibold">{Math.round(i.value)}%</span>
         </div>
@@ -49,9 +49,9 @@ export function Spark({ points, label }: { points: { label: string; value: numbe
   const xy = points.map((p, i) => [(i / (points.length - 1)) * (w - 16) + 8, h - 10 - ((p.value - min) / span) * (h - 20)] as const);
   return (
     <svg viewBox={`0 0 ${w} ${h}`} width="100%" height={h} role="img" aria-label={label}>
-      <polyline points={xy.map((p) => p.join(",")).join(" ")} fill="none" stroke="#4B5262" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points={xy.map((p) => p.join(",")).join(" ")} fill="none" stroke="rgb(var(--accent-chart))" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       {xy.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={i === xy.length - 1 ? 5 : 3} fill={i === xy.length - 1 ? "#FE6807" : "#4B5262"} />
+        <circle key={i} cx={x} cy={y} r={i === xy.length - 1 ? 5 : 3} fill={i === xy.length - 1 ? "rgb(var(--brand-rosa))" : "rgb(var(--accent-chart))"} />
       ))}
     </svg>
   );

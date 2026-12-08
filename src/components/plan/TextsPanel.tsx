@@ -91,7 +91,7 @@ function NetworkCard({ id, net, block, view }: { id: string; net: Net; block: Bl
   return (
     <section className="flex flex-col gap-3 rounded-lg bg-card p-4 shadow-card">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-semibold">{NAMES[net]}</h3>
+        <h3 className="titular">{NAMES[net]}</h3>
         <CopyButton text={full} onCopied={copied} />
       </div>
       <FormError message={state?.error} />
@@ -144,7 +144,7 @@ export function TextsPanel({ id, view }: { id: string; view: TextsView }) {
       <FormError message={state?.error} />
       <div className="flex flex-col gap-2 rounded-lg bg-card p-4 shadow-card">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-semibold">{view.modo === "aprendizaje" ? "Elige tu gancho" : "Tu gancho"}</h3>
+          <h3 className="titular">{view.modo === "aprendizaje" ? "Elige tu gancho" : "Tu gancho"}</h3>
           {view.modo === "rapido" && (
             <button type="button" onClick={() => setShowAll((v) => !v)} className="text-sm font-semibold text-accent-text underline underline-offset-4">
               {showAll ? "Ocultar otros ganchos" : "Ver otros ganchos"}

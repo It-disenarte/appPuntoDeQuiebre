@@ -244,7 +244,7 @@ export function buildAss({ plan, overrides, segs, kit, width = 1080, height = 19
 /** ASS de la portada: el título en bloque sólido dentro del centro 3:4 (para que no lo corte la cuadrícula del perfil). */
 export function buildCoverAss(title: string, highlightWord: string, kit: AssStyleKit, width = 1080, height = 1920): string {
   const block = kit.boxColor ?? "#FFFFFF";
-  const ink = kit.boxColor ? kit.titleColor : "#09080D";
+  const ink = kit.boxColor ? kit.titleColor : "#121212";
   const side = Math.round((width - (height * 3) / 4) / 2); // 3:4 centrado: en 1080×1920 todo el ancho cabe; se deja margen
   const m = Math.max(90, side + 90);
   const base = hex2ass(ink);

@@ -28,7 +28,7 @@ export function mockProfile(c: ProfileCtx, refresh?: { parte: string; nota: stri
   ].map((t) => ({ texto: t + (refresh ? "" : ""), caracteres: [...t].length }));
   const keep = c.current.destacadas.slice(0, 5);
   const names = [...keep, ...(keep.some((k) => /conóceme|sobre mí|mi historia/i.test(k)) ? [] : ["Conóceme"]), ...c.pilares.slice(0, 3).map((x) => clip(x, 15))].slice(0, 6);
-  const col = c.colores ?? { principal: "#191BDF", fondo: "#FFFFFF", acento: "#FE6807" };
+  const col = c.colores ?? { principal: "#134E6F", fondo: "#FFFFFF", acento: "#D85DB2" };
   return {
     skill_version: "optimizacion-perfil-v1",
     diagnostico: [

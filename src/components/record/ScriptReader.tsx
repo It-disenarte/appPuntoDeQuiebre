@@ -36,7 +36,7 @@ function draw(ctx: CanvasRenderingContext2D, lines: string[], progress: number, 
   const total = lines.length * LINE_H;
   const offset = progress * Math.max(0, total - LINE_H);
   const anchor = CH * 0.33;
-  ctx.fillStyle = "rgba(254,104,7,0.18)";
+  ctx.fillStyle = "rgba(216,93,178,0.2)";
   ctx.fillRect(0, anchor - LINE_H * 0.8, CW, LINE_H * 1.15); // la línea que se está leyendo
   ctx.font = FONT;
   ctx.textBaseline = "alphabetic";
@@ -57,7 +57,7 @@ function draw(ctx: CanvasRenderingContext2D, lines: string[], progress: number, 
     // Quieto: un ▶ grande y claro (el reproductor de la ventana también lo trae).
     ctx.fillStyle = "rgba(0,0,0,0.6)";
     ctx.fillRect(0, 0, CW, CH);
-    ctx.fillStyle = "#FE6807";
+    ctx.fillStyle = "#D85DB2";
     ctx.beginPath();
     ctx.arc(CW / 2, CH / 2 - 20, 70, 0, Math.PI * 2);
     ctx.fill();

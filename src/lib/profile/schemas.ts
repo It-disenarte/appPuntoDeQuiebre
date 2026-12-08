@@ -30,9 +30,9 @@ const highlight = z
     accion: z.enum(["mantener", "renombrar", "agregar"]).catch("agregar").default("agregar"),
     que_lleva: str.default(""),
     portada: z
-      .object({ estilo: z.enum(["solida", "foto"]).catch("solida").default("solida"), fondo: str.default("#191BDF"), icono: str.default("star"), color_icono: str.default("#FFFFFF"), elemento: strN })
+      .object({ estilo: z.enum(["solida", "foto"]).catch("solida").default("solida"), fondo: str.default("#134E6F"), icono: str.default("star"), color_icono: str.default("#FFFFFF"), elemento: strN })
       .passthrough()
-      .default({ estilo: "solida", fondo: "#191BDF", icono: "star", color_icono: "#FFFFFF", elemento: null }),
+      .default({ estilo: "solida", fondo: "#134E6F", icono: "star", color_icono: "#FFFFFF", elemento: null }),
   })
   .passthrough();
 

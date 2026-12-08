@@ -4,7 +4,7 @@ import { EMPTY_OVERRIDES, normalizePlan, planSchema, type Plan } from "@/lib/edi
 import { activeCuts, buildAss, buildCoverAss, checkPlan, editedDuration, keepSegments, mapPoint, mapRange, zoomExpression, type AssStyleKit } from "@/lib/edit/timeline";
 
 const plan = (p: Partial<Plan> = {}): Plan => planSchema.parse({ cortes: [], subtitulos: { lineas: [] }, zooms: [], textos_pantalla: [], encuadres: [], ...p });
-const kit: AssStyleKit = { titleFont: "DM Serif Display", textFont: "Bricolage Grotesque", textColor: "#FFFFFF", highlightColor: "#FE6807", titleColor: "#FFFFFF", detailColor: "#AE0091", boxColor: null, uppercase: false };
+const kit: AssStyleKit = { titleFont: "DM Serif Display", textFont: "Bricolage Grotesque", textColor: "#FFFFFF", highlightColor: "#D85DB2", titleColor: "#FFFFFF", detailColor: "#AE0091", boxColor: null, uppercase: false };
 
 describe("cortes y tiempos", () => {
   it("achica cada corte 0.05 s por lado, une los que se tocan y respeta los restaurados", () => {
@@ -91,7 +91,7 @@ describe("subtítulos y textos (ASS)", () => {
     expect(lines.some((l) => l.includes(",Hook,") && l.includes("Deja de hacer esto"))).toBe(true);
     expect(lines.filter((l) => l.includes(",Sub,")).some((l) => l.includes("Deja de hacer esto"))).toBe(false);
     const sub = lines.find((l) => l.includes("Esto "))!;
-    expect(sub).toContain("{\\c&H0768FE&}cambia{\\c&HFFFFFF&}"); // naranja FE6807 en BGR
+    expect(sub).toContain("{\\c&HB25DD8&}cambia{\\c&HFFFFFF&}"); // naranja FE6807 en BGR
     expect(sub).not.toContain("{x}");
     expect(lines.some((l) => l.includes("Se corta"))).toBe(false); // estaba dentro de un corte
   });
@@ -105,7 +105,7 @@ describe("subtítulos y textos (ASS)", () => {
   it("la portada usa bloque sólido y resalta la palabra clave", () => {
     const c = buildCoverAss("Así le di voz a mi proyecto", "voz", kit);
     expect(c).toContain("Style: Cover,DM Serif Display,104");
-    expect(c).toContain("{\\c&H0768FE&}voz");
+    expect(c).toContain("{\\c&HB25DD8&}voz");
   });
 });
 

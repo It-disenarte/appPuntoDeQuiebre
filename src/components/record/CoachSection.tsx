@@ -25,7 +25,7 @@ export async function CoachSection({ userId, pieceId }: { userId: string; pieceI
   return (
     <section className="flex flex-col gap-3 rounded-lg bg-card p-4" aria-label="El Lente">
       {working && <Poller />}
-      <h2 className="font-semibold">El Lente</h2>
+      <h2 className="titular">El Lente</h2>
 
       {real.length === 0 && !working && (
         <>

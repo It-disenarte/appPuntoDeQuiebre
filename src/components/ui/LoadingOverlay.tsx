@@ -4,7 +4,16 @@ import { useEffect, useState } from "react";
 import { createPortal, useFormStatus } from "react-dom";
 
 export function Spinner({ className = "size-12" }: { className?: string }) {
-  return <span className={`${className} inline-block animate-spin rounded-full border-4 border-line border-t-accent`} role="presentation" />;
+  // Carga con el logo: el isotipo «respirando» dentro de un anillo (guía de la marca).
+  return (
+    <span className={`brand-spin ${className}`} role="presentation">
+      <span className="brand-ring" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="brand-logo logo-claro" src="/marca/isotipo_sobre-blanco.svg" alt="" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="brand-logo logo-oscuro" src="/marca/isotipo_sobre-negro.svg" alt="" />
+    </span>
+  );
 }
 
 /** Segundos desde que arrancó la espera (para decir “llevamos 25 s” y que no parezca que se trabó). */

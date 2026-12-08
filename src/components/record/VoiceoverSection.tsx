@@ -18,7 +18,7 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
   if (!quota.allowed) {
     return (
       <section className="flex flex-col gap-2 rounded-lg bg-card p-4" aria-label="Voz en off">
-        <h2 className="font-semibold">Voz en off con tomas · Pro</h2>
+        <h2 className="titular">Voz en off con tomas · Pro</h2>
         <p className="text-sm text-muted">Subes tus tomas, grabas tu voz y la IA arma el video: pone cada toma donde va con lo que dices, con subtítulos de tu estilo y portada.</p>
         <Link href="/mi-marca" className="btn btn-primary self-start">
           Conocer el plan Pro
@@ -30,7 +30,7 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
   return (
     <section className="flex flex-col gap-5 rounded-lg bg-card p-4" aria-label="Voz en off">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-semibold">Voz en off con tomas</h2>
+        <h2 className="titular">Voz en off con tomas</h2>
         <span className="text-xs text-muted">
           {quota.used} de {quota.limit} este mes
         </span>
@@ -38,7 +38,7 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
       <p className="text-sm text-muted">Sube tus tomas y graba tu voz. La IA escucha tu voz, mira cada toma y las acomoda donde van, con subtítulos de tu estilo, tu gancho en pantalla y una portada. Tú revisas antes de armarlo.</p>
 
       <div className="flex flex-col gap-2">
-        <h3 className="text-sm font-semibold">1. Tus tomas</h3>
+        <h3 className="titular text-sm">1. Tus tomas</h3>
         <ul className="flex flex-col gap-2">
           {clips.map((c, i) => (
             <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-active p-2 text-sm">
@@ -70,7 +70,7 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
       </div>
 
       <div className="flex flex-col gap-2">
-        <h3 className="text-sm font-semibold">2. Tu voz en off</h3>
+        <h3 className="titular text-sm">2. Tu voz en off</h3>
         {voice && (
           <div className="flex flex-col gap-2 rounded-lg bg-active p-3">
             <p className="text-sm font-semibold">Tu voz · {voice.seconds} s</p>
@@ -87,7 +87,7 @@ export async function VoiceoverSection({ userId, pieceId, text, again = false }:
       </div>
 
       <div className="flex flex-col gap-2">
-        <h3 className="text-sm font-semibold">3. Que la IA lo arme</h3>
+        <h3 className="titular text-sm">3. Que la IA lo arme</h3>
         {clips.length > 0 && voice ? <RequestEditButton pieceId={pieceId} modo="voz_en_off" label={again ? "Armar de nuevo la edición" : "Armar mi edición"} /> : <p className="text-xs text-muted">Sube al menos una toma y graba tu voz para continuar.</p>}
       </div>
     </section>

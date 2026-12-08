@@ -7,15 +7,24 @@ import { KeyboardAssist } from "@/components/ui/KeyboardAssist";
 import { THEME_BOOT } from "@/lib/theme";
 import "./globals.css";
 
-// Inter autoalojada (en equipos Apple se usa la letra del sistema).
-const inter = localFont({
-  variable: "--font-inter",
+// Fuentes de la marca, autoalojadas: Josefin Sans para títulos (siempre en mayúsculas) y Manrope para todo lo demás.
+const manrope = localFont({
+  variable: "--font-manrope",
   display: "swap",
   src: [
-    { path: "../../public/fonts/inter/inter-latin-400-normal.woff2", weight: "400" },
-    { path: "../../public/fonts/inter/inter-latin-500-normal.woff2", weight: "500" },
-    { path: "../../public/fonts/inter/inter-latin-600-normal.woff2", weight: "600" },
-    { path: "../../public/fonts/inter/inter-latin-700-normal.woff2", weight: "700" },
+    { path: "../../public/fonts/marca/manrope-300.woff2", weight: "300" },
+    { path: "../../public/fonts/marca/manrope-400.woff2", weight: "400" },
+    { path: "../../public/fonts/marca/manrope-500.woff2", weight: "500" },
+    { path: "../../public/fonts/marca/manrope-600.woff2", weight: "600" },
+    { path: "../../public/fonts/marca/manrope-700.woff2", weight: "700" },
+  ],
+});
+const josefin = localFont({
+  variable: "--font-josefin",
+  display: "swap",
+  src: [
+    { path: "../../public/fonts/marca/josefin-sans-600.woff2", weight: "600" },
+    { path: "../../public/fonts/marca/josefin-sans-700.woff2", weight: "700" },
   ],
 });
 
@@ -32,7 +41,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FFFFFF",
+  themeColor: "#F4F4F2",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -42,7 +51,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     // suppressHydrationWarning: el guion del tema puede poner data-theme antes de que React tome la página.
-    <html lang="es-MX" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="es-MX" className={`${manrope.variable} ${josefin.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Aplica el tema guardado antes de pintar, para que no parpadee en claro. */}
         <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />

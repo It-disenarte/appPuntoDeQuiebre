@@ -5,7 +5,7 @@ import { elementColor } from "./element-colors";
 import type { ElementPick, FinalKit, FontOption, PaletteOption, TitleOption } from "./schemas";
 
 export const BASE_LOOK: Look = {
-  colores: { principal: "#191BDF", acento: "#FE6807", fondo: "#FFFFFF", texto: "#09080D" },
+  colores: { principal: "#134E6F", acento: "#D85DB2", fondo: "#FFFFFF", texto: "#121212" },
   titulos: "Poppins",
   texto: "Nunito",
   title: DEFAULT_TITLE,

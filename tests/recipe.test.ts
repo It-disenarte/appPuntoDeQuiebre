@@ -38,7 +38,7 @@ beforeAll(async () => {
 }, 30_000);
 
 describe("reglas de la receta (por código)", () => {
-  const kit = { titleFont: "DM Serif Display", textColor: "#FFFFFF", detailColor: "#FE6807" };
+  const kit = { titleFont: "DM Serif Display", textColor: "#FFFFFF", detailColor: "#D85DB2" };
   const clips = [{ id: "c1", seconds: 6, hasVoice: false }, { id: "c2", seconds: 4, hasVoice: false }];
 
   it("fija el primer y el último paso, agrega cómo importar la fuente, descarta clips inventados y respeta el máximo", async () => {

@@ -10,7 +10,7 @@ export function PromoForm({ discountsEnabled }: { discountsEnabled: boolean }) {
 
   return (
     <form action={action} className="flex flex-col gap-4 rounded-lg bg-card p-5 shadow-card">
-      <h2 className="text-sm font-semibold">Nuevo código</h2>
+      <h2 className="titular text-sm">Nuevo código</h2>
       <FormError message={state?.error} />
       <FormSuccess message={state?.message} />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">

@@ -43,8 +43,8 @@ describe("contraste (WCAG)", () => {
   });
   it("elige tinta clara u oscura según el fondo", () => {
     expect(inkOn("#111111")).toBe("#FFFFFF");
-    expect(inkOn("#FFFFFF")).toBe("#09080D");
-    expect(inkOn("#F4C542")).toBe("#09080D");
+    expect(inkOn("#FFFFFF")).toBe("#121212");
+    expect(inkOn("#F4C542")).toBe("#121212");
   });
   it("mezcla colores", () => {
     expect(mix("#000000", "#FFFFFF", 0.5)).toBe("#808080");
@@ -185,6 +185,6 @@ describe("kit final", () => {
     const look = lookFromFinal(kit(), "reflexiones");
     expect(look.titulos).toBe(fonts.titulos);
     expect(look.elementos).toHaveLength(2);
-    expect(lookFromChoices({}).colores.principal).toBe("#191BDF");
+    expect(lookFromChoices({}).colores.principal).toBe("#134E6F");
   });
 });

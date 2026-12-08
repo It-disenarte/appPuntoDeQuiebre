@@ -74,7 +74,7 @@ export default async function HorarioPage({ searchParams }: PageProps<"/mi-marca
             </Card>
 
             <Card className="flex flex-col gap-2">
-              <h2 className="flex items-center gap-2 text-sm font-semibold">
+              <h2 className="titular flex items-center gap-2 text-sm">
                 <Icon name="bulb" className="size-4" aria-hidden /> Consejos para tus grabaciones
               </h2>
               <ul className="list-disc pl-5 text-sm text-fg-2">{r.consejos.map((c, i) => <li key={`${c}-${i}`}>{c}</li>)}</ul>

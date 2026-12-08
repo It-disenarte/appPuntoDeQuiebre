@@ -53,7 +53,7 @@ export default async function PerfilPage() {
   const photos = row ? parsePhotos(row.photos) : [];
   const refreshes = (row?.refreshes ?? {}) as Record<string, number>;
   const kit = await getKit(user.id).catch(() => null);
-  const ring = kit?.final?.colores.acento ?? "#FE6807";
+  const ring = kit?.final?.colores.acento ?? "#D85DB2";
   const best = winner(photos);
 
   return (
@@ -73,7 +73,7 @@ export default async function PerfilPage() {
           </details>
         ) : (
           <div className="flex flex-col gap-3">
-            <h2 className="font-semibold">Tu perfil hoy</h2>
+            <h2 className="titular">Tu perfil hoy</h2>
             <CurrentForm current={current ?? null} hasResult={false} />
           </div>
         )}
@@ -82,7 +82,7 @@ export default async function PerfilPage() {
       {result && (
         <>
           <Card className="flex flex-col gap-3">
-            <h2 className="font-semibold">Cómo está tu perfil</h2>
+            <h2 className="titular">Cómo está tu perfil</h2>
             <ul className="flex flex-col gap-2">
               {result.diagnostico.map((d, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm">
@@ -102,7 +102,7 @@ export default async function PerfilPage() {
 
           <Card className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-semibold">Nombre</h2>
+              <h2 className="titular">Nombre</h2>
               <Applied part="nombre" done={Boolean(applied.nombre)} />
             </div>
             <p className="text-xs text-muted">El nombre se busca en Instagram: lleva la palabra que la gente teclea para encontrarte{result.nombre.palabra_clave ? ` (“${result.nombre.palabra_clave}”)` : ""}.</p>
@@ -111,7 +111,7 @@ export default async function PerfilPage() {
 
           <Card className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-semibold">Biografía</h2>
+              <h2 className="titular">Biografía</h2>
               <Applied part="biografia" done={Boolean(applied.biografia)} />
             </div>
             <p className="text-xs text-muted">Máximo {BIO_MAX} caracteres: qué haces, para quién y una invitación.</p>
@@ -120,7 +120,7 @@ export default async function PerfilPage() {
 
           <Card className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-semibold">Enlace</h2>
+              <h2 className="titular">Enlace</h2>
               <Applied part="enlace" done={Boolean(applied.enlace)} />
             </div>
             <p className="text-sm">{result.enlace.recomendacion}</p>
@@ -130,7 +130,7 @@ export default async function PerfilPage() {
 
           <Card className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-semibold">Categoría</h2>
+              <h2 className="titular">Categoría</h2>
               <Applied part="categoria" done={Boolean(applied.categoria)} />
             </div>
             <p className="text-sm">{result.categoria}</p>
@@ -140,7 +140,7 @@ export default async function PerfilPage() {
           {result.destacadas.length > 0 && (
             <Card className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-semibold">Destacadas</h2>
+                <h2 className="titular">Destacadas</h2>
                 <Applied part="destacadas" done={Boolean(applied.destacadas)} />
               </div>
               <ul className="flex flex-col gap-1 text-sm">
@@ -158,7 +158,7 @@ export default async function PerfilPage() {
       )}
 
       <Card className="flex flex-col gap-4">
-        <h2 className="font-semibold">Tu foto de perfil</h2>
+        <h2 className="titular">Tu foto de perfil</h2>
         <p className="text-sm text-fg-2">La calificamos del 1 al 10 en el tamaño real en que se ve (perfil, feed y comentarios) y te damos consejos que puedes hacer con tu celular. Nunca generamos ni editamos tu foto.</p>
         <PhotoUploader count={photos.length} max={MAX_PHOTOS} />
         {photos

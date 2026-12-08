@@ -23,7 +23,7 @@ export function ClientActions({ userId, disabled, email, proOverride }: { userId
 
   return (
     <Card className="flex flex-col gap-4">
-      <h2 className="text-sm font-semibold">Acciones</h2>
+      <h2 className="titular text-sm">Acciones</h2>
       <FormError message={reset?.error ?? status?.error ?? revoke?.error ?? pro?.error} />
       <FormSuccess message={status?.message ?? revoke?.message ?? pro?.message} />
       {reset?.tempPassword && <TempPasswordNotice password={reset.tempPassword} />}
@@ -77,7 +77,7 @@ export function ClientActions({ userId, disabled, email, proOverride }: { userId
           }}
           className="flex flex-col gap-3 rounded-lg border border-danger/40 bg-tint-red-bg/40 p-4"
         >
-          <h3 className="text-sm font-semibold text-danger">Eliminar definitivamente</h3>
+          <h3 className="titular text-sm text-danger">Eliminar definitivamente</h3>
           <p className="text-xs text-fg-2">Borra su perfil, marca, grabaciones, carruseles, fotos, métricas, pagos y solicitudes de factura de nuestra base y sus archivos. También cancela de inmediato su suscripción en Stripe, sin reembolso automático. En Stripe se conservan sus pagos. La bitácora guarda que lo hiciste.</p>
           <FormError message={del?.error} />
           <input type="hidden" name="userId" value={userId} />

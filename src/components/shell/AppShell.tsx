@@ -20,7 +20,7 @@ const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/mi-marca", label: "Mi marca", icon: "user" },
 ];
 
-const sideLink = "nav-link flex h-9 items-center gap-2.5 rounded-md px-3 text-sm font-medium";
+const sideLink = "nav-link flex h-10 items-center gap-2.5 rounded-md px-3 text-[15px] font-medium";
 const sideIdle = "text-fg-2 hover:bg-hover hover:text-ink";
 
 const initials = (name: string) =>
@@ -52,15 +52,16 @@ export function AppShell({
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <div data-theme={dark ? "dark" : undefined} className={cn("min-h-dvh", dark && "luces bg-canvas text-ink")}>
+    <div data-theme={dark ? "dark" : undefined} className={cn("min-h-dvh", dark && "bg-canvas text-ink")}>
       {/* Menú lateral en computadora */}
-      <aside className="nav-side glass-layer fixed inset-y-0 left-0 z-30 hidden w-sidebar flex-col border-r px-3 pt-4 pb-3 lg:flex">
-        <Link href="/hoy" className="flex h-10 items-center px-1.5" aria-label="Inicio">
-          <ThemedLogo className="nav-wide h-9 w-auto" />
+      <aside className="nav-side sidebar-dark glass-layer fixed inset-y-0 left-0 z-30 hidden w-sidebar flex-col border-r px-3 pt-4 pb-3 lg:flex">
+        <Link href="/hoy" className="flex flex-col px-1.5" aria-label="Inicio">
+          <ThemedLogo fixed="oscuro" className="nav-wide h-auto w-44" />
           <span className="nav-narrow mx-auto">
-            <ThemedIsotipo className="h-8" />
+            <ThemedIsotipo fixed="oscuro" className="h-8 w-auto" />
           </span>
         </Link>
+        <p className="nav-label mt-3 px-1.5 text-[11px] font-medium tracking-[0.18em] text-muted uppercase">Marca personal</p>
         <nav className="mt-5 flex flex-col gap-1" aria-label="Secciones">
           {NAV.map(({ href, label, icon }) => (
             <Link
@@ -69,7 +70,7 @@ export function AppShell({
               data-tour={`nav-${href.slice(1)}`}
               aria-current={isActive(href) ? "page" : undefined}
               title={label}
-              className={cn(sideLink, isActive(href) ? "bg-nav-active-bg text-nav-active-fg shadow-card" : sideIdle)}
+              className={cn(sideLink, isActive(href) ? "bg-nav-active-bg text-nav-active-fg" : sideIdle)}
             >
               <Icon name={icon} size={19} />
               <span className="nav-label">{label}</span>
@@ -95,7 +96,7 @@ export function AppShell({
             </button>
           </form>
           <p className="mt-2 flex items-center gap-2.5 border-t border-line px-1.5 pt-3">
-            <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-nav-active-bg text-xs font-bold text-nav-active-fg">
+            <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-line-input bg-nav-active-bg text-xs font-bold text-nav-active-fg">
               {initials(userName)}
             </span>
             <span className="nav-label text-sm font-medium">{userName}</span>
@@ -103,7 +104,8 @@ export function AppShell({
         </div>
       </aside>
 
-      <div className="nav-body lg:pl-sidebar">
+      <div className="nav-body relative isolate overflow-x-clip lg:pl-sidebar">
+        <span aria-hidden className="page-circle" />
         {/* Barra superior */}
         <header className="glass-layer pt-safe sticky top-0 z-20 border-b">
           <div className="flex h-topbar items-center gap-2 px-4">
@@ -111,7 +113,7 @@ export function AppShell({
               <Icon name="sidebar" />
             </button>
             <Link href="/hoy" aria-label="Inicio" className="flex items-center lg:hidden">
-              <ThemedLogo className="h-8 w-auto" />
+              <ThemedLogo className="h-auto w-36" />
             </Link>
             <div className="ml-auto flex items-center gap-2">
               <ThemeSwitch />
@@ -142,7 +144,7 @@ export function AppShell({
                   href={href}
                   data-tour={`nav-${href.slice(1)}`}
                   aria-current={active ? "page" : undefined}
-                  className={cn("tap flex flex-col items-center gap-0.5 rounded-md py-1.5 text-[0.6875rem] font-medium", active ? "bg-nav-active-bg text-nav-active-fg shadow-card" : "text-muted")}
+                  className={cn("tap flex flex-col items-center gap-0.5 rounded-md py-1.5 text-[0.6875rem] font-medium", active ? "bg-nav-active-bg text-nav-active-fg" : "text-muted")}
                 >
                   <Icon name={icon} size={22} />
                   {label}
