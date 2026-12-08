@@ -12,9 +12,9 @@ const H = 841.89;
 const M = 48;
 
 // Colores de la marca Punto de Quiebre (el kit visual del creador llega en la fase 2B).
-const AZUL = rgb(0x19 / 255, 0x1b / 255, 0xdf / 255);
-const NEGRO = rgb(0x09 / 255, 0x08 / 255, 0x0d / 255);
-const NARANJA = rgb(0xfe / 255, 0x68 / 255, 0x07 / 255);
+const AZUL = rgb(0x13 / 255, 0x4e / 255, 0x6f / 255);
+const NEGRO = rgb(0x12 / 255, 0x12 / 255, 0x12 / 255);
+const NARANJA = rgb(0xd8 / 255, 0x5d / 255, 0xb2 / 255);
 const BLANCO = rgb(1, 1, 1);
 const GRIS = rgb(0.4, 0.4, 0.45);
 
@@ -52,7 +52,7 @@ export async function buildManualPdf({ name, manual: m, voice, schedule, mock }:
   const pdf = await PDFDocument.create();
   pdf.registerFontkit(fontkit);
   pdf.setTitle(`Brújula de marca · ${name}`);
-  pdf.setAuthor("Punto de Quiebre");
+  pdf.setAuthor("Creadores · Punto de Quiebre by Diseñarte México");
   const head = await pdf.embedFont(await loadFont("Anton-Regular.ttf"), { subset: true });
   const body = await pdf.embedFont(await loadFont("Archivo.ttf"), { subset: true });
 
@@ -67,7 +67,7 @@ export async function buildManualPdf({ name, manual: m, voice, schedule, mock }:
   cover.drawText(nm, { x: M, y: 300, size: nmSize, font: head, color: NARANJA });
   cover.drawText(m.nicho.principal.slice(0, 80), { x: M, y: 220, size: 12, font: body, color: BLANCO });
   if (mock) cover.drawText("Versión de prueba (sin IA)", { x: M, y: 70, size: 10, font: body, color: BLANCO });
-  cover.drawText("Generado con Punto de Quiebre", { x: M, y: 40, size: 9, font: body, color: BLANCO });
+  cover.drawText("Generado con Creadores · Punto de Quiebre by Diseñarte México", { x: M, y: 40, size: 9, font: body, color: BLANCO });
 
   let page: PDFPage = pdf.addPage([W, H]);
   let y = H - M;

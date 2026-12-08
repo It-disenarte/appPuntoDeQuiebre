@@ -29,10 +29,10 @@ const josefin = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Punto de Quiebre", template: "%s · Punto de Quiebre" },
+  title: { default: "Creadores de la empresa Punto de Quiebre by Diseñarte México", template: "%s · Creadores Punto de Quiebre" },
   description: "Tu marca personal, de “no sé qué grabar” a publicar con constancia y datos.",
-  applicationName: "Punto de Quiebre",
-  appleWebApp: { capable: true, title: "Punto de Quiebre", statusBarStyle: "default" },
+  applicationName: "Creadores Punto de Quiebre",
+  appleWebApp: { capable: true, title: "Creadores", statusBarStyle: "default" },
   formatDetection: { telephone: false },
   robots: { index: false, follow: false },
 };
@@ -41,7 +41,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F4F4F2",
+  themeColor: "#0B0B0C",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

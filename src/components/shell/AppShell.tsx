@@ -61,7 +61,7 @@ export function AppShell({
             <ThemedIsotipo fixed="oscuro" className="h-8 w-auto" />
           </span>
         </Link>
-        <p className="nav-label mt-3 px-1.5 text-[11px] font-medium tracking-[0.18em] text-muted uppercase">Marca personal</p>
+        <p className="nav-label mt-3 px-1.5 text-[11px] font-medium tracking-[0.18em] text-muted uppercase">Creadores</p>
         <nav className="mt-5 flex flex-col gap-1" aria-label="Secciones">
           {NAV.map(({ href, label, icon }) => (
             <Link
@@ -107,13 +107,13 @@ export function AppShell({
       <div className="nav-body relative isolate overflow-x-clip lg:pl-sidebar">
         <span aria-hidden className="page-circle" />
         {/* Barra superior */}
-        <header className="glass-layer pt-safe sticky top-0 z-20 border-b">
+        <header className="bar-dark-mobile glass-layer pt-safe sticky top-0 z-20 border-b">
           <div className="flex h-topbar items-center gap-2 px-4">
             <button type="button" onClick={toggleNav} aria-label="Contraer o abrir el menú" className="btn btn-icon max-lg:hidden">
               <Icon name="sidebar" />
             </button>
             <Link href="/hoy" aria-label="Inicio" className="flex items-center lg:hidden">
-              <ThemedLogo className="h-auto w-36" />
+              <ThemedLogo fixed="oscuro" className="h-auto w-36" />
             </Link>
             <div className="ml-auto flex items-center gap-2">
               <ThemeSwitch />
@@ -134,7 +134,7 @@ export function AppShell({
       </Suspense>
 
       {/* Barra inferior en teléfono */}
-      <nav aria-label="Secciones" className="glass-layer pb-safe fixed inset-x-0 bottom-0 z-30 border-t lg:hidden">
+      <nav aria-label="Secciones" className="sidebar-dark glass-layer pb-safe fixed inset-x-0 bottom-0 z-30 border-t lg:hidden">
         <ul className="mx-auto grid max-w-xl grid-cols-5 gap-1 px-2 py-1.5">
           {NAV.map(({ href, label, icon }) => {
             const active = isActive(href);

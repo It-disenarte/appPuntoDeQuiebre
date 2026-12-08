@@ -9,7 +9,7 @@ export function AuthFrame({ title, subtitle, children }: { title: string; subtit
     <div className="pt-safe relative isolate flex min-h-dvh flex-col">
       <GrietaAnimada />
       <header className="flex items-center justify-end gap-3 p-4">
-        <p className="text-right text-xs text-muted">Punto de Quiebre by Diseñarte México</p>
+        <p className="text-right text-xs text-muted">Creadores · Punto de Quiebre by Diseñarte México</p>
         <ThemeSwitch />
       </header>
       <main className="flex flex-1 flex-col items-center justify-center px-4 pt-2 pb-10">

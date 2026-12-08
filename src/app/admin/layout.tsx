@@ -38,9 +38,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
 
       <div className="relative isolate overflow-x-clip lg:pl-sidebar">
         <span aria-hidden className="page-circle" />
-        <header className="glass-layer pt-safe sticky top-0 z-20 border-b">
+        <header className="bar-dark-mobile glass-layer pt-safe sticky top-0 z-20 border-b">
           <div className="flex h-topbar items-center gap-2 px-4">
-            <ThemedLogo className="h-auto w-36 lg:hidden" />
+            <ThemedLogo fixed="oscuro" className="h-auto w-36 lg:hidden" />
             <p className="rotulo text-muted lg:hidden">Admin</p>
             <div className="ml-auto flex items-center gap-2">
               <ThemeSwitch />

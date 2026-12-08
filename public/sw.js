@@ -1,4 +1,4 @@
-/* Service worker de Punto de Quiebre.
+/* Service worker de Creadores Punto de Quiebre.
  * - Pantalla "sin conexión" para navegaciones cuando no hay red.
  * - Recepción de notificaciones Web Push (los envíos se programan en el worker del servidor).
  * Nunca cachea páginas autenticadas ni respuestas de la API: solo el shell offline y los íconos.
@@ -43,7 +43,7 @@ self.addEventListener("push", (event) => {
   } catch {
     data = { body: event.data ? event.data.text() : "" };
   }
-  const title = typeof data.title === "string" ? data.title.slice(0, 80) : "Punto de Quiebre";
+  const title = typeof data.title === "string" ? data.title.slice(0, 80) : "Creadores Punto de Quiebre";
   const body = typeof data.body === "string" ? data.body.slice(0, 240) : "";
   const url = typeof data.url === "string" && data.url.startsWith("/") && !data.url.startsWith("//") ? data.url : "/hoy";
   event.waitUntil(
